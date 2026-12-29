@@ -957,7 +957,12 @@ res_plot_display <- res_plot_end("fig-pmf-value-at-risk-qcold", res_plot_value)
 if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
 
 ## ---- pmf-value-at-risk-modern ----
-modern_risk_results <- readRDS(file.path(res_module_dir, "data", "modern-risk.rds"))
+source(file.path(res_module_dir, "market-panel.R"), local = TRUE)
+source(file.path(res_module_dir, "modern.R"), local = TRUE)
+modern_risk_results <- modern_risk(
+  read_market_panel(res_input_dir),
+  historical_risk_weights(file.path(res_input_dir, "dataR.txt"))
+)
 modern_risk_forecasts <- modern_risk_results$latest
 modern_risk_coverage <- modern_risk_results$summary
 modern_risk_march <- modern_risk_results$march

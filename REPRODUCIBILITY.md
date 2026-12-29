@@ -1,0 +1,81 @@
+# What each chapter recomputes
+
+A snapshot of dated observations is a starting point. A saved estimate
+already contains some of the work. To tell them apart, ask which inputs
+would have to change to fit a different model or to move the end of the
+sample. This inventory describes the calculations in the reader project.
+It covers the introduction and 21 chapters in 20 programs.
+
+## From data to results
+
+| Chapter | Starting point and calculation |
+|---|---|
+| Introduction | The archived CRAN catalogue supplies the package records for the historical count. A live query would count a different catalogue. |
+| 1 | Dated market and economic observations, including the payroll release comparison. The program constructs ranges and indicators. |
+| 2 | Four Yahoo responses include the preceding December close. The program computes returns, wealth and the simulated distributions. |
+| 3 | Apple observations supply features and trade returns. The forest is fitted again. The separate reference file checks the dates, votes and account paths after calculation. |
+| 4 | Provider observations and month-end total-return index levels supply the return comparisons and beta estimates. |
+| 5 | Archived prices supply the earlier allocation cases. The international extension uses four Yahoo files and the ECB ZIP in Chapter 6. It estimates covariance matrices and computes trades and fees. |
+| 6 | The original panel supplies 502 rows. The program estimates the 2008 weights and rebuilds the international price calendar, losses, VaR and expected shortfall from the five shared files. |
+| 7 | An illustrative ledger and message bytes supply the examples. Fresh keys, signatures and ciphertext may differ. Verify the balances, checks and recovered message. |
+| 8 | The conclusion reuses the trade, loss and ledger results of 3, 6 and 7. It has no separate program. |
+| 9 | The monthly sales CSV and an initial random state supply the forecast exercise. The models are fitted at the specified origin. |
+| 10 | The same sales observations supply the validation blocks, refits and test. The program does not read the old saved forecasts in its data folder. |
+| 11 | Daily index levels supply returns, estimation and forecast evaluation. |
+| 12 | The archived factor and portfolio ZIP files and fund observations supply the time-series regressions. The code reads the published portfolio returns. It does not build the provider's portfolios from individual securities. |
+| 13 | The same execution as 12 carries the estimated exposures into the second pass and uses monthly observations for the moment conditions. |
+| 14 | The program computes operating cash, project comparisons, payoffs and choices from the stated examples. |
+| 15 | Contract terms, case assumptions and a dated Treasury curve row supply the cash-flow calculations. The published yield curve is an input. |
+| 16 | Financing inputs include dated extracts from filings and the published sector benchmark. The equity regressions can start from saved statistics or from the underlying prices, distributions and Treasury observations. |
+| 17 | The valuation starts from extracted financial statements, dates, comparable transactions, market observations and scenarios. [Source notes](ch05-business-valuation/data/ORLY-SOURCES.md) describe a separate SEC extraction check. It requires a contact identity. |
+| 18 | Contract terms and price grids supply the payoff calculations. |
+| 19 | The program prices the illustrative contracts and builds the trees. The SPXW extension can use a summary or refit the Cboe sample. |
+| 20 | The specified dynamics, random states and common shocks generate simulated paths and prices. |
+| 21 | The illustrative positions supply the Greeks and revaluations. The SPXW hedge comparison can use a summary or rebuild the fit and stress scenarios from the same Cboe sample as 19. |
+
+## Follow a forecast from the input files
+
+Open the project, restore the library and run these lines in the RStudio Console.
+
+```r
+source("start.R")
+check_inputs(6)
+start_chapter(6)
+audit <- read.csv("output/pmf-value-at-risk/daily-risk-audit.csv")
+subset(audit, date == "2020-03-12" & level == .99 & portfolio == "Original weights")
+```
+
+The last return in the estimation window ends on March 11. The March 12
+loss is an outcome. With 500 prior losses, the empirical 99% threshold is
+the sixth largest and expected shortfall averages the five largest. That
+distinction matters when comparing the forecast with the older
+fifth-worst convention in the 2008 exercise.
+
+For a direct calculation from quotes, use a fresh session in the same project.
+
+```r
+source("pmf-value-at-risk/market-panel.R")
+source("pmf-value-at-risk/modern.R")
+folder <- "pmf-value-at-risk/data"
+panel <- read_market_panel(folder)
+returns <- panel$returns[panel$calendar$one_session, ]
+dates <- panel$calendar$date[panel$calendar$one_session]
+i <- match(as.Date("2020-03-12"), dates)
+weights <- historical_risk_weights(file.path(folder, "dataR.txt"))
+loss <- -10000 * drop(returns %*% weights[, "Original weights"])
+prior <- sort(loss[(i - 500):(i - 1)], decreasing = TRUE)
+c(VaR = prior[6], ES = mean(prior[1:5]), realized = loss[i])
+```
+
+In thousands of US dollars, the three amounts are approximately 219.32,
+385.91 and 983.17. For a different risk exposure, use the second column of
+`weights` and compare the same date. In Chapter 5, use `rebalance-audit.csv`
+to trace each policy from the information date to the trade and its fee.
+
+## Re-estimate the additional market examples
+
+The [source commands](README.md#rebuild-the-additional-market-examples-from-provider-records)
+select provider records for Chapters 16, 19 and 21 in the current R session.
+They require provider access on first use. When running offline with only
+the ZIP, identify the regression statistics or SPXW summaries as inputs.
+A successful file check alone cannot establish independent re-estimation.

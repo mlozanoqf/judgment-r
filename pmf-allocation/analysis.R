@@ -917,7 +917,11 @@ res_plot_display <- res_plot_end("fig-pmf-allocation-full-history", res_plot_val
 if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
 
 ## ---- pmf-allocation-modern ----
-modern_allocation_results <- readRDS(file.path(res_module_dir, "data", "modern-allocation.rds"))
+source(file.path(res_module_dir, "..", "pmf-value-at-risk", "market-panel.R"), local = TRUE)
+source(file.path(res_module_dir, "modern.R"), local = TRUE)
+modern_allocation_results <- modern_allocation(
+  read_market_panel(file.path(res_module_dir, "..", "pmf-value-at-risk", "data"))
+)
 modern_allocation_summary <- modern_allocation_results$summary
 modern_allocation_witness <- modern_allocation_results$witness
 res_result_names <- c(res_result_names, "modern_allocation_summary", "modern_allocation_witness")

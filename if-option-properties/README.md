@@ -51,6 +51,11 @@ The book's review uses only the small derived summary and the figure
 evaluations included here. The source quote file stays with its
 provider. Follow the provider's terms for use of its sample.
 
+From the RStudio Console at the project root, `source("start.R")` and
+`prepare_sources(19)` retrieve and verify this sample in a local cache.
+Use `start_chapter(19)` and `start_chapter(21)` in the same session to
+rebuild the fitted surface and hedge comparison.
+
 With that archive available locally, re-estimate and check the summary
 from the companion root. The constrained fit uses `quadprog`, also
 installed for the allocation chapter.

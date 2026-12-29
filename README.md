@@ -8,6 +8,9 @@ and output files. The printed listings concentrate on the reasoning. The
 download includes the complete programs, their helpers and a project that
 runs them in order. You can begin without copying any code from the PDF.
 
+See [what each chapter recomputes](REPRODUCIBILITY.md) for the inputs,
+source checks and a worked example using the daily risk forecasts.
+
 ## Open the project
 
 1. Install [R 4.6.2](https://cran.r-project.org/) and, if you prefer an
@@ -85,29 +88,27 @@ or a missing or different package. Avoid updating packages mid-exercise.
 
 ## Reference inputs
 
-The ZIP includes the 19 Yahoo Finance files and five Kenneth French
-Data Library archives used in Chapters 1–5 and 11–13. Leave the five ZIP
-files inside the project compressed. The programs read those releases even
-when a provider revises historical observations. The one additional download
-is the 502-row input for Chapter 6. From the RStudio Console, run
+The ZIP includes both samples for Chapter 6. Leave the five Kenneth
+French ZIP files and the ECB ZIP inside the project compressed. With
+the R library restored, all 20 standard programs can run offline.
+Chapter 8 revisits results from Chapters 3, 6 and 7. Chapters 12 and 13
+share one program.
+
+From the RStudio Console, check the [30 files](environment/book-inputs.tsv)
+that identify the market data releases listed below. This check compares
+SHA-256 fingerprints. It does not run a model or verify all data in the book.
 
 ```r
 source("start.R")
-fetch_book_inputs(6)   # once, with an Internet connection
-check_inputs()         # expect 25 of 25 reference inputs verified
+check_inputs()         # expect 30 of 30 reference inputs verified
+check_inputs(6)        # the original panel and five international files
+start_chapter(6)
 ```
 
-If you are reading another chapter, you can defer the Chapter 6 download.
-After package restoration and that download, all 20 standard programs
-can run offline. Chapter 8 revisits results from Chapters 3, 6 and 7.
-Chapters 12 and 13 share one program.
-
-The [inventory](environment/book-inputs.tsv) lists paths and SHA-256
-checksums. A fresh ZIP should give 24 verified files and one missing file
-before the Chapter 6 download. `check_inputs(11)` limits the check to one
-chapter. A status of `different` means the bytes changed. Even a change
-in file format or metadata can do that. A chapter stops before replacing
-a report if a required file differs.
+Five files serve both Chapters 5 and 6 and count once in the inventory.
+A status of `different` means the bytes changed. Even a change in file
+format or metadata can do that. A chapter stops before replacing a report
+if a required inventory file differs.
 
 | Chapter | Files | Where to identify the observations |
 |---|---:|---|
@@ -115,8 +116,9 @@ a report if a required file differs.
 | 2 | 4 | [Prices for AMZN, GOOG, META and NFLX](pmf-prices-returns/data/provider-manifest.json), including the preceding December close. |
 | 3 | 1 | [Apple daily observations and the evaluation calendar](pmf-robotrader/data/provider-manifest.json). |
 | 4 | 4 | [Visa, Mastercard, ten stocks and the S&P 500](pmf-return-beta/data/provider-manifest.json), plus the [total return index](pmf-return-beta/README.md). |
-| 5 | 1 | [The allocation sample](pmf-allocation/data/provider-manifest.json). Its file has the same name as a Chapter 4 file but different contents. |
-| 6 | 1 | [The author's 502-row file](https://github.com/mlozanoqf/tutorial_pmf/blob/297d4f1b943f40d692f183d24cb8cd01f4b76b57/dataR.txt). The [later risk comparison](pmf-value-at-risk/data/modern-market-sources.md) uses derived tables. Rebuilding those tables from raw vendor data is a separate exercise. |
+| 5 | 1 | [The earlier allocation sample](pmf-allocation/data/provider-manifest.json). |
+| 5 and 6 | 5 | [Four daily indices and the ECB exchange rates](pmf-value-at-risk/data/modern-market-sources.md). Both programs calculate their results from these observations. |
+| 6 | 1 | [The original 502-row panel](pmf-value-at-risk/data/dataR.txt) for the 2008 case, also used to estimate the fixed minimum-variance weights. |
 | 11 | 3 | [S&P 500 closing levels](ch03-garch/data/README.md) for estimation and the two evaluation windows. |
 | 12 and 13 | 6 | [FF3, FF5, momentum, 25 portfolios and FCNTX](ch04-asset-pricing/data/README.md) plus [12 industries](ch04-asset-pricing/data/industry-manifest.csv). |
 
@@ -135,7 +137,34 @@ before any other use. The code distribution grants no additional rights
 to redistribute third-party data. Chapter 7 [creates temporary keys](pmf-blockchain/README.md)
 in memory on each run.
 
-**To repeat the whole book**, run `Rscript run.R --all` in a terminal at the
+### Rebuild the additional market examples from provider records
+
+The offline Chapter 16 run recovers equity regressions from archived cross
+products. The SPXW sections of Chapters 19 and 21 use saved summaries.
+To repeat these three examples from individual observations, run the
+following in one R session after restoring the packages.
+
+```r
+source("start.R")
+prepare_sources()  # download missing files and select them for this session
+start_chapter(16)
+start_chapter(19)
+start_chapter(21)
+```
+
+Use `prepare_sources(16)` for the equity data alone or `prepare_sources(19)`
+for the Cboe sample shared by 19 and 21. Call the helper again in a new
+session to reuse the local cache. The first download requires Internet
+access and depends on provider availability and terms. Chapter 16 uses
+[Yahoo and Treasury observations](ch06-capital-structure/beta-sources.md).
+Both options chapters refit the [official demonstration sample](if-option-properties/README.md#spxw-demonstration-snapshot).
+A failed source check stops that calculation. A later provider revision
+can prevent a match. The file inventory above excludes these external
+records. Other cases, including [business valuation](ch05-business-valuation/data/ORLY-SOURCES.md),
+start from observations transcribed or extracted from filings and the stated
+case assumptions.
+
+**To repeat the standard runs**, run `Rscript run.R --all` in a terminal at the
 project root after restoring the library. This checks the inputs first and
 stops if any are missing or different. It runs the 20 programs in order and
 checks selected results against the book. This can take a long time. To

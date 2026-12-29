@@ -15,29 +15,35 @@ results.rds, source table payloads, CSVs, figures and session-info.txt.
 This package reproduces results, not the book.
 
 `data/dataR.txt` is the archived 502-row, seven-column input retrieved
-from https://raw.githubusercontent.com/mlozanoqf/tutorial_pmf/main/dataR.txt.
+from [the tutorial](https://github.com/mlozanoqf/tutorial_pmf/blob/297d4f1b943f40d692f183d24cb8cd01f4b76b57/dataR.txt).
 The file supplies four stock indices and three exchange rates for the
 case adapted from Hull (2015, chapters 22–23). Losses and allocations
 use thousands of dollars. The fifth-worst-loss VaR and interpolated type-7
-quantile are different retained estimates. The unrounded equal-weight normal
-VaR is 217.9751; Hull's quoted 217.757 is retained as a historical textbook value.
+quantile are different retained estimates. The normal VaR with equal observation
+weights is approximately 217.9751 in USD thousands. Hull's quoted 217.757 is retained as a historical textbook value.
 
 ## Rolling one-session forecasts, 2019–2026
 
-The standard run replays the published derived tables from
-`data/modern-risk.rds` and still computes the original 2008 example.
-To independently rebuild the allocation and modern risk tables from input
-files you can access under the data providers' terms, place the five source
-files described in [the acquisition record](data/modern-market-sources.md)
-in a directory and run from the companion-r root:
+The standard run reads `dataR.txt` and the five [market files](data/modern-market-sources.md)
+in this folder. All six come with the project. Run `source("start.R")` and
+`start_chapter(6)` from the project root. The program estimates the two
+allocations' losses from the raw closes and ECB rates. It writes
+`daily-risk-audit.csv` with 1,571 forecast dates for each of two portfolios
+and two confidence levels. For any row, check that the last return in
+the 500-return window ends before the forecast date. The original and
+minimum-variance weights are held fixed throughout the exercise.
+
+To examine just the international market comparison in both chapters,
+run the following from the project root with the R library restored.
 
 ```sh
-Rscript pmf-value-at-risk/rebuild-modern.R /path/to/inputs /path/to/output
+Rscript pmf-value-at-risk/rebuild-modern.R pmf-value-at-risk/data output/market-audit
 ```
 
-The rebuild writes full-precision derived RDS objects and the per-date
-forecast and trading audit tables to the chosen output directory. It keeps
-the published reader outputs separate. The valuation measures combine
+This writes both trade and daily forecast records, with separate summary
+objects for comparison. The standard runs never load these outputs.
+
+The valuation measures combine
 local exchange closes with the ECB daily reference rates. The risk window
 contains 500 returns that end before the forecasted loss, omitting returns
 that span more than one session in any input series. The allocations

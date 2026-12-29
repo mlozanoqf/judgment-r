@@ -5,5 +5,7 @@ local({
  source("pmf-value-at-risk/setup.R",local=TRUE)
  source(file.path(res_module_dir,"analysis.R"),local=TRUE)
  res_save(environment(),res_output_dir)
+ utils::write.csv(modern_risk_results$forecasts, file.path(res_output_dir, "daily-risk-audit.csv"),
+                  row.names = FALSE)
  cat("Results written to",normalizePath(res_output_dir),"\n")
 })

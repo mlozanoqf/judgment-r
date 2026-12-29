@@ -83,8 +83,8 @@ historical table and rebalancing calculations use the original monthly panel.
 The USD 100 comparison uses a 252-return covariance window and the same
 four index and FX series that supply the updated VaR case. The fixed
 shrinkage weight is 25%. Each trade has a fee of 10 basis points per
-dollar bought or sold. The printed results replay from the compact derived
-`data/modern-allocation.rds` file. The standard run needs neither network
-access nor the inputs of the other chapter. The joint rebuild from
-authorized raw input files is documented in
-[the risk chapter's README](../pmf-value-at-risk/README.md).
+dollar bought or sold. The program reads the [shared index and currency
+files](../pmf-value-at-risk/data/modern-market-sources.md) directly. It
+does not require a prior run of Chapter 6. Each of the 95 trade dates has
+one row per policy in `rebalance-audit.csv`. Compare the information date
+with the trade date and reconcile the change in wealth with the fee.

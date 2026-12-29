@@ -5,5 +5,7 @@ local({
  source("pmf-allocation/setup.R",local=TRUE)
  source(file.path(res_module_dir,"analysis.R"),local=TRUE)
  res_save(environment(),res_output_dir)
+ utils::write.csv(modern_allocation_results$trades, file.path(res_output_dir, "rebalance-audit.csv"),
+                  row.names = FALSE)
  cat("Results written to",normalizePath(res_output_dir),"\n")
 })

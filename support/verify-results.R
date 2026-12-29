@@ -43,6 +43,11 @@ local({
       "pmf-allocation" = {
         close(csv("opt_rand_summary")$mean, 0.0264594165757804)
         x <- objects()
+        trades <- csv("rebalance-audit")
+        stopifnot(nrow(trades) == 285L, length(unique(trades$date)) == 95L,
+                  all(trades$window_end <= trades$information_date),
+                  all(trades$information_date < trades$date))
+        close(trades$wealth_after, trades$wealth_before * (1 - 0.001 * trades$traded))
         w <- x$opt_roi2$weights
         stopifnot(sum(w) >= 0.99, sum(w) <= 1.01)
         path <- as.numeric(as.matrix(x$fang)[, names(w)] %*% w)
@@ -53,6 +58,16 @@ local({
       },
       "pmf-value-at-risk" = {
         close(csv("Results")$VaR[1], 253.385)
+        panel <- csv("daily-risk-audit")
+        stopifnot(nrow(panel) == 6284L, length(unique(panel$date)) == 1571L,
+                  !anyDuplicated(panel[c("portfolio", "level", "date")]),
+                  all(panel$last_return <= panel$preceding_close),
+                  all(panel$preceding_close < panel$date), all(panel$ES >= panel$VaR))
+        close(panel$excess, panel$realized - panel$VaR)
+        day <- subset(panel, date == "2020-03-12" & level == .99 & portfolio == "Original weights")
+        stopifnot(nrow(day) == 1L)
+        close(c(day$VaR, day$ES, day$realized),
+              c(219.318449345112, 385.908722036875, 983.169036719479))
         loss <- objects()
         tails <- function(z) {
           stopifnot(length(z) == 500L)

@@ -10,8 +10,8 @@ Rscript if-greeks/run.R
 implements the five principal Greeks, vanna and volga, signed contract aggregation,
 local approximations and the cash ledger. Pricing reuses the existing
 `../if-option-properties/helpers.R`; keep that module from the supplied package.
-The module uses base R and the shared results runtime. It requires no downloads,
-market dataset, random draws, added package or manuscript source.
+The illustrative book uses base R and the shared results runtime. The SPXW
+extension below has a separate market input.
 
 Day 0 inputs are S0=50, annual volatility=.30, continuously compounded rate=.05,
 remaining maturity=.5 years, no dividends and multiplier100. Elapsed days use
@@ -58,7 +58,9 @@ precision, while book tables apply display-only decimal formatting.
 For the SPXW volatility-stress extension, use the historical
 demonstration archive described in
 [`../if-option-properties/README.md`](../if-option-properties/README.md).
-Set `JUDGMENT_OPTION_SAMPLE` to the unmodified local ZIP to rerun the
+Use `prepare_sources(21)` after `source("start.R")` in the RStudio Console,
+then run `start_chapter(21)`. Alternatively, set `JUDGMENT_OPTION_SAMPLE`
+to the unmodified local ZIP to rerun the
 common price fit and the contract-by-contract portfolio revaluation.
 Without the archive, the chapter runs its illustrative stock-option
 book and reads the small recorded comparison for the SPXW example.

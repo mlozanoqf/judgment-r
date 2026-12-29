@@ -12,7 +12,8 @@ results.rds and session-info.txt. The regressions and covariance estimates
 are replayed from its small archived aggregate data file. The result names
 match the financing observations, investment hurdle and investment funding
 discussed in the chapter. `microsoft_beta_reference.pdf` plots the scaled
-Student t reference for the full-sample Microsoft HC3 interval. For a run from the source rows, see
+Student t reference for the full-sample Microsoft HC3 interval. To use source rows instead, run `prepare_sources(16)` after
+`source("start.R")`, then `start_chapter(16)`. See
 [Equity beta sources and replay](beta-sources.md).
 
 [Financing provenance](data/financing_provenance.md) documents the public

@@ -48,6 +48,15 @@ results <- capital_beta_replay(reference)
 results$estimates$MSFT$full$hc3
 ```
 
+To run the entire financing chapter with individual observations, use
+`source("start.R")`, `prepare_sources(16)` and `start_chapter(16)` in the
+same R session. The helper selects the source directory through
+`CAPITAL_BETA_RAW_DIR`. The program rebuilds the regressions and uses the
+newly estimated coefficients in the tables and figures. It stops if
+the fitted quantities disagree with the edition. The run log separately
+reports changes in the adjusted-close diagnostic, in basis points.
+That series is a cross-check. Only closes and distributions enter the fits.
+
 To reconstruct the full calculation from source, use a local cache for
 data the provider permits you to access. Keep that cache outside the
 companion. The optional source download needs the `curl` package, and

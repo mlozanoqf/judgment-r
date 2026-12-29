@@ -24,3 +24,8 @@ pmf-return-beta/data/provider-03.rds	7adc46f7d46b0d13c59e562229043488cb26bc12d7b
 pmf-return-beta/data/sp500tr-month-end.csv	ec80b6eb67fe70ef81d11dbb5d43fe0eada37e5b9c35f1597092d16332889193
 pmf-robotrader/data/AAPL-yahoo-response.json	c7d9d615955ad5893db5a10c3746f595e3b92e7d2005b2ca0c66cb1a259cbeb5
 pmf-value-at-risk/data/dataR.txt	42b8befd4a65028f4ef14a748e870df2bc41cd3ebf73b2e1dd9ed979066c346e
+pmf-value-at-risk/data/cac.json	a6871f0b05f7c8c8784ad534e90bf53f8c31d8754035996902065f81ad3423a8
+pmf-value-at-risk/data/dow.json	beecaffa34d74270aed42744b8c9863e8abe238dbd1150420e2f22939ed97730
+pmf-value-at-risk/data/ecb.zip	3aa3bb39efadd76fd014ccbd71428436f24eb4c3dc92f6b0eb15613299e65675
+pmf-value-at-risk/data/ftse.json	fecc7a55d3c81bfb61c379dcb97b855170beb3579b0bc64f07c12f8ade66ced0
+pmf-value-at-risk/data/nikkei.json	6e63ca4db5856091522bed039439f84db92d8df7b74117e22ef8f9500224fa77

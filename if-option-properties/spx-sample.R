@@ -1,9 +1,14 @@
 # Calculations for the Cboe DataShop demonstration archive. Supply the
 # archive obtained from the original provider; it is not part of this package.
-spx_read_sample <- function(archive) {
+spx_check_archive <- function(archive) {
   hash <- "981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e9bc2e08da24"
   if (!identical(digest::digest(file = archive, algo = "sha256"), hash))
     stop("The DataShop demonstration archive does not match the recorded file.")
+  invisible(archive)
+}
+
+spx_read_sample <- function(archive) {
+  spx_check_archive(archive)
   file <- "UnderlyingOptionsEODCalcs_2023-08-25_cgi_or_historical.csv"
   chain <- read.csv(unz(archive, file), stringsAsFactors = FALSE)
   valuation <- as.Date("2023-08-25")

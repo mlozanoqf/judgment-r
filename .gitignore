@@ -13,6 +13,3 @@ Rplots.pdf
 *.key
 *.pfx
 *.p12
-
-# Locally supplied reference inputs
-/pmf-value-at-risk/data/dataR.txt

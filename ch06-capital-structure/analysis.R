@@ -21,8 +21,24 @@ financing_maturity_chart_inputs <- function(maturities, borrowings) {
   data.frame(labels, amount_musd)
 }
 
-cs_disclosed_numbers <- function() {
-  market <- capital_beta_replay(readRDS(file.path(cs_data_dir, "beta-reference.rds")))
+cs_beta_inputs <- function(raw = Sys.getenv("CAPITAL_BETA_RAW_DIR")) {
+  reference <- readRDS(file.path(cs_data_dir, "beta-reference.rds"))
+  if (!nzchar(raw)) return(reference)
+  observed <- capital_beta_snapshot(raw)
+  # Adjusted closes enter a separate vendor cross-check. The regressions
+  # use closes and distributions, which must reproduce the edition.
+  fields <- setdiff(names(reference), "adjusted_return_gap")
+  comparison <- all.equal(observed[fields], reference[fields], tolerance = 1e-10)
+  if (!isTRUE(comparison))
+    stop("Source beta estimates differ from the edition: ", paste(comparison, collapse = ", "))
+  message("Change in adjusted-close diagnostic (basis points): ",
+          paste(signif(1e4 * (observed$adjusted_return_gap - reference$adjusted_return_gap), 5),
+                collapse = ", "))
+  observed
+}
+
+cs_disclosed_numbers <- function(beta_snapshot = cs_beta_inputs()) {
+  market <- capital_beta_replay(beta_snapshot)
   assumptions <- financing_market_rates(market$valuation_rate)
   weight <- cs_capital["MSFT", "debt_weight"]
   beta_check <- market$closing_prices$close[match(cs_balance$ticker, market$closing_prices$ticker)]

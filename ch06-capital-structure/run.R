@@ -9,8 +9,8 @@ local({
   frozen <- normalizePath(cs_data_dir, mustWork = TRUE)
   is_frozen <- function(paths) paths == frozen | startsWith(paths, paste0(frozen, "/"))
 
-  results <- cs_disclosed_numbers()
-  beta_snapshot <- readRDS(file.path(cs_data_dir, "beta-reference.rds"))
+  beta_snapshot <- cs_beta_inputs()
+  results <- cs_disclosed_numbers(beta_snapshot)
   microsoft_beta <- replay_capital_beta_fit(beta_snapshot$fits$MSFT$full)
   figures <- list(
     walmart_maturities = function() plot_financing_maturities(results$walmart_maturities),

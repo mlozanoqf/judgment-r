@@ -9,11 +9,15 @@ book_inputs <- function(chapter = NULL) {
   groups <- split(chapters$printed_chapter, chapters$results_module)
   stopifnot(all(module %in% names(groups)))
   files$Chapter <- unname(vapply(groups[module], paste, collapse = "/", FUN.VALUE = ""))
+  # Chapters 5 and 6 share the market files. Only Chapter 6 uses the 2008 panel.
+  shared <- module == "pmf-value-at-risk" & basename(files$File) != "dataR.txt"
+  files$Chapter[shared] <- "5/6"
   if (!is.null(chapter)) {
     if (length(chapter) != 1L || !chapter %in% chapters$printed_chapter)
       stop("Use a printed chapter number or 'unnumbered'.")
     wanted <- if (chapter == "8") c("3", "6", "7") else as.character(chapter)
-    files <- files[module %in% chapters$results_module[chapters$printed_chapter %in% wanted], ]
+    own <- module %in% chapters$results_module[chapters$printed_chapter %in% wanted]
+    files <- files[own | (shared & "5" %in% wanted), , drop = FALSE]
   }
   files
 }
@@ -118,7 +122,7 @@ fetch_book_inputs <- function(chapter = 6) {
   files <- missing_inputs(book_inputs(chapter))
   if (!nrow(files)) return(check_inputs(chapter))
   if (length(chapter) != 1L) stop("Select one chapter.")
-  if (chapter != 6)
+  if (chapter != 6 || any(basename(files$File) != "dataR.txt"))
     stop("Use a fresh project download to restore the archived files for this chapter.")
   source <- setNames("https://raw.githubusercontent.com/mlozanoqf/tutorial_pmf/297d4f1b943f40d692f183d24cb8cd01f4b76b57/dataR.txt",
                      "pmf-value-at-risk/data/dataR.txt")
@@ -141,4 +145,37 @@ fetch_book_inputs <- function(chapter = 6) {
   if (any(result$Status != "verified"))
     stop("Reference inputs remain missing. See README, Reference inputs.")
   invisible(result)
+}
+
+# Optional provider files live outside the project. A source run must fail
+# if a provider file cannot be read or the estimates do not reproduce.
+prepare_sources <- function(chapter = c(16, 19, 21),
+                            cache = tools::R_user_dir("judgment-r", "cache")) {
+  if (!length(chapter) || !all(chapter %in% c(16, 19, 21)))
+    stop("Use 16, 19 or 21. The market files for 5 and 6 are already included.")
+  dir.create(cache, recursive = TRUE, showWarnings = FALSE)
+  cache <- normalizePath(cache, winslash = "/", mustWork = TRUE)
+  if (16 %in% chapter) {
+    source(file.path(project, "ch06-capital-structure", "beta.R"), local = TRUE)
+    raw <- file.path(cache, "beta-2026-03")
+    download_capital_beta(raw)
+  }
+  if (any(chapter %in% c(19, 21))) {
+    source(file.path(project, "if-option-properties", "spx-sample.R"), local = TRUE)
+    sample <- file.path(cache, "cboe-2023-08-25.zip")
+    if (!file.exists(sample)) {
+      part <- tempfile(tmpdir = cache)
+      on.exit(unlink(part), add = TRUE)
+      status <- utils::download.file("https://datashop.cboe.com/download/sample/217",
+                                     part, mode = "wb", method = "libcurl", quiet = TRUE)
+      if (status != 0L) stop("Could not download the Cboe sample.")
+      spx_check_archive(part)
+      if (!file.rename(part, sample)) stop("Could not install the Cboe sample.")
+    }
+    spx_check_archive(sample)
+  }
+  if (16 %in% chapter) Sys.setenv(CAPITAL_BETA_RAW_DIR = raw)
+  if (any(chapter %in% c(19, 21))) Sys.setenv(JUDGMENT_OPTION_SAMPLE = sample)
+  message("Source files selected for this R session. Cache: ", cache)
+  invisible(cache)
 }

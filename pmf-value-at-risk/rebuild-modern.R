@@ -1,5 +1,5 @@
 # Run from companion-r. The output path may be outside the repository.
-# Input files are access-controlled by their providers and are acquired separately.
+# For the book use pmf-value-at-risk/data as INPUT_DIR. Use a separate output folder.
 args <- commandArgs(trailingOnly = TRUE)
 if (length(args) != 2L) {
   stop("Usage: Rscript --vanilla pmf-value-at-risk/rebuild-modern.R INPUT_DIR OUTPUT_DIR")

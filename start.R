@@ -80,10 +80,16 @@ local({
     module <- chapters$results_module[choice]
     missing <- missing_inputs(book_inputs(chapters$printed_chapter[choice]))
     if (nrow(missing)) {
-      hint <- if (module == "pmf-value-at-risk") "Run fetch_book_inputs(6)." else
-        "Restore this chapter from a fresh ZIP. See README, Reference inputs."
+      hint <- "Run import_book_inputs() and select the ZIP for this edition."
       stop("Missing reference files: ", paste(basename(missing$File), collapse = ", "),
            ". ", hint)
+    }
+    optional <- switch(module, "ch06-capital-structure" = "CAPITAL_BETA_RAW_DIR",
+                       "if-option-properties" = , "if-greeks" = "JUDGMENT_OPTION_SAMPLE")
+    if (!is.null(optional)) {
+      if (nzchar(Sys.getenv(optional))) message("Recomputing the market example from source rows.")
+      else message("Using the archived market summary. For source rows, run prepare_sources(",
+                   chapters$printed_chapter[choice], ") first.")
     }
     runner <- file.path(module, "run.R")
     if (!file.exists(file.path(project, runner))) stop("Missing chapter runner: ", runner)
@@ -150,7 +156,7 @@ local({
   }
 
   export <- parent.env(environment())
-  for (name in c("check_setup", "restore_packages", "check_inputs", "fetch_book_inputs", "import_book_inputs", "list_chapters", "start_chapter")) {
+  for (name in c("check_setup", "restore_packages", "prepare_sources", "check_inputs", "fetch_book_inputs", "import_book_inputs", "list_chapters", "start_chapter")) {
     assign(name, get(name), envir = export)
   }
 })

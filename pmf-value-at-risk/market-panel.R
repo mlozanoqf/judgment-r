@@ -10,6 +10,7 @@ read_market_close <- function(file, expected_symbol, column) {
                    tz = chart$meta$exchangeTimezoneName)
   values <- vapply(chart$indicators$quote[[1L]]$close,
                    function(value) if (is.null(value)) NA_real_ else value, numeric(1))
+  stopifnot(length(values) == length(dates), !anyNA(dates))
   series <- data.frame(date = dates, close = values)
   names(series)[2L] <- column
   series
@@ -22,6 +23,7 @@ read_market_panel <- function(directory) {
   rates <- utils::read.csv(unz(file.path(directory, "ecb.zip"), "eurofxref-hist.csv"),
                           na.strings = "N/A")
   rates$date <- as.Date(rates$Date)
+  stopifnot(!anyNA(rates$date))
   rate_series <- lapply(market_forex_names, function(currency) rates[c("date", currency)])
   series <- lapply(c(index_quotes, rate_series), function(x) {
     x <- x[!is.na(x[[2L]]) & x$date >= as.Date("2017-01-01") & x$date <= market_date_limit, ]
