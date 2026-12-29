@@ -89,7 +89,7 @@ prepare_capital_beta <- function(raw_dir = capital_beta_raw_dir()) {
   sources <- capital_beta_sources()
   paths <- setNames(file.path(raw_dir, sources$file), sources$name)
   if (!all(file.exists(paths))) {
-    stop("Beta source files are missing. Run download_capital_beta() first.")
+    stop("Beta source files are missing. Restore the edition inputs or check the supplied directory.")
   }
   assets <- c("WMT", "MSFT", "HD", "SPY")
   histories <- setNames(lapply(assets, function(ticker) {

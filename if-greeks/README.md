@@ -55,15 +55,11 @@ one-dollar-per-contract charge on all forty adjusted contracts, including legs
 with zero payoff. At default inputs the maximum nominal maturity loss is
 USD 499.19; the shortfall against cash is USD 1,005.49. Raw values keep full
 precision, while book tables apply display-only decimal formatting.
-For the SPXW volatility-stress extension, use the historical
-demonstration archive described in
-[`../if-option-properties/README.md`](../if-option-properties/README.md).
-Use `prepare_sources(21)` after `source("start.R")` in the RStudio Console,
-then run `start_chapter(21)`. Alternatively, set `JUDGMENT_OPTION_SAMPLE`
-to the unmodified local ZIP to rerun the
-common price fit and the contract-by-contract portfolio revaluation.
-Without the archive, the chapter runs its illustrative stock-option
-book and reads the small recorded comparison for the SPXW example.
+
+For the SPXW volatility stress, `start_chapter(21)` reads the
+[original DataShop ZIP](../if-option-properties/README.md#spxw-demonstration-snapshot)
+in the project, refits the surface and revalues each contract. This run
+works offline and is independent of any earlier Chapter 19 output.
 The SPXW result also records the October cut checks before and after
 interpolation and the two-sided hedge ledger. Recalculation tests
 both original volatility shocks on the two strike grids. The repair

@@ -26,12 +26,12 @@ It covers the introduction and 21 chapters in 20 programs.
 | 13 | The same execution as 12 carries the estimated exposures into the second pass and uses monthly observations for the moment conditions. |
 | 14 | The program computes operating cash, project comparisons, payoffs and choices from the stated examples. |
 | 15 | Contract terms, case assumptions and a dated Treasury curve row supply the cash-flow calculations. The published yield curve is an input. |
-| 16 | Financing inputs include dated extracts from filings and the published sector benchmark. The equity regressions can start from saved statistics or from the underlying prices, distributions and Treasury observations. |
+| 16 | Financing inputs include dated extracts from filings and the published sector benchmark. The program builds returns from the underlying prices, distributions and Treasury observations and fits the 60- and 36-month regressions. |
 | 17 | The valuation starts from extracted financial statements, dates, comparable transactions, market observations and scenarios. [Source notes](ch05-business-valuation/data/ORLY-SOURCES.md) describe a separate SEC extraction check. It requires a contact identity. |
 | 18 | Contract terms and price grids supply the payoff calculations. |
-| 19 | The program prices the illustrative contracts and builds the trees. The SPXW extension can use a summary or refit the Cboe sample. |
+| 19 | The program prices the illustrative contracts and builds the trees. The SPXW extension refits the Cboe sample in the project. |
 | 20 | The specified dynamics, random states and common shocks generate simulated paths and prices. |
-| 21 | The illustrative positions supply the Greeks and revaluations. The SPXW hedge comparison can use a summary or rebuild the fit and stress scenarios from the same Cboe sample as 19. |
+| 21 | The illustrative positions supply the Greeks and revaluations. The SPXW hedge comparison rebuilds the fit and stress scenarios from the same Cboe sample as 19. |
 
 ## Follow a forecast from the input files
 
@@ -74,8 +74,23 @@ to trace each policy from the information date to the trade and its fee.
 
 ## Re-estimate the additional market examples
 
-The [source commands](README.md#rebuild-the-additional-market-examples-from-provider-records)
-select provider records for Chapters 16, 19 and 21 in the current R session.
-They require provider access on first use. When running offline with only
-the ZIP, identify the regression statistics or SPXW summaries as inputs.
-A successful file check alone cannot establish independent re-estimation.
+The [chapter commands](README.md#rebuild-the-additional-market-examples-from-provider-records)
+run the fits from the local files. To inspect the observations directly,
+start at the project root after restoring the library.
+
+```r
+source("ch06-capital-structure/setup.R")
+market <- prepare_capital_beta(cs_data_dir)
+stopifnot(nrow(market$returns) == 60L,
+          all(market$returns$rate_date < market$returns$interval_start))
+source("if-option-properties/spx-sample.R")
+sample_file <- "if-option-properties/data/cboe-2023-08-25.zip"
+quotes <- spx_read_sample(sample_file)
+stopifnot(nrow(quotes$pairs) == 81L, all(table(quotes$pairs$expiration) == 27L))
+```
+
+The Treasury quote for each return must precede the beginning of its
+interval. The options have 27 matched call and put strikes in each of
+three expirations. These checks use the rows before any regression or
+surface fit. See the [beta example](ch06-capital-structure/beta-sources.md)
+for a direct comparison with a regression fitted in R.

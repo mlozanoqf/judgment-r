@@ -397,5 +397,5 @@ local({
 res_plot_end("fig-if-greeks-path", NULL)
 ## ---- if-greeks-spx-hedge ----
 res_current_block <- "if-greeks-spx-hedge"
-g_spx_hedges <- spx_replay_summary(res_module_dir, "spx-hedges", spx_hedge_comparison)
+g_spx_hedges <- spx_hedge_comparison(spx_project_fit(res_module_dir))
 res_capture("if-greeks-spx-hedge", { g_spx_hedges$comparison })

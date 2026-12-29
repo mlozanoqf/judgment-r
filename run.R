@@ -15,7 +15,7 @@ local({
   } else if (identical(args, "--all")) {
     # Never report a partial collection or a stale report as a fresh full run.
     if (any(check_inputs()$Status != "verified"))
-      stop("Resolve the missing or changed data before running the whole book.")
+      stop("Restore the missing or changed inputs before running the whole book.")
     programs <- unique(list_chapters()$results_module)
     for (module in programs) start_chapter(module, open = FALSE)
     setwd(project)

@@ -1,5 +1,4 @@
-# Calculations for the Cboe DataShop demonstration archive. Supply the
-# archive obtained from the original provider; it is not part of this package.
+# The same local DataShop demonstration supplies Chapters 19 and 21.
 spx_check_archive <- function(archive) {
   hash <- "981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e9bc2e08da24"
   if (!identical(digest::digest(file = archive, algo = "sha256"), hash))
@@ -153,13 +152,11 @@ spx_review_summary <- function(fit) {
        pairs = nrow(fit$pairs), calendar_points = length(fit$grid))
 }
 
-spx_replay_summary <- function(module, name, calculate) {
-  saved <- readRDS(file.path(module, "data", paste0(name, ".rds")))
-  archive <- Sys.getenv("JUDGMENT_OPTION_SAMPLE")
-  if (!nzchar(archive)) return(saved)
-  recalculated <- calculate(spx_fit_sample(archive))
-  stopifnot(isTRUE(all.equal(recalculated, saved, tolerance = 1e-10)))
-  recalculated
+spx_project_fit <- function(module) {
+  archive <- file.path(module, "..", "if-option-properties", "data", "cboe-2023-08-25.zip")
+  if (!file.exists(archive))
+    stop("Missing Cboe sample. Restore the original ZIP with import_book_inputs() from the project archive.")
+  spx_fit_sample(archive)
 }
 
 spx_plot_smiles <- function(smile) {

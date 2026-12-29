@@ -1146,7 +1146,7 @@ res_capture("if-option-properties-hull-parity-output-01", { hull_parity })
 
 ## ---- if-option-properties-spx-market ----
 res_current_block <- "if-option-properties-spx-market"
-spx_market <- spx_replay_summary(res_module_dir, "spx-demonstration", spx_review_summary)
+spx_market <- spx_review_summary(spx_project_fit(res_module_dir))
 res_capture("if-option-properties-spx-parity", { spx_market$parity })
 
 ## ---- fig-if-option-properties-spx-smile ----

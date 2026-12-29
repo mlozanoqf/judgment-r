@@ -111,7 +111,13 @@ local({
           cat(sprintf("Average RMSE %.12f (Linux reference %.12f) ", rmse, 674.837226767069))
           close(round(rmse, 2), 674.84)
         } else {
-          close(rmse, 674.837226767069, 1e-6)
+          # The two 4.6.2 reference runs agree on the decisions but differ
+          # in the last digits after fitting the network. Keep the tolerance.
+          windows <- .Platform$OS.type == "windows"
+          expected <- if (windows) 674.837243525981 else 674.837226767069
+          cat(sprintf("Average RMSE %.12f (%s reference %.12f) ", rmse,
+                      if (windows) "Windows" else "Linux", expected))
+          close(rmse, expected, 1e-6)
         }
         close(y$test_scores$rmse[y$test_scores$model == "Regression tree"],
               519.949445589452, 1e-6)
@@ -146,6 +152,11 @@ local({
         close(tail(x$closing, 1), 0)
       },
       "ch06-capital-structure" = {
+        fit <- csv("candidate_betas")
+        ms <- subset(fit, ticker == "MSFT")
+        close(c(ms$beta_60, ms$se_60, ms$beta_36, ms$se_36),
+              c(1.110165630903, 0.124215796960, 1.091446412840, 0.210629327776))
+        close(csv("beta_to_wacc")$wacc[2], 0.096960911138)
         x <- csv("follow_on_recheck")
         close(x$executable_debt[2], 6.91)
         stopifnot(x$minimum_maturity_cash[2] >= 15, x$next_maturity_cash[2] < 15)
@@ -161,13 +172,24 @@ local({
         close(x$pl, -x$ps)
         close(x$cl - x$pl, x$ST.seq - x$K)
       },
-      "if-option-properties" = close(csv("hull_convergence")$Call[1], 8.48198584932),
+      "if-option-properties" = {
+        close(csv("hull_convergence")$Call[1], 8.48198584932)
+        spx <- objects()$spx_market
+        stopifnot(spx$pairs == 81L, all(spx$parity$forward_bid <= spx$parity$forward),
+                  all(spx$parity$forward <= spx$parity$forward_ask))
+        close(spx$parity$forward, c(4423.63335103137, 4443.44187590016, 4457.55051515248))
+      },
       "if-wiener" = {
         x <- csv("hull_bs_integral")
         close(x$Value[match(c("Call (integral)", "Call (c.bs)"), x$Quantity)],
               rep(7.11562739299, 2))
       },
       "if-greeks" = {
+        hedges <- objects()$g_spx_hedges
+        close(hedges$baseline_forward, 4443.44187590016)
+        close(hedges$comparison$purchase, c(0, 5770, 5700))
+        close(hedges$comparison$parallel, c(-5557.1192604, -1455.9685543, -1910.5951211), 1e-4)
+        close(hedges$comparison$skew, c(-5557.1192604, 147.6681607, 2324.9857778), 1e-4)
         x <- csv("g_ledger")
         close(sum(x$Adjusted[c(2, 4)]), 19960)
         close(x$Adjusted[5], 20000 - x$Adjusted[3])

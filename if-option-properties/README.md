@@ -43,29 +43,22 @@ floating-point repetitions of the same discrete state, not distinct states.
 
 The public Cboe DataShop Option EOD Summary demonstration archive at
 <https://datashop.cboe.com/download/sample/217> supplies the 3:45 p.m.
-New York snapshot on August 25, 2023. Keep the ZIP supplied by DataShop
-intact and outside the repository and results package. The archive hash
-checked by `spx_read_sample()` is
+New York snapshot on August 25, 2023. Both option chapters read
+[`data/cboe-2023-08-25.zip`](data/cboe-2023-08-25.zip) directly.
+Keep it compressed. The SHA-256 checked by `spx_read_sample()` is
 `981be1aafe6970e798d5be42f049e6c5b6e507f01cb1509ab513e9bc2e08da24`.
-The book's review uses only the small derived summary and the figure
-evaluations included here. The source quote file stays with its
-provider. Follow the provider's terms for use of its sample.
 
-From the RStudio Console at the project root, `source("start.R")` and
-`prepare_sources(19)` retrieve and verify this sample in a local cache.
-Use `start_chapter(19)` and `start_chapter(21)` in the same session to
-rebuild the fitted surface and hedge comparison.
+From the RStudio Console at the project root, after restoring the library,
+run either chapter independently.
 
-With that archive available locally, re-estimate and check the summary
-from the companion root. The constrained fit uses `quadprog`, also
-installed for the allocation chapter.
-
-```sh
-JUDGMENT_OPTION_SAMPLE=/your/path/to/the-archive.zip Rscript if-option-properties/run.R
-JUDGMENT_OPTION_SAMPLE=/your/path/to/the-archive.zip Rscript if-greeks/run.R
+```r
+source("start.R")
+start_chapter(19)
+start_chapter(21)
 ```
 
-The same forward and constrained price fit is used in both chapters.
-The procedure never exports the quote file or the full fitted node
-matrix. Without the optional variable, execution reads only the
-recorded demonstration summaries and runs the earlier examples.
+Both programs check the bid and ask sizes and the identity of the 81
+matched pairs, infer the forwards and fit the constrained prices with
+`quadprog`. Chapter 21 revalues the hedge positions under each stress.
+The reports contain the comparisons. The source observations remain
+in the original ZIP at the path above.

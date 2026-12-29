@@ -19,5 +19,6 @@ restore_packages <- function() {
   state <- check_setup()
   if (anyNA(state$installed) || any(state$installed != state$reference))
     stop("Some packages still differ. Restart R and run check_setup() before using the results.")
+  prepare_sources()
   invisible(state)
 }

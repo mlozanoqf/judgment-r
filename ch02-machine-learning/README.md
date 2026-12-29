@@ -43,7 +43,9 @@ Linux. The test RMSE of the average was 674.837226767069 on Linux and
 674.837243525981 in the Windows run, in USD millions. Both give 674.84
 at two decimals. The ranking by test RMSE was unchanged.
 
-The strict comparison against the reference detects this difference.
+The strict check uses the Windows reference on Windows and the Linux
+reference elsewhere. It prints the reference and measured RMSE. Both
+checks use the same tolerance of 0.000001 million USD.
 It also matters which intermediate result you inspect. For example, the
 network with five hidden units and zero penalty had a mean validation
 RMSE of 1,155.84 on Linux and 1,169.54 in the Windows run. The two runs

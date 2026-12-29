@@ -7,14 +7,13 @@ Rscript ch06-capital-structure/run.R
 ~~~
 
 A first argument selects an output directory. The default is this module's
-output folder. The offline run uses base R and writes CSVs, figures,
-results.rds and session-info.txt. The regressions and covariance estimates
-are replayed from its small archived aggregate data file. The result names
-match the financing observations, investment hurdle and investment funding
-discussed in the chapter. `microsoft_beta_reference.pdf` plots the scaled
-Student t reference for the full-sample Microsoft HC3 interval. To use source rows instead, run `prepare_sources(16)` after
-`source("start.R")`, then `start_chapter(16)`. See
-[Equity beta sources and replay](beta-sources.md).
+output folder. With the project library installed, `source("start.R")` and
+`start_chapter(16)` also produce the chapter report under `output/`.
+Both routes construct monthly returns and estimate the regressions from
+the included market observations. The program writes CSVs, figures,
+`results.rds` and `session-info.txt`. The figure `microsoft_beta_reference.pdf`
+plots the scaled Student t reference for the full-sample Microsoft HC3
+interval. See [Equity beta sources and calculations](beta-sources.md).
 
 [Financing provenance](data/financing_provenance.md) documents the public
 filing dates, claim definitions, note terms and other worked-example data.
@@ -53,11 +52,10 @@ Change only `cash1` to 89.875 and rerun the last three lines. Both
 projections now start from the same new balance. `follow_on_recheck.csv`
 reports both runs, one per observed balance. The default loan increment
 is 0.01 million. Compare `minimum_maturity_cash` and `next_maturity_cash`
-with the floor. An infeasible budget returns missing limits. The offline beta
-example starts by reading `archive` and recovering the slope from sums.
-Only the two listings under *Reconstructing the interval from monthly
-returns* need source observations. Continue with the residual diagnostics
-if you are working with the packaged data.
+with the floor. An infeasible budget returns missing limits. To inspect the regression inputs,
+use `market_data <- prepare_capital_beta(cs_data_dir)` and open
+`market_data$returns`. The listings under *Reconstructing the interval
+from monthly returns* use these rows.
 
 `rate_comparison.csv` holds the ten operating receipts fixed. Its first
 row deliberately misuses the borrowing rate. It is excluded from
