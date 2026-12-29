@@ -13,3 +13,6 @@ Rplots.pdf
 *.key
 *.pfx
 *.p12
+
+/my-work/
+/.judgment-updates/

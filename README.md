@@ -11,16 +11,20 @@ runs them in order. You can begin without copying any code from the PDF.
 See [what each chapter recomputes](REPRODUCIBILITY.md) for the inputs,
 source checks and a worked example using the daily risk forecasts.
 
+Already using the book? See [Keep your work and update the book](#keep-your-work-and-update-the-book).
+
 ## Open the project
 
 1. Install [R 4.6.2](https://cran.r-project.org/) and, if you prefer an
    interactive editor, [RStudio Desktop](https://posit.co/download/rstudio-desktop/).
    RStudio uses an existing installation of R. The command `R.version.string`
    in its Console shows the version in use.
-2. Go to [the GitHub repository](https://github.com/mlozanoqf/judgment-r).
-   Choose **Code → Download ZIP** and extract all files into a writable
-   directory. Cloning is optional. Keep all subfolders and hidden files
-   together. You do not need to connect RStudio to GitHub. See
+2. For the exact edition in your PDF, follow **ZIP for this edition** in
+   *Using the Book and Companion Resources*. For the latest version, go to
+   [the GitHub repository](https://github.com/mlozanoqf/judgment-r).
+   Choose **Code → Download ZIP** there. Extract just one copy into a writable
+   directory. You need neither Git nor a GitHub account. Keep all subfolders
+   and hidden files together. You do not need to connect RStudio to GitHub. See
    [Reference inputs](#reference-inputs) for data access by chapter.
 3. Double-click **Judgment.Rproj** in the extracted folder. The directory
    containing that file, `start.R` and `renv.lock` is the project root.
@@ -86,6 +90,118 @@ or a missing or different package. Avoid updating packages mid-exercise.
   The Windows binary inventory is for x86-64 only. The separate optional
   3D rendering environment is described in the
   [factor-model guide](ch04-asset-pricing/README.md).
+
+## Keep your work and update the book
+
+**Where do I save my exercises?** The first time you run `source("start.R")`,
+R creates `my-work/` in your project. Use **File → New File → R Script** in
+RStudio and save the script as `my-work/exercises/loan.R`. Put your own
+assignments, projects, data and results in the other folders inside
+`my-work/`. Keep a separate backup of your work as you would for any course.
+A chapter run replaces its report in `output/`. An update leaves both
+`output/` and `my-work/` alone.
+
+After running Chapter 15, save these lines in your script. Click **Run**
+on each line. After the second payment the balance is about USD 51.49.
+
+```r
+loan <- read.csv("output/ch07-valuing-cash-flows/quarterly-loan.csv")
+loan$closing[loan$month == 6]
+```
+
+**When you come back**, open the same `Judgment.Rproj`. Open your saved
+script and run it from the first line to read the table again. Change 6
+to 9 to find the balance after the third payment. You can read existing
+files offline. To regenerate them, load `start.R` and run `start_chapter(15)`.
+Neither action checks for updates or reinstalls packages.
+
+**Should I update?** Stay with the ZIP linked in your PDF if you need its
+exact data and results for an assignment. You can keep another edition in
+a separate folder. To see what has changed on GitHub, go online and enter
+these lines in the Console of your existing ZIP project.
+
+```r
+source("start.R")
+check_for_updates()
+```
+
+R downloads a temporary copy for comparison. It shows the installed and
+available reader editions, file changes, affected chapter folders, changes
+to reference inputs and package requirements. Shared code can affect
+several chapters. The reader edition counts releases of the R files.
+The short revision in the PDF identifies the corresponding GitHub download.
+An edit to the PDF alone may leave the R files unchanged. The commands
+update the R project on your computer. They do not replace your PDF or
+upload your work. If you see `This copy is up to date.`, you are done.
+You can stop here and continue working with your current files.
+
+**To accept an update**, save your work, finish any chapter runs and close
+other sessions using this folder. In the same Console enter
+
+```r
+update_judgment()
+```
+
+Read the fresh comparison. Choose **Yes** to install or **No** to keep your
+copy. The updater checks the files, saves the previous book files and
+replaces only the ones that changed. It reuses your project library. If
+package requirements change, the normal restoration step can obtain missing
+or different versions. A different required version of R calls for a separate
+project. Git checkouts use Git instead of this ZIP updater.
+
+Reopen the same `Judgment.Rproj` after an update. Confirm the setup, rerun
+the chapter you need and then open your own script. Previously generated
+reports describe the last run until you regenerate them.
+
+```r
+source("start.R")
+check_setup()
+check_inputs()
+start_chapter(15)
+```
+
+If you only use base R for Chapter 15 you can defer the full library setup.
+For an offline file comparison, supply a ZIP obtained directly from this
+repository, for example `check_for_updates(file.choose())`. To install from
+that ZIP use `update_judgment(file.choose())`. Use only trusted book ZIPs.
+You may need internet access for a change in package requirements.
+
+### Earlier downloads without the update commands
+
+After `source("start.R")`, run `exists("check_for_updates")`. If the
+answer is `TRUE`, skip this step. To upgrade
+the earlier ZIPs `09eeb2f` and `43cde40` once, download the current project
+and extract it **in a separate folder**. Keep the original folder intact.
+Open the **old** `Judgment.Rproj`. In its Console run
+
+```r
+source(file.choose())
+```
+
+Select **upgrade.R** at the top of the **new** official download.
+Confirm that the path printed on screen is your old project before saying
+yes. Reopen that original project and follow the checks above. Its packages
+and personal files stay in place. If your download is older or unrecognized,
+keep it and use a separate fresh project. Copy over your own scripts and
+personal data only.
+
+### If an update stops
+
+- **A file was edited or a name is already in use.** Nothing is overwritten.
+  Save your version under `my-work/`. Restore the book file from the ZIP of
+  your installed edition, or move the conflicting personal file to `my-work/`.
+  Retry the check. If in doubt, keep your folder and use a separate copy.
+- **Connection or verification failed.** Keep your current files, check your
+  connection and retry. Avoid extracting a new ZIP over an existing project.
+- **Return to the previous files.** After a successful update, run
+  `source("start.R")` and then `undo_judgment_update()` and confirm. The
+  backup covers book files. Reopen the project, check the packages and
+  restore them if needed. Rerun the chapter for the restored edition.
+- **R was interrupted during installation.** Close other sessions. If a
+  pending update is reported, run `source(".judgment-updates/pending/recover.R")`
+  from the project root. Keep the backup if recovery reports a conflict.
+  An interrupted first upgrade can be retried from the separate download
+  after recovery.
 
 ## Reference inputs
 
