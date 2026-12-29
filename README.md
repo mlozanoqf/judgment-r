@@ -72,9 +72,10 @@ or a missing or different package. Avoid updating packages mid-exercise.
 - **Windows x86-64.** The helper retrieves archived builds from dated Posit
   Public Package Manager snapshots and the R-only source of `tidymodels`
   from the CRAN archive. It checks each download against
-  [the SHA-256 inventory](environment/windows-4.6.2.tsv) before calling
-  `renv::restore()`. Keep `renv/cellar` in place for retries. Downloaded
-  archives and the installed library are local to your copy.
+  [the SHA-256 inventory](environment/windows-4.6.2.tsv) and installs the
+  verified files directly into the project's `renv` library. This keeps
+  Windows from trying to compile packages already supplied as binaries.
+  Leave `renv/cellar` in place so a retry can reuse verified downloads.
 - **Linux.** The reference runs used x86-64. Source installations may need
   compilers for C, C++ and Fortran and development libraries. On Debian
   these include `libcurl4-openssl-dev`, `libssl-dev`, `libxml2-dev`,
@@ -235,6 +236,7 @@ required packages already on its default library paths.
 | R cannot find `start.R` | Extract the whole ZIP, open `Judgment.Rproj` and run `getwd()`. The folder should contain `start.R`. |
 | R cannot find `start_chapter` | Run `source("start.R")` in the current session. |
 | Wrong R version or project library | Select R 4.6.2 in RStudio and restart the project. Check that `.Rprofile` and `renv/activate.R` were extracted. If needed run `source("renv/activate.R")` at the project root. |
+| `renv` reports an out-of-sync project after setup | Run `source("start.R")` and `check_setup()`. Restore if versions differ. If all 225 match, inspect `renv::status()`. Its scan can miss packages loaded by name and flag `av`, `rgl` and `rayshader` from the separate [graphics environment](ch04-asset-pricing/README.md). Keep the edition lockfile intact. |
 | Packages are missing or differ | Run `check_setup()`, then `restore_packages()`. Restart R before trying the chapter again. |
 | Download or checksum error | Check connectivity, space, your proxy and certificates. Move a damaged archive named in the message out of `renv/cellar` and retry. Keep TLS and checksum verification enabled. |
 | A chapter needs archived inputs | Run `check_inputs()` and follow **Reference inputs** above. |

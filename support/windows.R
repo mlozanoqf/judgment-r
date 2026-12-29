@@ -1,5 +1,5 @@
 # CRAN typically serves only the newest Windows build. Keep the verified
-# releases in the project cellar so renv can install older ones without a compiler.
+# releases in the project cellar for direct installation without a compiler.
 prepare_windows_packages <- function(project) {
   if (R.version$arch != "x86_64")
     stop("These binaries require 64-bit R for Windows on x86-64.")

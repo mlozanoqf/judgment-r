@@ -13,9 +13,20 @@ restore_packages <- function() {
   }
   if (.Platform$OS.type == "windows") {
     source(file.path(project, "support", "windows.R"), local = TRUE)
-    prepare_windows_packages(project)
+    # Use the archives that just passed the edition checks. A second CRAN
+    # lookup can select source builds in place of the verified Windows ZIPs.
+    archives <- as.character(prepare_windows_packages(project))
+    binary <- endsWith(archives, ".zip")
+    if (any(binary))
+      utils::install.packages(archives[binary], lib = .libPaths()[1L],
+                              repos = NULL, type = "win.binary")
+    # The only source archive in this inventory is the R-only tidymodels package.
+    if (any(!binary))
+      utils::install.packages(archives[!binary], lib = .libPaths()[1L],
+                              repos = NULL, type = "source")
+  } else {
+    renv::restore(project = project, prompt = FALSE)
   }
-  renv::restore(project = project, prompt = FALSE)
   state <- check_setup()
   if (anyNA(state$installed) || any(state$installed != state$reference))
     stop("Some packages still differ. Restart R and run check_setup() before using the results.")
