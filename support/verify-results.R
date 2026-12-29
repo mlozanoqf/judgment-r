@@ -66,6 +66,9 @@ local({
         y <- objects()
         stopifnot(x$tx_id[1] == "tx3", x$status[1] == "Accepted",
                   isTRUE(y$signature_valid), identical(y$altered_signature_valid, FALSE),
+                  identical(y$recovered_note, charToRaw("Alice pays Bob 10 with fee 0.1")),
+                  length(y$signature) == 256L, length(y$cipher_text) == 256L,
+                  !any(c("alice_key", "bob_key") %in% names(y)),
                   identical(y$mined_block_summary$chain_valid, c(TRUE, FALSE)))
       },
       "ch01-fpp3" = {
@@ -159,7 +162,7 @@ local({
     cat("OK\n")
     n <- n + 1L
   }
-  if (n == 0L || ("all" %in% commandArgs(TRUE) && n != length(modules)))
+  if (n == 0L || (any(commandArgs(TRUE) %in% c("all", "--all")) && n != length(modules)))
     stop("Run the missing chapters first. Found ", n, " of ", length(modules), " reports.")
   cat(n, "chapter programs checked. These are selected results.\n")
 })

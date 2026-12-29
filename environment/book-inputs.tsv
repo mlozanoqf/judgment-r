@@ -9,8 +9,6 @@ ch04-asset-pricing/data/asset-pricing/crsp-202607/downloaded-2026-09-10/portfoli
 ch04-asset-pricing/data/asset-pricing/crsp-202609/downloaded-2026-12-07/industries_12.zip	78ff32de9b3b308c96beb48a5f6f8ae06209495ef63ee6efa274d6bdbb491b86
 ch04-asset-pricing/data/asset-pricing/fcntx/downloaded-2026-09-10/FCNTX_daily_prices.csv	c98977eff76d21de7e94d32794f5eec739f4e7a01f71f95e585e229527930e2c
 pmf-allocation/data/provider-01.rds	2b752e3e7a0646d21496f388400ad0d2ec2b11cee436e35363a6fb7c2a3a1ad4
-pmf-blockchain/data/demo-key-1.pem	aec0e541a98011c62c4c050a06505718b584cf3cd8e41ad714672c96af780338
-pmf-blockchain/data/demo-key-2.pem	6aa3f0192b39c8eb17761ac9409a1b655276769144b5dc6682fd967b601e4e8c
 pmf-financial-data/data/tq-01.rds	bc38fc26db70a2dda414f74e73124310ba1cb11f980b16ef5cc397135f2eede8
 pmf-financial-data/data/tq-02.rds	eb9193efbb4ef9e37087ab9365c181b39d22a0c3fb161e0d9430e13f1432331b
 pmf-financial-data/data/tq-03.rds	44310461b81bcf99d30e8ce65941373ed65ebc76f96f3a86341038a78dc79993

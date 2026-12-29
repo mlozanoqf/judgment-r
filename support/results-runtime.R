@@ -8,8 +8,6 @@ res_init <- function(module, directory, envir) {
  dir.create(file.path(directory,'data'),recursive=TRUE,showWarnings=FALSE)
  assign('res_inputs',list(),envir);assign('res_outputs',list(),envir);assign('res_tables',list(),envir);assign('res_plots',list(),envir)
  assign('res_input_index',0L,envir)
- assign('res_crypto_index',0L,envir)
- if(module=='pmf-blockchain'){assign('rsa_keygen',res_rsa_keygen,envir);assign('rsa_encrypt',res_rsa_encrypt,envir)}
  seedfile<-file.path(directory,'data','initial-rng-state.rds')
  if(get('res_mode',envir)=='record') {
   if(!exists('.Random.seed',.GlobalEnv,inherits=FALSE))invisible(runif(1))
@@ -72,7 +70,7 @@ res_plot_end <- function(id,value) {
 # Normalize only representation-specific environments, functions and timings.
 # All ordinary numbers, attributes, arrays, data frames and factor levels survive.
 res_normalize <- function(x) {
- if(inherits(x,'key'))return(openssl::write_pem(x))
+ if(inherits(x,'key'))stop('Private keys cannot be exported.')
  if(inherits(x,'igraph'))return(list(vertices=res_normalize(igraph::as_data_frame(x,what='vertices')),edges=res_normalize(igraph::as_data_frame(x,what='edges')),directed=igraph::is_directed(x),attributes=res_normalize(igraph::graph_attr(x))))
  if(is.environment(x))return('<environment>')
  if(is.function(x))return(paste(deparse(x),collapse='\n'))
@@ -120,25 +118,4 @@ res_save <- function(envir,directory) {
  }
  writeLines(capture.output(sessionInfo()),file.path(directory,'session-info.txt'))
  invisible(results)
-}
-
-# Freeze the first synthetic demonstration keys and randomized encryption bytes.
-# These public demonstration keys carry no funds or production authority.
-res_rsa_keygen <- function(bits=2048,...) {
- res_crypto_index<<-res_crypto_index+1L
- file<-file.path(res_input_dir,paste0('demo-key-',res_crypto_index,'.pem'))
- if(!file.exists(file)) {
-  if(res_mode!='record')stop('Missing frozen demonstration key')
-  openssl::write_pem(openssl::rsa_keygen(bits=bits,...),file)
- }
- openssl::read_key(file)
-}
-res_rsa_encrypt <- function(data,pubkey,...) {
- file<-file.path(res_input_dir,'demo-encryption.rds')
- fingerprint<-digest::digest(list(data=data,key=openssl::write_pem(pubkey)),algo='sha256')
- if(!file.exists(file)) {
-  if(res_mode!='record')stop('Missing frozen encryption fixture')
-  saveRDS(list(fingerprint=fingerprint,value=openssl::rsa_encrypt(data,pubkey,...)),file)
- }
- fixture<-readRDS(file);stopifnot(identical(fingerprint,fixture$fingerprint));fixture$value
 }

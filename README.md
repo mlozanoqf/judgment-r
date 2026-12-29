@@ -14,12 +14,11 @@ runs them in order. You can begin without copying any code from the PDF.
    interactive editor, [RStudio Desktop](https://posit.co/download/rstudio-desktop/).
    RStudio uses an existing installation of R. The command `R.version.string`
    in its Console shows the version in use.
-2. Extract the complete **emf-results-code.zip** supplied with the book
-   to a writable folder. Keep all subfolders and hidden files together.
-   If using [the GitHub code distribution](https://github.com/mlozanoqf/judgment-r), **Code → Download ZIP**
-   also works. Cloning is optional. You do not need to connect RStudio to
-   GitHub to run the files. See **Reference inputs** below for the additional
-   step for some chapters of the code distribution.
+2. Go to [the GitHub repository](https://github.com/mlozanoqf/judgment-r).
+   Choose **Code → Download ZIP** and extract all files into a writable
+   directory. Cloning is optional. Keep all subfolders and hidden files
+   together. You do not need to connect RStudio to GitHub. See
+   [Reference inputs](#reference-inputs) for data access by chapter.
 3. Double-click **Judgment.Rproj** in the extracted folder. The directory
    containing that file, `start.R` and `renv.lock` is the project root.
    Start with a short path such as `C:/Judgment` on Windows. Allow RStudio
@@ -86,30 +85,62 @@ or a missing or different package. Avoid updating packages mid-exercise.
 
 ## Reference inputs
 
-The complete book ZIP includes the reference inputs. Default chapter runs
-use the archived observations and random states offline. Download scripts
-are optional and write separate files. A later provider response can change
-an answer even with identical code. Keep the original inputs for comparisons.
-
-The public repository leaves 27 files out of Git. Chapters 1–6 and 11–13
-draw on 25 archived provider inputs. Chapter 7 uses two private demonstration
-keys kept in the full book archive. To add those files locally, run the commands below in the
-code project and select the **complete book ZIP** when prompted. You only
-need to do this once. Alternatively, work directly in the complete book ZIP
-after extraction.
+The ZIP includes the 19 Yahoo Finance files and five Kenneth French
+Data Library archives used in Chapters 1–5 and 11–13. Leave the five ZIP
+files inside the project compressed. The programs read those releases even
+when a provider revises historical observations. The one additional download
+is the 502-row input for Chapter 6. From the RStudio Console, run
 
 ```r
 source("start.R")
-import_book_inputs()
+fetch_book_inputs(6)   # once, with an Internet connection
+check_inputs()         # expect 25 of 25 reference inputs verified
 ```
 
-The importer reads the [file inventory](environment/book-inputs.tsv),
-checks the archived bytes against the reference hashes and refuses to
-overwrite different local data. Keep any provider restrictions on reuse
-and redistribution in mind. Each module documents its own sources.
-Chapters 9 and 10 use the same [monthly sales series](support/forecast-sales/README.md).
-The Chapter 7 demonstration keys and messages are teaching fixtures.
-See [Blockchain](pmf-blockchain/README.md) for the role of each file.
+If you are reading another chapter, you can defer the Chapter 6 download.
+After package restoration and that download, all 20 standard programs
+can run offline. Chapter 8 revisits results from Chapters 3, 6 and 7.
+Chapters 12 and 13 share one program.
+
+The [inventory](environment/book-inputs.tsv) lists paths and SHA-256
+checksums. A fresh ZIP should give 24 verified files and one missing file
+before the Chapter 6 download. `check_inputs(11)` limits the check to one
+chapter. A status of `different` means the bytes changed. Even a change
+in file format or metadata can do that. A chapter stops before replacing
+a report if a required file differs.
+
+| Chapter | Files | Where to identify the observations |
+|---|---:|---|
+| 1 | 5 | [Apple and S&P 500 requests](pmf-financial-data/data/README.md), including the different Apple date windows. |
+| 2 | 4 | [Prices for AMZN, GOOG, META and NFLX](pmf-prices-returns/data/provider-manifest.json), including the preceding December close. |
+| 3 | 1 | [Apple daily observations and the evaluation calendar](pmf-robotrader/data/provider-manifest.json). |
+| 4 | 4 | [Visa, Mastercard, ten stocks and the S&P 500](pmf-return-beta/data/provider-manifest.json), plus the [total return index](pmf-return-beta/README.md). |
+| 5 | 1 | [The allocation sample](pmf-allocation/data/provider-manifest.json). Its file has the same name as a Chapter 4 file but different contents. |
+| 6 | 1 | [The author's 502-row file](https://github.com/mlozanoqf/tutorial_pmf/blob/297d4f1b943f40d692f183d24cb8cd01f4b76b57/dataR.txt). The [later risk comparison](pmf-value-at-risk/data/modern-market-sources.md) uses derived tables. Rebuilding those tables from raw vendor data is a separate exercise. |
+| 11 | 3 | [S&P 500 closing levels](ch03-garch/data/README.md) for estimation and the two evaluation windows. |
+| 12 and 13 | 6 | [FF3, FF5, momentum, 25 portfolios and FCNTX](ch04-asset-pricing/data/README.md) plus [12 industries](ch04-asset-pricing/data/industry-manifest.csv). |
+
+**Keep the edition intact.** The four original French archives use CRSP
+202607. The 12-industry extension uses CRSP 202609. Replacing them with
+newer files can change estimated prices of risk even when the last month
+in a regression stays the same. Keep new research in a separate copy.
+To repair missing files, use `import_book_inputs()` and select the project's
+ZIP. The importer checks the bytes before copying and leaves existing
+files alone. If a file has changed, extract a fresh copy in another folder.
+
+The data are included for replication of this edition. Consult the
+[Yahoo terms](https://legal.yahoo.com/us/en/yahoo/terms/otos/index.html)
+and [Kenneth French Data Library](https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/data_library.html)
+before any other use. The code distribution grants no additional rights
+to redistribute third-party data. Chapter 7 [creates temporary keys](pmf-blockchain/README.md)
+in memory on each run.
+
+**To repeat the whole book**, run `Rscript run.R --all` in a terminal at the
+project root after restoring the library. This checks the inputs first and
+stops if any are missing or different. It runs the 20 programs in order and
+checks selected results against the book. This can take a long time. To
+work on just one chapter, use the menu below. Only the inputs for that
+chapter are checked.
 
 ## Choose a chapter and inspect the output
 
@@ -176,7 +207,7 @@ required packages already on its default library paths.
 | Wrong R version or project library | Select R 4.6.2 in RStudio and restart the project. Check that `.Rprofile` and `renv/activate.R` were extracted. If needed run `source("renv/activate.R")` at the project root. |
 | Packages are missing or differ | Run `check_setup()`, then `restore_packages()`. Restart R before trying the chapter again. |
 | Download or checksum error | Check connectivity, space, your proxy and certificates. Move a damaged archive named in the message out of `renv/cellar` and retry. Keep TLS and checksum verification enabled. |
-| A chapter needs archived inputs | Use the full book archive or follow **Reference inputs** above. |
+| A chapter needs archived inputs | Run `check_inputs()` and follow **Reference inputs** above. |
 | Windows cannot create files | Use a short writable folder outside synchronized or protected directories. Close open output files before rerunning. |
 | A run stops or the browser stays closed | Read `output/<module>-error.log`. A previous successful report may still be present. For a successful run, open the printed HTML path. |
 | A lock remains after interruption | Confirm no run of that chapter is active. Remove only the specific empty lock directory named in the message. |

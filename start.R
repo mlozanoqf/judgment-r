@@ -78,11 +78,12 @@ local({
     }
 
     module <- chapters$results_module[choice]
-    paths <- book_inputs()$File
-    required <- paths[startsWith(paths, paste0(module, "/"))]
-    if (any(!file.exists(file.path(project, required)))) {
-      stop("This chapter needs archived inputs. Run import_book_inputs() and select ",
-           "the complete emf-results-code.zip supplied with the book.")
+    missing <- missing_inputs(book_inputs(chapters$printed_chapter[choice]))
+    if (nrow(missing)) {
+      hint <- if (module == "pmf-value-at-risk") "Run fetch_book_inputs(6)." else
+        "Restore this chapter from a fresh ZIP. See README, Reference inputs."
+      stop("Missing reference files: ", paste(basename(missing$File), collapse = ", "),
+           ". ", hint)
     }
     runner <- file.path(module, "run.R")
     if (!file.exists(file.path(project, runner))) stop("Missing chapter runner: ", runner)
@@ -149,7 +150,7 @@ local({
   }
 
   export <- parent.env(environment())
-  for (name in c("check_setup", "restore_packages", "import_book_inputs", "list_chapters", "start_chapter")) {
+  for (name in c("check_setup", "restore_packages", "check_inputs", "fetch_book_inputs", "import_book_inputs", "list_chapters", "start_chapter")) {
     assign(name, get(name), envir = export)
   }
 })

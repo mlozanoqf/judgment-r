@@ -1,4 +1,4 @@
-# Chapter 4 reference data
+# Chapters 12 and 13 reference data
 
 The default calculation reads archived responses from the Kenneth French Data
 Library and Yahoo Finance. It does not substitute a third-party dataset.

@@ -1,10 +1,5 @@
 # Blockchain
 
-The GitHub download excludes both demonstration keys. From the project
-root, run `source("start.R")` and `import_book_inputs()`, then select the
-complete book archive. Keep those files local. If you are already working
-from the complete book archive, you can skip the import.
-
 From the extracted companion-r root, in a fresh R session:
 
 ```sh
@@ -19,13 +14,14 @@ search or result selection is performed. Outputs include full-precision
 results.rds, source table payloads, CSVs, figures and session-info.txt.
 This package reproduces results, not the book.
 
-The two `data/demo-key-*.pem` files are fixed RSA keys generated for the example,
-generated once by the original algorithm. They control no real wallet or
-account and are deliberately available with the example. `demo-encryption.rds`
-retains the first randomized ciphertext and its plaintext/public-key fingerprint.
-OpenSSL uses operating-system randomness, so an R seed alone cannot reproduce
-these bytes. The example still signs, verifies, rejects a changed message,
-decrypts, and tests the recovered message with the original algorithms.
+Each run creates two temporary RSA key pairs in memory with OpenSSL.
+Alice signs the transaction. Verification succeeds for Bob and fails when
+the recipient changes to Carol. Bob recovers the original payment note.
+The signature and ciphertext each occupy 256 bytes. Their contents and the
+public keys vary on each run. The printed results stay the same. No private
+key is read from disk or included in the report. Run the chapter with
+`start_chapter(7)` from the project to isolate the demonstration in a fresh
+process.
 
 R includes its version in the serialized message. The two original byte
 sequences in `data/demo-message-bytes.rds` keep the signature example

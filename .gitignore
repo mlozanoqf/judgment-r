@@ -15,30 +15,4 @@ Rplots.pdf
 *.p12
 
 # Locally supplied reference inputs
-/ch03-garch/data/daily-evaluation-prices.csv
-/ch03-garch/data/evaluation-prices.rds
-/ch03-garch/data/training-prices.rds
-/ch04-asset-pricing/data/asset-pricing/crsp-202607/downloaded-2026-09-10/ff3.zip
-/ch04-asset-pricing/data/asset-pricing/crsp-202607/downloaded-2026-09-10/ff5.zip
-/ch04-asset-pricing/data/asset-pricing/crsp-202607/downloaded-2026-09-10/momentum.zip
-/ch04-asset-pricing/data/asset-pricing/crsp-202607/downloaded-2026-09-10/portfolios_25.zip
-/ch04-asset-pricing/data/asset-pricing/crsp-202609/downloaded-2026-12-07/industries_12.zip
-/ch04-asset-pricing/data/asset-pricing/fcntx/downloaded-2026-09-10/FCNTX_daily_prices.csv
-/pmf-allocation/data/provider-01.rds
-/pmf-blockchain/data/demo-key-1.pem
-/pmf-blockchain/data/demo-key-2.pem
-/pmf-financial-data/data/tq-01.rds
-/pmf-financial-data/data/tq-02.rds
-/pmf-financial-data/data/tq-03.rds
-/pmf-financial-data/data/tq-05.rds
-/pmf-financial-data/data/tq-06.rds
-/pmf-prices-returns/data/AMZN-yahoo-response.json
-/pmf-prices-returns/data/GOOG-yahoo-response.json
-/pmf-prices-returns/data/META-yahoo-response.json
-/pmf-prices-returns/data/NFLX-yahoo-response.json
-/pmf-return-beta/data/provider-01.rds
-/pmf-return-beta/data/provider-02.rds
-/pmf-return-beta/data/provider-03.rds
-/pmf-return-beta/data/sp500tr-month-end.csv
-/pmf-robotrader/data/AAPL-yahoo-response.json
 /pmf-value-at-risk/data/dataR.txt

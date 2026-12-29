@@ -6,11 +6,20 @@ local({
   project <- dirname(normalizePath(script, winslash = "/", mustWork = TRUE))
   source(file.path(project, "start.R"), local = TRUE)
   args <- commandArgs(trailingOnly = TRUE)
-  if (length(args) > 1L) stop("Usage: Rscript run.R [chapter-number | module | --check]")
+  if (length(args) > 1L) stop("Usage: Rscript run.R [chapter-number | module | --check | --all]")
   if (!length(args)) {
     print(list_chapters(), row.names = FALSE)
   } else if (identical(args, "--check")) {
     check_setup()
+    check_inputs()
+  } else if (identical(args, "--all")) {
+    # Never report a partial collection or a stale report as a fresh full run.
+    if (any(check_inputs()$Status != "verified"))
+      stop("Resolve the missing or changed data before running the whole book.")
+    programs <- unique(list_chapters()$results_module)
+    for (module in programs) start_chapter(module, open = FALSE)
+    setwd(project)
+    source("support/verify-results.R", local = TRUE)
   } else {
     start_chapter(args, open = FALSE)
   }
