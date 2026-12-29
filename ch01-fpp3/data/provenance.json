@@ -1,0 +1,20 @@
+{
+  "source": "FRED",
+  "series": "S4248SM144NCEN",
+  "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=S4248SM144NCEN",
+  "downloaded_at_date": "2026-11-01",
+  "user_agent": "Mozilla/5.0",
+  "via_configured_proxy": true,
+  "sample_months": 154,
+  "training_months": 144,
+  "test_months": 10,
+  "first_month": "2010-01",
+  "last_training_month": "2021-12",
+  "last_test_month": "2022-10",
+  "unit": "USD millions, not seasonally adjusted",
+  "rng": "Full .Random.seed state recorded immediately before the first reference NNAR fit; no outcome-based seed search.",
+  "sha256": {
+    "fred-input.rds": "c01524d431d44857d33f8fd046a2ba556e2457bb86eec0732a276c25d50795a6",
+    "nnar-rng-state.rds": "dd1f9436daf26742e8c861708fc89dc85d9a47e59bcba50e0c2281ad355aee71"
+  }
+}

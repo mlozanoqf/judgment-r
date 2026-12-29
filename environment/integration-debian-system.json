@@ -1,0 +1,62 @@
+[
+  {
+    "package": "coinor-libsymphony-dev",
+    "file": "coinor-libsymphony-dev_5.7.2+dfsg-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinor-symphony/coinor-libsymphony-dev_5.7.2+dfsg-1_amd64.deb",
+    "sha256": "20c57837ee21eca8f0aa93def3eeabfcc4e35ff96c81efccdaea4f6ea1b8fb7a"
+  },
+  {
+    "package": "coinor-libsymphony3",
+    "file": "coinor-libsymphony3_5.7.2+dfsg-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinor-symphony/coinor-libsymphony3_5.7.2+dfsg-1_amd64.deb",
+    "sha256": "8bec36740b58ec3acc939ee6e059264c4ce7c8d407d9832c4234d04d0e8183f0"
+  },
+  {
+    "package": "coinor-libclp-dev",
+    "file": "coinor-libclp-dev_1.17.10+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/clp/coinor-libclp-dev_1.17.10+ds-1_amd64.deb",
+    "sha256": "bc9c4b8e2be1cf215166b71ab5d56275e2868b69863cfd4445c6eda6b797bf0b"
+  },
+  {
+    "package": "coinor-libclp1",
+    "file": "coinor-libclp1_1.17.10+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/clp/coinor-libclp1_1.17.10+ds-1_amd64.deb",
+    "sha256": "cd7030a2f97b5c0e9e45ec19425644685ec16f92f694c287d54724b9cef026e1"
+  },
+  {
+    "package": "coinor-libcgl-dev",
+    "file": "coinor-libcgl-dev_0.60.10+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinor-cgl/coinor-libcgl-dev_0.60.10+ds-1_amd64.deb",
+    "sha256": "c5c8a2dccac150bb9bf8a3325dde08493cd1c97f3cf0824128bef6b574bb3aa6"
+  },
+  {
+    "package": "coinor-libcgl1",
+    "file": "coinor-libcgl1_0.60.10+ds-1_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinor-cgl/coinor-libcgl1_0.60.10+ds-1_amd64.deb",
+    "sha256": "5b471e19b41fa46a9cec3f9370f58cdd9aa6ade54a7dbb63759bd8131920367f"
+  },
+  {
+    "package": "coinor-libosi-dev",
+    "file": "coinor-libosi-dev_0.108.11+ds-1+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinor-osi/coinor-libosi-dev_0.108.11+ds-1+b2_amd64.deb",
+    "sha256": "0fff8ea14f56cceb736df32032a89acadc352e479cfc602c1de45c88c9c25469"
+  },
+  {
+    "package": "coinor-libosi1v5",
+    "file": "coinor-libosi1v5_0.108.11+ds-1+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinor-osi/coinor-libosi1v5_0.108.11+ds-1+b2_amd64.deb",
+    "sha256": "73c3fb3ce5204d4731eb01f615fc32ec94112ac605741548b08c8466568da7f6"
+  },
+  {
+    "package": "coinor-libcoinutils-dev",
+    "file": "coinor-libcoinutils-dev_2.11.12+ds-1+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinutils/coinor-libcoinutils-dev_2.11.12+ds-1+b2_amd64.deb",
+    "sha256": "c2fa0fcdba1e4a9afb16f419389e1bd3bf82f8d84b1b87bae994e4d87ea0de2a"
+  },
+  {
+    "package": "coinor-libcoinutils3v5",
+    "file": "coinor-libcoinutils3v5_2.11.12+ds-1+b2_amd64.deb",
+    "url": "https://deb.debian.org/debian/pool/main/c/coinutils/coinor-libcoinutils3v5_2.11.12+ds-1+b2_amd64.deb",
+    "sha256": "29134aea336651753de2fb976c7294260c071529995bed5b8a424c22f8694520"
+  }
+]

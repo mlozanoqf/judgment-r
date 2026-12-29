@@ -1,0 +1,8 @@
+{
+  "AMZN-yahoo-response.json": "73025844dbd8c79e0c96d78a16cd176bc7700956dde584f8aaa060582a8fc84a",
+  "GOOG-yahoo-response.json": "3e9b9b53c208b9a6605afc90978a71a10387442b1cfffede8383e56aeecead9f",
+  "META-yahoo-response.json": "e85bd461668e78532382e19e2fbb630840353dfb1ff43a9285653a61ffdca59f",
+  "NFLX-yahoo-response.json": "f9bbb178f42984af79983dca7c9c0066e2e37af0cc9815c70ff9148aea97c875",
+  "initial-rng-state.rds": "933ae30aafcee26bd963a7a8cd2ac81f86da321a5efc05a5cf3095eeefc5a892",
+  "provider-manifest.json": "5e88fd421e6a1070aa60395da6e1bac7d3aaa50e2513e5626fd902467c017cca"
+}

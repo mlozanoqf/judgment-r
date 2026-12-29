@@ -1,0 +1,24 @@
+{
+  "provider_files": "Official source archives copied without modification from the prepared EMF inputs",
+  "crsp_version": "202607",
+  "retrieved_at_date": "2026-09-10",
+  "sample_end": "2020-12-31",
+  "current_provider_probe": {
+    "french_http": 200,
+    "current_crsp_version": "202609",
+    "yahoo_http": 200,
+    "fcntx_observations": 10339
+  },
+  "reference_unchanged": true,
+  "sha256": {
+    "provenance.json": "0783baedcdb378a44784f49502aca678b92c7af78fe9ed52de804006b223ca71",
+    "provider-inputs.json": "6f899ff8d7160e3208fb5229ab96ec5d4a15f21dc8afd5dd24945d8881cdec5e",
+    "asset-pricing/fcntx/downloaded-2026-09-10/FCNTX_daily_prices.csv": "c98977eff76d21de7e94d32794f5eec739f4e7a01f71f95e585e229527930e2c",
+    "asset-pricing/fcntx/downloaded-2026-09-10/manifest.csv": "fbb7799c280e98d29b7760ef0edf86cfb3abf8a81325997ae0c469b1cf242f98",
+    "asset-pricing/crsp-202607/downloaded-2026-09-10/portfolios_25.zip": "a6522ad4ea890fafb3971938292844e256128de0e2f6929166ff2f0f7d0d573a",
+    "asset-pricing/crsp-202607/downloaded-2026-09-10/ff5.zip": "b8653b411cc5e28917e7ef643bb42f6d2d3703f84bc170eb6ae38d5267c65807",
+    "asset-pricing/crsp-202607/downloaded-2026-09-10/ff3.zip": "b840dba55d319f4818fc7300e65c52eff5f64870c8d495fa58ff5d4cd749f5eb",
+    "asset-pricing/crsp-202607/downloaded-2026-09-10/momentum.zip": "7ee14e892b0f7044902fdbc4e25cfaf175b73d4eda0ae6f4a0354a4433afe065",
+    "asset-pricing/crsp-202607/downloaded-2026-09-10/manifest.csv": "be2bff1e42f46f6aa9e0d36fc448ec929ef5e8e11a3c9dd9343609071df659fe"
+  }
+}

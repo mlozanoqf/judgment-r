@@ -1,0 +1,14 @@
+transaction,field,as_of_date,public_date,value,unit,source_id,note
+Carlyle / Worldpac,announcement_date,2024-08-22,2024-08-22,2024-08-22,date,worldpac_announce,Agreement announced and entered same day.
+Carlyle / Worldpac,closing_date,2024-11-01,2024-11-07,2024-11-01,date,worldpac_close,Aggregate cash consideration about USD 1.5bn after customary adjustments.
+Carlyle / Worldpac,cash_consideration,2024-08-22,2024-08-22,1500,USD million,worldpac_announce,"Rounded headline cash price, subject to working-capital and other adjustments."
+Carlyle / Worldpac,sales_ltm_approx,2024-07-13,2024-08-22,2100,USD million,worldpac_announce,Issuer approximate sales for the 12 months through Q2 2024.
+Carlyle / Worldpac,ebitda_ltm_approx,2024-07-13,2024-08-22,100,USD million,worldpac_announce,Issuer approximate EBITDA for the same perimeter and end date.
+Carlyle / Worldpac,seller_lc_max,2024-11-01,2025-10-30,200,USD million,worldpac_support,"Maximum conditional seller support, not added literally to consideration. Exposure winds down within 24 months."
+LKQ / Uni-Select,announcement_date,2023-02-27,2023-02-27,2023-02-27,date,uni_announce,Arrangement entered February 26 and announced February 27.
+LKQ / Uni-Select,closing_date,2023-08-01,2023-10-27,2023-08-01,date,uni_close,Acquired all issued and outstanding shares.
+LKQ / Uni-Select,enterprise_value_announce,2023-02-27,2023-02-27,2800,CAD million,uni_announce,"Rounded announced enterprise value, not an independent cash-free fair appraisal."
+LKQ / Uni-Select,cash_per_share,2023-02-27,2023-02-27,48,CAD per share,uni_announce,Cash amount payable to holders per share.
+LKQ / Uni-Select,premium_unaffected,2023-02-24,2023-02-27,19.2,percent,uni_announce,Versus closing Uni-Select stock price; do not transport this premium to O’Reilly.
+LKQ / Uni-Select,synergy_annual_run_rate_issuer,2023-02-27,2023-02-27,55,USD million,uni_announce,"Issuer cost-synergy expectation by year three, neither realized amount nor its PV."
+LKQ / Uni-Select,gsf_divestiture_date,2023-10-25,2023-10-27,2023-10-25,date,uni_close,The UK CMA required the GSF Car Parts divestiture; held separately after acquisition.

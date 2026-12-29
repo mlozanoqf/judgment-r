@@ -1,0 +1,13 @@
+res_module_dir <- local({
+ paths<-vapply(sys.frames(),function(frame)if(is.null(frame$ofile))""else as.character(frame$ofile)[1],character(1))
+ dirname(normalizePath(tail(paths[nzchar(paths)],1),mustWork=TRUE))
+})
+library(dplyr)
+library(ggplot2)
+library(tidyr)
+library(vembedr)
+source(file.path(res_module_dir,"..","support","results-runtime.R"),local=TRUE)
+source(file.path(res_module_dir,"..","support","figure-theme.R"),local=TRUE)
+res_init("pmf-value-at-risk",res_module_dir,environment())
+source(file.path(res_module_dir,"helpers.R"),local=TRUE)
+res_result_names <- c("C","Ca","E","E.tomorrow","ER","H","M","Psd","Psd2","Psd2_EWMA","Psd3","Psd3_EWMA","Psd_EWMA","Pvar","Pvar2","Pvar2_EWMA","Pvar3","Pvar3_EWMA","Pvar_EWMA","R","R.tomorrow","R_1N","R_benchmark","R_benchmark.realized","R_cac40","R_cac40.realized","R_min","R_min.realized","Rcor","Rcov","Rdf","Results","Results.updated","Rsd","S","S_1N","S_benchmark","S_cac40","S_min","Table22.4","Table23.5","Table23.6","Table23.7","Table23.8","VaR.ew","VaR.ew.optimal","VaR.ew.optimal.cac","VaR.ewma","VaR.ewma.optimal","VaR.ewma.optimal.cac","VaR.hist","VaR.hist.discrete","VaR.hist.quantile","W","W.cac40","W_1N","W_benchmark","W_benchmarkt","W_min","a","alpha","alpha2","alpha3","b","c","ci","colours","covEWMA","d","densi","df","df.Adj","df.Adj.S","g","h","ind","l","l.tomorrow","l2","l2.tomorrow","l3","l3.tomorrow","ll","lq","lq2","lq3","ones","sd","sigma","stocks","tomorrow")

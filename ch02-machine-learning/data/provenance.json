@@ -1,0 +1,22 @@
+{
+  "provider": "FRED",
+  "series": "S4248SM144NCEN",
+  "source_chapter1_reference": "2026-11-01 first recorded run",
+  "dates": {
+    "training": "2010-01 through 2020-12",
+    "validation": "2021-01 through 2021-12",
+    "test": "2022-01 through 2022-10"
+  },
+  "observations": {
+    "training": 132,
+    "validation": 12,
+    "test": 10
+  },
+  "calendar_timezone": "UTC",
+  "month_labels": "English; alphabetical factor levels, April reference",
+  "sha256": {
+    "fred-input.rds": "c01524d431d44857d33f8fd046a2ba556e2457bb86eec0732a276c25d50795a6",
+    "fpp3_fc.rds": "acd2c64d9134c51411a7a05cf876f0837bc640c780419f0726d5ed2e0810f469",
+    "mape_updated.rds": "58a6f9e96e23f3afdc28dfb49072e954e2917675c59600e9a00fb7d168adbad6"
+  }
+}

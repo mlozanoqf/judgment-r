@@ -1,0 +1,48 @@
+{
+  "retrieved_date": "2026-11-01",
+  "reference_R_version": "4.5.3",
+  "user_agent": "Mozilla/5.0",
+  "original_providers": "Yahoo Finance and FRED; original Oanda call failed and was replaced with author approval",
+  "inputs": [
+    {
+      "file": "exchange-rate.rds",
+      "sha256": "2b740f6a7bf8d3015fdbdc7372839289ea8683a1c1129f4133b26ddc96963226",
+      "recipe": "Author-approved FRED DEXMXUS, 2026-05-06/2026-11-01, 118 available nonmissing observations through 2026-10-23"
+    },
+    {
+      "file": "tq-01.rds",
+      "sha256": "bc38fc26db70a2dda414f74e73124310ba1cb11f980b16ef5cc397135f2eede8",
+      "recipe": "tidyquant::tq_get(\"AAPL\")"
+    },
+    {
+      "file": "tq-02.rds",
+      "sha256": "eb9193efbb4ef9e37087ab9365c181b39d22a0c3fb161e0d9430e13f1432331b",
+      "recipe": "tidyquant::tq_get(\"^GSPC\")"
+    },
+    {
+      "file": "tq-03.rds",
+      "sha256": "44310461b81bcf99d30e8ce65941373ed65ebc76f96f3a86341038a78dc79993",
+      "recipe": "tidyquant::tq_get(\"AAPL\",get=\"stock.prices\",from=\" 1990-01-01\")"
+    },
+    {
+      "file": "tq-04.rds",
+      "sha256": "40611eeb820bb7f8b1835a21cc5a1cc12821d51bf619ba969c6fa1a8e82e6812",
+      "recipe": "tidyquant::tq_get(\"PAYEMS\",get=\"economic.data\",from=\"1948-01-01\")"
+    },
+    {
+      "file": "tq-05.rds",
+      "sha256": "d086ea1bd88ab4f0ec742ac857ab757a8cb7c3a26112cdaac5978e6c568495ec",
+      "recipe": "tidyquant::tq_get(\"AAPL\",get=\"stock.prices\",from=\"2015-09-01\",to=\"2016-12-31\")"
+    },
+    {
+      "file": "tq-06.rds",
+      "sha256": "46a7925c463d2c38becd82abe2311593553df2de93788c86b12c17de7579b639",
+      "recipe": "tidyquant::tq_get(\"AAPL\",get=\"stock.prices\",from=\"2016-12-30\",to=\"2017-01-12\")"
+    },
+    {
+      "file": "wti.rds",
+      "sha256": "d73b75a76d7d244d1feaebf9bf15ea451f4328d38b9e75ff238bcb714236ba9e",
+      "recipe": "quantmod::getSymbols(\"DCOILWTICO\",src=\"FRED\",auto.assign=FALSE), then the original date/value conversion"
+    }
+  ]
+}

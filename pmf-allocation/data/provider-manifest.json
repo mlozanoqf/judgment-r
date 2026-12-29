@@ -1,0 +1,12 @@
+{
+  "provider-01.rds": {
+    "file": "provider-01.rds",
+    "arguments": {
+      "1": ["NEM", "AMCR", "CLX", "VTR", "KR", "TXN", "F", "TXT", "KLAC", "VOD"],
+      "get": "stock.prices",
+      "from": "2010-01-01",
+      "to": "2015-12-31"
+    },
+    "sha256": "2b752e3e7a0646d21496f388400ad0d2ec2b11cee436e35363a6fb7c2a3a1ad4"
+  }
+}

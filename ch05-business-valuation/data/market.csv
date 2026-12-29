@@ -1,0 +1,13 @@
+variable,value,unit,observation_date,public_date,source
+orly_close,94.27,USD per post-split share,2026-03-04,2026-03-04,ORLY_CLOSE
+treasury_10y,0.0406,annual decimal,2026-03-03,2026-03-03,TREASURY_MARCH
+industry_asset_beta,0.71,dimensionless,2026-01-09,2026-01-09,DAMODARAN_BETA
+industry_beta_n,34,companies,2026-01-09,2026-01-09,DAMODARAN_BETA
+implied_erp,0.0423,annual decimal,2026-01-01,2026-01-23,DAMODARAN_ERP
+guidance_sales_low,18700,USD millions,2026-12-31,2026-02-04,ORLY_GUIDANCE
+guidance_sales_high,19000,USD millions,2026-12-31,2026-02-04,ORLY_GUIDANCE
+guidance_margin_low,0.192,annual decimal,2026-12-31,2026-02-04,ORLY_GUIDANCE
+guidance_margin_high,0.197,annual decimal,2026-12-31,2026-02-04,ORLY_GUIDANCE
+guidance_capex_low,1300,USD millions,2026-12-31,2026-02-04,ORLY_GUIDANCE
+guidance_capex_high,1400,USD millions,2026-12-31,2026-02-04,ORLY_GUIDANCE
+guidance_tax,0.226,annual decimal,2026-12-31,2026-02-04,ORLY_GUIDANCE

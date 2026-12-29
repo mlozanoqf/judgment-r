@@ -1,0 +1,19 @@
+ticker,statement_date,bucket_order,reported_fiscal_year,scope,amount_musd,source_id
+WMT,2026-01-31,1,2027,reported_long_term_debt_maturities_ex_leases,3542,WMT_FY2026
+WMT,2026-01-31,2,2028,reported_long_term_debt_maturities_ex_leases,3237,WMT_FY2026
+WMT,2026-01-31,3,2029,reported_long_term_debt_maturities_ex_leases,3389,WMT_FY2026
+WMT,2026-01-31,4,2030,reported_long_term_debt_maturities_ex_leases,2143,WMT_FY2026
+WMT,2026-01-31,5,2031,reported_long_term_debt_maturities_ex_leases,2600,WMT_FY2026
+WMT,2026-01-31,6,Thereafter,reported_long_term_debt_maturities_ex_leases,23255,WMT_FY2026
+HD,2026-02-01,1,2026,long_term_debt_principal_ex_finance_leases,4684,HD_FY2025
+HD,2026-02-01,2,2027,long_term_debt_principal_ex_finance_leases,3625,HD_FY2025
+HD,2026-02-01,3,2028,long_term_debt_principal_ex_finance_leases,3115,HD_FY2025
+HD,2026-02-01,4,2029,long_term_debt_principal_ex_finance_leases,3852,HD_FY2025
+HD,2026-02-01,5,2030,long_term_debt_principal_ex_finance_leases,2072,HD_FY2025
+HD,2026-02-01,6,Thereafter,long_term_debt_principal_ex_finance_leases,32049,HD_FY2025
+MSFT,2025-12-31,1,2026 remaining six months,note_face_principal_ex_finance_leases,0,MSFT_Q2FY2026
+MSFT,2025-12-31,2,2027,note_face_principal_ex_finance_leases,9250,MSFT_Q2FY2026
+MSFT,2025-12-31,3,2028,note_face_principal_ex_finance_leases,0,MSFT_Q2FY2026
+MSFT,2025-12-31,4,2029,note_face_principal_ex_finance_leases,2055,MSFT_Q2FY2026
+MSFT,2025-12-31,5,2030,note_face_principal_ex_finance_leases,0,MSFT_Q2FY2026
+MSFT,2025-12-31,6,Thereafter,note_face_principal_ex_finance_leases,34902,MSFT_Q2FY2026

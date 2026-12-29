@@ -1,0 +1,26 @@
+[
+  {
+    "name": "training",
+    "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1436486400&period2=1594339200&interval=1d",
+    "http_code": "200",
+    "curl_exit": 0,
+    "stderr": "",
+    "retrieved_at": "2026-11-01T09:50:02.883106+00:00",
+    "bytes": 135078,
+    "sha256": "0afc6c18ba472a37ddfe8d1a067b03f5c4965957f76fc2dbb3177d87c6ee1c53",
+    "observations": 1259,
+    "provider_error": null
+  },
+  {
+    "name": "evaluation",
+    "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1594339200&period2=1599436800&interval=1d",
+    "http_code": "200",
+    "curl_exit": 0,
+    "stderr": "",
+    "retrieved_at": "2026-11-01T09:50:03.059068+00:00",
+    "bytes": 5624,
+    "sha256": "cf1fb5957d282911cb4d3befd361f2d7131ec43e4dc554aba36c2aac61b07a4b",
+    "observations": 41,
+    "provider_error": null
+  }
+]

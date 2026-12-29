@@ -1,0 +1,5 @@
+# Preserve the exact archived bytes also in a Windows checkout.
+**/data/** -text
+support/forecast-sales/** -text
+*.rds -text
+*.zip -text

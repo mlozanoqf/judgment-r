@@ -1,0 +1,18 @@
+{
+  "training-prices.rds": {
+    "sha256": "8078927ca42f5b7d990c9cd8c9aacf481e2aba9de8aadcc0f8b8f8f65f1a2420",
+    "bytes": 6970
+  },
+  "evaluation-prices.rds": {
+    "sha256": "a5f6c04351edeccde1315ea04e313288c6fb638c6763a8a1745a2a9355350fee",
+    "bytes": 314
+  },
+  "daily-evaluation-prices.csv": {
+    "sha256": "05bf59ef0d084ea9753864a182a1908a63b33f34cfddc81d12a0f4da06cbbb6b",
+    "bytes": 43500
+  },
+  "daily-evaluation-provenance.json": {
+    "sha256": "85fa08eb94a810c5fc8f8f113bfe0a06205f162682578cfa02dab6dc773ed21a",
+    "bytes": 758
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "provider-01.rds": {
+    "file": "provider-01.rds",
+    "arguments": {
+      "1": ["MA", "V"],
+      "get": "stock.prices",
+      "from": "2015-01-01",
+      "to": "2016-12-31"
+    },
+    "sha256": "65a4c6f4b7695c8b572d3eeff10f4ff424becb1c1fe94776a426496e41da06f7"
+  },
+  "provider-02.rds": {
+    "file": "provider-02.rds",
+    "arguments": {
+      "1": ["NEM", "AMCR", "CLX", "VTR", "KR", "TXN", "F", "TXT", "KLAC", "VOD"],
+      "get": "stock.prices",
+      "from": "2010-01-01",
+      "to": "2015-12-31"
+    },
+    "sha256": "9eb8f460c096017fe558796ae429617fcb241ddf70536d4686a239b5574e242e"
+  },
+  "provider-03.rds": {
+    "file": "provider-03.rds",
+    "arguments": {
+      "1": "^GSPC",
+      "get": "stock.prices",
+      "from": "2010-01-01",
+      "to": "2015-12-31"
+    },
+    "sha256": "7adc46f7d46b0d13c59e562229043488cb26bc12d7b98e50dad4e5651e922fec"
+  }
+}

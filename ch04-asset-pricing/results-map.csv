@@ -1,0 +1,79 @@
+output,block,description
+tables/asset-01.csv,asset-data-sample-tables,Version and provenance of the downloaded Fama-French files.
+tables/asset-02.csv,asset-data-sample-tables,Selected observations used to identify the CRSP data vintage.
+tables/asset-03.csv,asset-data-sample-tables,Sample windows of the downloaded Fama-French data files.
+tables/asset-04.csv,asset-data-sample-tables,First and last observations of the joined FF3 and momentum sample.
+tables/asset-05.csv,asset-data-sample-tables,First and last observations of the Fama-French five-factor data.
+tables/asset-06.csv,asset-data-sample-tables,First and last observations of selected 25-portfolio corner returns.
+tables/asset-07.csv,asset-factor-performance,Annualized performance of the three Fama-French factors and momentum.
+tables/asset-08.csv,asset-ff5-performance,Annualized performance of the Fama-French five factors.
+tables/asset-09.csv,asset-additional-factor-performance,Annualized performance of the combined factor set.
+tables/asset-10.csv,asset-and-portfolio-data,FCNTX monthly returns joined to factor returns.
+tables/asset-11.csv,asset-and-portfolio-data,Estimation samples used by the asset-pricing models.
+tables/asset-12.csv,asset-fcntx-data-checks,Provenance of the downloaded FCNTX price series.
+tables/asset-13.csv,asset-fcntx-data-checks,First and last FCNTX adjusted-price observations.
+tables/asset-14.csv,asset-fcntx-data-checks,First and last FCNTX monthly raw returns.
+tables/asset-15.csv,asset-fcntx-data-checks,First and last FCNTX excess returns joined to all factors.
+tables/asset-16.csv,asset-fcntx-data-checks,First and last 25-portfolio excess-return rows joined to FF3 and momentum.
+tables/asset-17.csv,asset-fcntx-data-checks,First and last 25-portfolio excess-return rows joined to the expanded factor set.
+tables/asset-18.csv,asset-fcntx-factor-performance,Annualized performance of FCNTX excess returns and the factors.
+tables/asset-19.csv,asset-portfolio-performance,Lowest and highest return-risk ratios among the 25 size-value portfolios.
+tables/asset-20.csv,asset-portfolio-surface-table,Mean monthly raw returns behind the size-value surface.
+tables/asset-21.csv,asset-fcntx-capm,CAPM time-series regression for FCNTX.
+tables/asset-22.csv,asset-fcntx-residual-tests,Residual autocorrelation checks for the FCNTX CAPM regression.
+tables/asset-23.csv,asset-portfolio-capm,Lowest and highest CAPM market betas among the 25 portfolios.
+tables/asset-24.csv,asset-portfolio-capm-full-table,CAPM coefficients for all 25 size-value portfolios.
+tables/asset-25.csv,asset-portfolio-capm-diagnostics,Lowest and highest CAPM goodness-of-fit values among the 25 portfolios.
+tables/asset-26.csv,asset-portfolio-capm-residual-tests,Lowest and highest Box-Pierce p-values for the 25 CAPM residual series.
+tables/asset-27.csv,asset-model-comparison-roadmap,Roadmap for the FF3 benchmark and the comparison models.
+tables/asset-28.csv,asset-cross-sectional-beta-method,Database for the beta-method cross-sectional regression.
+tables/asset-29.csv,asset-cross-sectional-beta-method,Cross-sectional regression using estimated betas.
+tables/asset-30.csv,asset-cross-sectional-beta-method,Goodness-of-fit summary for the beta-method cross-sectional regression.
+tables/asset-31.csv,asset-cross-sectional-fitted-table,Observed and fitted average excess returns from the beta method.
+tables/asset-32.csv,asset-sdf-gmm-ff3-first-stage,"FF3 first-stage GMM data: average returns, second moments, and pricing errors."
+tables/asset-33.csv,asset-sdf-gmm-ff3-first-stage,FF3 first-stage GMM SDF loadings with identity weighting.
+tables/asset-34.csv,asset-sdf-gmm-ff3-first-stage,FF3 first-stage GMM fit summary.
+tables/asset-35.csv,asset-sdf-gmm-ff3-second-stage,FF3 second-stage GMM SDF loadings with covariance weighting.
+tables/asset-36.csv,asset-sdf-gmm-ff3-second-stage,FF3 second-stage GMM fit summary.
+tables/asset-37.csv,asset-sdf-gmm-j-test,FF3 SDF-GMM overidentifying-restrictions tests.
+tables/asset-38.csv,asset-sdf-fitted-table,Observed and fitted average excess returns from first-stage SDF-GMM.
+tables/asset-39.csv,asset-sdf-gmm-comparison-models,"SDF-GMM tests across FF3, FF3 plus momentum, and FF5."
+tables/asset-40.csv,asset-sdf-gmm-comparison-models,SDF-GMM loadings across the benchmark and comparison models.
+tables/asset-41.csv,asset-sdf-gmm-comparison-models,Numerical verification of selected CRSP 202607 HAC estimation results.
+tables/asset-42.csv,asset-compare-cross-sectional-methods,Pricing-error summary for the FF3 beta-method and SDF-GMM estimates.
+tables/asset-43.csv,asset-compare-cross-sectional-methods,Selected FF3 portfolio comparisons by pricing method.
+tables/asset-44.csv,asset-pricing-error-characteristics,Largest absolute pricing errors by method.
+figures/fig-ff3-cumulative.png,fig-ff3-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff3-distribution.png,fig-ff3-distribution,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff-factor-risk-return.png,fig-ff-factor-risk-return,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff-factor-cumulative.png,fig-ff-factor-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff-factor-distribution.png,fig-ff-factor-distribution,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff5-risk-return.png,fig-ff5-risk-return,Original figure; surface/rotation use separate render-surface.R
+figures/fig-all-factor-risk-return.png,fig-all-factor-risk-return,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff5-cumulative.png,fig-ff5-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/fig-all-factor-cumulative.png,fig-all-factor-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff5-distribution.png,fig-ff5-distribution,Original figure; surface/rotation use separate render-surface.R
+figures/fig-all-factor-distribution.png,fig-all-factor-distribution,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-factor-risk-return.png,fig-fcntx-factor-risk-return,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-factors-cumulative.png,fig-fcntx-factors-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-market-cumulative.png,fig-fcntx-market-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-market-distribution.png,fig-fcntx-market-distribution,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff25-risk-return.png,fig-ff25-risk-return,Original figure; surface/rotation use separate render-surface.R
+figures/fig-kf-hilo-cumulative.png,fig-kf-hilo-cumulative,Original figure; surface/rotation use separate render-surface.R
+figures/ff-p25-surface.png,asset-surface-reference,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-capm-fit.png,fig-fcntx-capm-fit,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-capm-observed-fitted.png,fig-fcntx-capm-observed-fitted,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-capm-residuals-fitted.png,fig-fcntx-capm-residuals-fitted,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-capm-residuals-time.png,fig-fcntx-capm-residuals-time,Original figure; surface/rotation use separate render-surface.R
+figures/fig-fcntx-capm-residual-acf.png,fig-fcntx-capm-residual-acf,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff-market-beta-return.png,fig-ff-market-beta-return,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff-size-anomaly.png,fig-ff-size-anomaly,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff-value-anomaly.png,fig-ff-value-anomaly,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff3-time-series-fitted-average.png,fig-ff3-time-series-fitted-average,FF3 sample-mean accounting check; complete fitted value converted to percent
+figures/fig-ff4-time-series-fitted-average.png,fig-ff4-time-series-fitted-average,FF3-plus-momentum sample-mean accounting check; complete fitted value converted to percent
+figures/fig-cross-sectional-beta-fit.png,fig-cross-sectional-beta-fit,Original figure; surface/rotation use separate render-surface.R
+figures/fig-sdf-fit.png,fig-sdf-fit,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff3-method-fitted-comparison.png,fig-ff3-method-fitted-comparison,Original figure; surface/rotation use separate render-surface.R
+figures/fig-ff3-pricing-errors-by-portfolio.png,fig-ff3-pricing-errors-by-portfolio,Original figure; surface/rotation use separate render-surface.R
+figures/fig-pricing-errors-characteristics.png,fig-pricing-errors-characteristics,Original figure; surface/rotation use separate render-surface.R
+figures/ff-p25-surface.mp4,render-surface.R,Regenerated rotation from exported surface data with the separate graphics runtime

@@ -1,0 +1,42 @@
+symbol,field,period_start,period_end,public_date,value,unit,source_id,locator,comment
+AZO,sales_fy,2024-09-01,2025-08-30,2025-10-27,18938.717,USD million,azo_10k,Consolidated Statements of Income; FY 2025,52 weeks; includes all operating activities.
+AZO,ebit_fy,2024-09-01,2025-08-30,2025-10-27,3610.156,USD million,azo_10k,Consolidated Statements of Income; FY 2025,"Reported gross profit less operating, SG&A."
+AZO,da_fy,2024-09-01,2025-08-30,2025-10-27,613.199,USD million,azo_10k,Consolidated Statements of Cash Flows; FY 2025,"D&A of property and equipment, including finance lease amortization."
+AZO,sales_ytd_current,2025-08-31,2026-02-14,2026-03-03,8902.727,USD million,azo_8k,Condensed Consolidated Statements of Operations; Year-To-Date 2nd Quarter,24 weeks.
+AZO,ebit_ytd_current,2025-08-31,2026-02-14,2026-03-03,1482.661,USD million,azo_8k,Condensed Consolidated Statements of Operations; Operating profit; Year-To-Date 2nd Quarter,24 weeks.
+AZO,da_ytd_current,2025-08-31,2026-02-14,2026-03-03,303.834,USD million,azo_8k,Other Selected Financial Information; Depreciation and amortization,24 weeks.
+AZO,sales_ytd_previous,2024-09-01,2025-02-15,2026-03-03,8231.652,USD million,azo_8k,Condensed Consolidated Statements of Operations; Year-To-Date 2nd Quarter,24 weeks.
+AZO,ebit_ytd_previous,2024-09-01,2025-02-15,2026-03-03,1547.916,USD million,azo_8k,Condensed Consolidated Statements of Operations; Operating profit; Year-To-Date 2nd Quarter,24 weeks.
+AZO,da_ytd_previous,2024-09-01,2025-02-15,2026-03-03,271.091,USD million,azo_8k,Other Selected Financial Information; Depreciation and amortization,24 weeks.
+AZO,debt_carrying,,2026-02-14,2026-03-03,8907.052,USD million,azo_8k,Selected Balance Sheet Information; Total Debt,Reported financing debt excluding financing lease liabilities separately identified below.
+AZO,cash,,2026-02-14,2026-03-03,285.492,USD million,azo_8k,Selected Balance Sheet Information; Cash and cash equivalents,All cash is deducted in the illustrative comparable EV proxy.
+AZO,finance_lease,,2026-02-14,2026-03-03,432.330,USD million,azo_8k,Adjusted Debt/EBITDAR; Financing lease liabilities,Included in illustrative financing EV; do not include operating rents or rent times six.
+AZO,operating_lease_noncurrent,,2026-02-14,2026-03-03,3175.110,USD million,azo_8k,Selected Balance Sheet Information; Operating lease liabilities less current portion,Disclosure not full operating lease liability; excluded from EV consistent with operating lease expense retained in EBIT and EBITDA.
+AZO,shares,,2026-02-14,2026-03-03,16.519,million shares,azo_8k,Other Selected Financial Information; Shares outstanding end of quarter,"Point-in-time basic shares, not weighted average EPS shares."
+AZO,inventory,,2026-02-14,2026-03-03,7449.330,USD million,azo_8k,Selected Balance Sheet Information; Merchandise inventories,Operating capital available at decision.
+AZO,payables,,2026-02-14,2026-03-03,8262.824,USD million,azo_8k,Selected Balance Sheet Information; Accounts payable,"Operating payables for the proxy, not financial debt."
+AZO,stores,,2026-02-14,2026-03-03,7774,stores,azo_8k,Opening paragraphs; operating footprint,"6,709 US, 913 Mexico and 152 Brazil at release date"
+AZO,ebit_ltm_crosscheck,2025-02-16,2026-02-14,2026-03-03,3544.901,USD million,azo_8k,Adjusted Debt/EBITDAR; EBIT,Independent issuer TTM cross-check for annual plus current less prior series.
+AZO,da_ltm_crosscheck,2025-02-16,2026-02-14,2026-03-03,645.942,USD million,azo_8k,Adjusted Debt/EBITDAR; Depreciation and amortization,Issuer TTM cross-check; exclude issuer adjustments for rent and SBC.
+AAP,sales_fy,2024-12-29,2026-01-03,2026-02-13,8601,USD million,aap_10k,Consolidated Statements of Operations; Net sales,"53 weeks, continuing operations, excludes Worldpac."
+AAP,ebit_fy,2024-12-29,2026-01-03,2026-02-13,-43,USD million,aap_10k,Consolidated Statements of Operations; Operating loss,Reported continuing EBIT. Negative denominator is NM for EV/EBIT.
+AAP,da_fy,2024-12-29,2026-01-03,2026-02-13,272,USD million,aap_10k,Consolidated Statements of Cash Flows; Depreciation and amortization,"Continued operations: 200 in regular SG&A, 49 in COGS, 23 in restructuring per Note 18 segment note."
+AAP,restructure_sga,2024-12-29,2026-01-03,2026-02-13,204,USD million,aap_10k,Consolidated Statements of Operations; Restructuring and related expenses,A narrow additive EBIT sensitivity only. Do not extrapolate cost removal as a prediction.
+AAP,restructure_da,2024-12-29,2026-01-03,2026-02-13,23,USD million,aap_10k,Segment Reporting note; depreciation and amortization footnote (2),"If adding back 204 to EBIT, subtract this already included D&A from EBITDA addback to avoid double counting."
+AAP,restructure_cost_of_sales,2024-12-29,2026-01-03,2026-02-13,12,USD million,aap_10k,Adjusted reconciliation; Distribution network optimization in cost of sales,Separate amount. Not added back in the narrow illustrated sensitivity.
+AAP,net_income_cont,2024-12-29,2026-01-03,2026-02-13,68,USD million,aap_10k,Consolidated Statements of Operations; Net income from continuing operations,Large reported tax benefit makes earnings multiples opaque.
+AAP,income_tax_benefit,2024-12-29,2026-01-03,2026-02-13,-159,USD million,aap_10k,Consolidated Statements of Operations; Income tax benefit,Negative tax expense. Operating earnings are compared before reported financing and tax.
+AAP,capital_expenditures,2024-12-29,2026-01-03,2026-02-13,252,USD million,aap_10k,Consolidated Statements of Cash Flows; Purchases of property and equipment,Continuing operating perimeter.
+AAP,debt_carrying,,2026-01-03,2026-02-13,3412,USD million,aap_10k,Consolidated Balance Sheets; Note 7 Long-term debt,"GAAP balance after 38 issue costs, consistent quoted-debt proxy."
+AAP,debt_principal,,2026-01-03,2026-02-13,3450,USD million,aap_10k,Note 7 Debt; Total principal amount of long-term debt and current maturities,Contractual gross principal; revealed as sensitivity to carrying calculation.
+AAP,cash,,2026-01-03,2026-02-13,3123,USD million,aap_10k,Consolidated Balance Sheets; Cash and cash equivalents,All cash deducted for simple comparable proxy. This convention does not prove all cash is surplus.
+AAP,operating_lease,,2026-01-03,2026-02-13,2247,USD million,aap_10k,Note 9 Leases and Other Commitments; Operating lease liabilities,435 current and 1812 non-current. Lease cost remains in earnings; operating lease debt excluded from EV proxy.
+AAP,inventory,,2026-01-03,2026-02-13,3646,USD million,aap_10k,Consolidated Balance Sheets; Inventories net,Continuing operating perimeter.
+AAP,payables,,2026-01-03,2026-02-13,2977,USD million,aap_10k,Consolidated Balance Sheets; Accounts payable,Continuing operating perimeter.
+AAP,shares,,2026-02-09,2026-02-13,60.1,million shares,aap_10k,Form cover; common stock outstanding,Latest count disclosed by cutoff. FY diluted weighted average 60.6m is a different quantity.
+AAP,advance_branded_stores,,2026-01-03,2026-02-13,4066,stores,aap_10k,Business; Store Operations; Advance Auto Parts,Only Advance-branded stores. Do not compare with totals that include affiliated or separately branded locations.
+GPC,sales_fy,2025-01-01,2025-12-31,2026-02-20,24300.141,USD million,gpc_10k,Consolidated Statements of Income; Net sales,Whole company contains global automotive and industrial; context only.
+GPC,na_auto_segment_ebitda,2025-01-01,2025-12-31,2026-02-20,672.182,USD million,gpc_10k,Segment Data; reconciliation to income before income taxes,Issuer segment metric. Never divide consolidated EV by this denominator.
+GPC,int_auto_segment_ebitda,2025-01-01,2025-12-31,2026-02-20,544.173,USD million,gpc_10k,Segment Data; reconciliation to income before income taxes,Issuer segment metric.
+GPC,industrial_segment_ebitda,2025-01-01,2025-12-31,2026-02-20,1146.422,USD million,gpc_10k,Segment Data; reconciliation to income before income taxes,Substantial industrial business.
+LKQ,sales_fy,2025-01-01,2025-12-31,2026-02-19,13651,USD million,lkq_10k,Consolidated Statements of Income; Revenue,"Continuing operations after Self Service sale on 2025-09-30; collision, mechanical replacement and specialty parts distribution."

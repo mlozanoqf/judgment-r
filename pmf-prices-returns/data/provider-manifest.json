@@ -1,0 +1,57 @@
+{
+  "source": "Yahoo Finance v8 chart",
+  "retrieved_utc": "2026-11-08T02:53:17.131142+00:00",
+  "analysis_period": [
+    "2021-01-01",
+    "2025-12-31"
+  ],
+  "reference_date": "2020-12-31",
+  "download_start": "2020-12-01",
+  "download_end_exclusive": "2026-01-01",
+  "companies": [
+    "META",
+    "AMZN",
+    "NFLX",
+    "GOOG"
+  ],
+  "price": "Provider adjusted close for every return and wealth calculation; raw OHLCV preserved in original responses. Adjusted for splits and provider dividend adjustments as of retrieval.",
+  "selection": "Same four companies as original example; no search over alternative firms. Annual bar panels show four complete years2022\u20132025; all cumulative calculations and monthly statistics use2021\u20132025.",
+  "files": [
+    {
+      "symbol": "META",
+      "file": "META-yahoo-response.json",
+      "sha256": "e85bd461668e78532382e19e2fbb630840353dfb1ff43a9285653a61ffdca59f",
+      "rows": 1277,
+      "first": "2020-12-01",
+      "last": "2025-12-31",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/META?period1=1606780800&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+    },
+    {
+      "symbol": "AMZN",
+      "file": "AMZN-yahoo-response.json",
+      "sha256": "73025844dbd8c79e0c96d78a16cd176bc7700956dde584f8aaa060582a8fc84a",
+      "rows": 1277,
+      "first": "2020-12-01",
+      "last": "2025-12-31",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMZN?period1=1606780800&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+    },
+    {
+      "symbol": "NFLX",
+      "file": "NFLX-yahoo-response.json",
+      "sha256": "f9bbb178f42984af79983dca7c9c0066e2e37af0cc9815c70ff9148aea97c875",
+      "rows": 1277,
+      "first": "2020-12-01",
+      "last": "2025-12-31",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/NFLX?period1=1606780800&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+    },
+    {
+      "symbol": "GOOG",
+      "file": "GOOG-yahoo-response.json",
+      "sha256": "3e9b9b53c208b9a6605afc90978a71a10387442b1cfffede8383e56aeecead9f",
+      "rows": 1277,
+      "first": "2020-12-01",
+      "last": "2025-12-31",
+      "url": "https://query1.finance.yahoo.com/v8/finance/chart/GOOG?period1=1606780800&period2=1767225600&interval=1d&events=div%2Csplits&includeAdjustedClose=true"
+    }
+  ]
+}

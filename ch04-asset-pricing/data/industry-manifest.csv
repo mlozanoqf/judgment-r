@@ -1,0 +1,2 @@
+source,url,downloaded_at_utc,crsp_version,declared_version,archive_zip,archive_csv,zip_md5,csv_md5,zip_sha256
+industries_12,https://mba.tuck.dartmouth.edu/pages/faculty/ken.french/ftp/12_Industry_Portfolios_CSV.zip,2026-12-07 11:04:37 UTC,202609,This file was created using the 202609 CRSP database.,data/asset-pricing/crsp-202609/downloaded-2026-12-07/industries_12.zip,data/asset-pricing/crsp-202609/downloaded-2026-12-07/12_Industry_Portfolios.csv,be03bfee96a2f21302d34cbd5e8d29d6,76045d5ddf257e574bcdf0b2d81d0de9,78ff32de9b3b308c96beb48a5f6f8ae06209495ef63ee6efa274d6bdbb491b86

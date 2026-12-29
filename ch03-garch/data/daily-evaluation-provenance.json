@@ -1,0 +1,12 @@
+{
+  "provider": "Yahoo Finance",
+  "symbol": "^GSPC",
+  "url": "https://query2.finance.yahoo.com/v8/finance/chart/%5EGSPC?period1=1436486400&period2=1796083200&interval=1d",
+  "retrieved_date_utc": "2026-12-07",
+  "market_timezone": "America/New_York",
+  "extraction": "Pair chart.result[0].timestamp (Unix seconds converted to dates in the market timezone) with chart.result[0].indicators.quote[0].close. Keep dates from 2020-07-09 through 2026-11-30 in order, without rounding or filling missing sessions.",
+  "original_response_sha256": "1eff038c91cd6023f967af8a0f26aed9bbb92754a748016044743bc01e2210de",
+  "archive_sha256": "05bf59ef0d084ea9753864a182a1908a63b33f34cfddc81d12a0f4da06cbbb6b",
+  "first_close": "2020-07-09",
+  "last_close": "2026-11-30"
+}

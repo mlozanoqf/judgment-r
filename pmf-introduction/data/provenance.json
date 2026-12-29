@@ -1,0 +1,9 @@
+{
+  "provider": "CRAN",
+  "repository": "https://cran.rstudio.com",
+  "query": "available.packages(filters = \"duplicates\", repos = \"https://cran.rstudio.com\")",
+  "retrieved_date": "2026-11-01",
+  "R_version": "4.5.3",
+  "packages": 25608,
+  "sha256": "5eaae1deab8d63ae60655ff973ba36c100f30b57abc6527794a0924e940c3d6d"
+}

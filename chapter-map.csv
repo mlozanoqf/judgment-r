@@ -1,0 +1,23 @@
+part,printed_chapter,title,results_module,source_book
+I,unnumbered,Introduction,pmf-introduction,tutorial_pmf
+I,1,Financial Data,pmf-financial-data,tutorial_pmf
+I,2,Prices and Returns,pmf-prices-returns,tutorial_pmf
+I,3,Robotrader,pmf-robotrader,tutorial_pmf
+I,4,Return Co-Movement and Beta,pmf-return-beta,tutorial_pmf
+I,5,Portfolio Allocation,pmf-allocation,tutorial_pmf
+I,6,Value at Risk,pmf-value-at-risk,tutorial_pmf
+I,7,Blockchain,pmf-blockchain,tutorial_pmf
+I,8,Conclusion to Financial Modeling,,tutorial_pmf
+II,9,Building and Evaluating Time Series Forecasts,ch01-fpp3,tutorial_emf
+II,10,Time Series Forecasting: Validation and Ensembles,ch02-machine-learning,tutorial_emf
+II,11,GARCH Volatility Forecasting,ch03-garch,tutorial_emf
+II,12,Time-Series Evidence on Linear Factor Models,ch04-asset-pricing,tutorial_emf
+II,13,Cross-Sectional Tests of Linear Factor Models,ch04-asset-pricing,tutorial_emf
+III,14,"Financial Management: Investment, Incentives, and Control",ch08-financial-management,Judgment
+III,15,Valuing Cash Flows for Financial Decisions,ch07-valuing-cash-flows,Judgment
+III,16,Capital Structure and the Cost of Financing,ch06-capital-structure,Judgment
+III,17,Business Valuation and Acquisition Decisions,ch05-business-valuation,Judgment
+IV,18,Payoff Functions,if-payoffs,tutorial_if
+IV,19,Options Properties,if-option-properties,tutorial_if
+IV,20,Wiener Processes,if-wiener,tutorial_if
+IV,21,Greeks,if-greeks,Judgment

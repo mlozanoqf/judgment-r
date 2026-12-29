@@ -1,0 +1,8 @@
+{
+  "initial-rng-state.rds": "8463a38d6f4eca53731fe3dda27d2f4eb402e4f77983961fbb5f8cc2c98e0314",
+  "provider-01.rds": "65a4c6f4b7695c8b572d3eeff10f4ff424becb1c1fe94776a426496e41da06f7",
+  "provider-02.rds": "9eb8f460c096017fe558796ae429617fcb241ddf70536d4686a239b5574e242e",
+  "provider-03.rds": "7adc46f7d46b0d13c59e562229043488cb26bc12d7b98e50dad4e5651e922fec",
+  "provider-manifest.json": "995407f8abc0c7cd0686aca6a98b76ff01f058ffed8fd4219b489f841e8f4ac1",
+  "sp500tr-month-end.csv": "ec80b6eb67fe70ef81d11dbb5d43fe0eada37e5b9c35f1597092d16332889193"
+}

@@ -1,0 +1,6 @@
+{
+  "ff_manifest": "asset-pricing/crsp-202607/downloaded-2026-09-10/manifest.csv",
+  "fund_manifest": "asset-pricing/fcntx/downloaded-2026-09-10/manifest.csv",
+  "ff_directory": "asset-pricing/crsp-202607/downloaded-2026-09-10",
+  "fund_prices": "asset-pricing/fcntx/downloaded-2026-09-10/FCNTX_daily_prices.csv"
+}
