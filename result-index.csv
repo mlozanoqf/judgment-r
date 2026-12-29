@@ -192,7 +192,7 @@ chapter,kind,number,page,label,caption,module,location,file,line,artifact
 7,Table,7.18,294,tbl-blockchain-concept-4,Correspondence between the simplified ledger model and Bitcoin,pmf-blockchain,In the book,,,
 7,Table,7.19,294,tbl-blockchain-concept-6,Protocol roles and market access roles,pmf-blockchain,In the book,,,
 7,Table,7.20,295,tbl-blockchain-concept-7,The operational path of a Bitcoin transaction,pmf-blockchain,In the book,,,
-7,Table,7.21,296,tbl-blockchain-concept-8,"Inputs, outputs, change and fee in the UTXO example",pmf-blockchain,In the book,,,
+7,Table,7.21,296,tbl-blockchain-concept-8,"Inputs, outputs, change and fee in the UTXO example",pmf-blockchain,Result code,pmf-blockchain/run.R,9,utxo-payment.csv
 7,Figure,7.5,299,fig-pmf-blockchain-utxo-transaction-network,Synthetic participant and service flows. Edge widths reflect BTC amounts and node sizes reflect total incoming plus outgoing BTC. The fee pool groups fees for display,pmf-blockchain,Result code,pmf-blockchain/analysis.R,532,
 7,Table,7.22,300,tbl-pmf-blockchain-block-33-output-02,Participant-flow totals and degree by node. Degree counts incoming and outgoing links. Flows are BTC,pmf-blockchain,Result code,pmf-blockchain/analysis.R,656,
 7,Figure,7.6,301,fig-pmf-blockchain-utxo-node-flow,Incoming plus outgoing BTC by node in the synthetic participant-flow network,pmf-blockchain,Result code,pmf-blockchain/analysis.R,661,
@@ -262,13 +262,13 @@ chapter,kind,number,page,label,caption,module,location,file,line,artifact
 10,Table,10.1,376,tbl-ml-first-sales,First six monthly FRED observations (USD millions),ch02-machine-learning,Chapter code,ch02-machine-learning/analysis.R,,
 10,Table,10.2,376,tbl-ml-last-sales,Final six monthly sales observations (USD millions),ch02-machine-learning,Chapter code,ch02-machine-learning/analysis.R,,
 10,Table,10.3,377,tbl-ml-supervised-row,Rows in the supervised forecasting table,ch02-machine-learning,In the book,,,
-10,Table,10.4,378,tbl-ml-sample-jobs,Samples for the single-block illustration and final test,ch02-machine-learning,In the book,,,
+10,Table,10.4,378,tbl-ml-sample-jobs,Samples for the single-block illustration and final test,ch02-machine-learning,Result code,ch02-machine-learning/analysis.R,1,
 10,Figure,10.1,379,fig-bstvats,Monthly wholesale sales. The validation shading marks the single-block illustration; test shading marks the common test,ch02-machine-learning,Result code,ch02-machine-learning/analysis.R,17,
 10,Figure,10.2,380,fig-zbstvats,"Single-block illustration and common test, enlarged view of monthly wholesale sales",ch02-machine-learning,Result code,ch02-machine-learning/analysis.R,22,
 10,Table,10.5,380,tbl-ml-signature,The data,ch02-machine-learning,Chapter code,ch02-machine-learning/analysis.R,,
 10,Table,10.6,383,tbl-ml-feature-decisions,The data,ch02-machine-learning,Result code,ch02-machine-learning/analysis.R,38,
 10,Table,10.7,384,tbl-ml-model-table,First six rows of the selected modeling table. Sales are in USD millions; the time index is seconds since 1970-01-01 UTC. Year and month are calendar labels,ch02-machine-learning,Chapter code,ch02-machine-learning/analysis.R,,
-10,Table,10.8,384,tbl-ml-split-rules,Chronological split for the single-block illustration and the final test,ch02-machine-learning,In the book,,,
+10,Table,10.8,384,tbl-ml-split-rules,Chronological split for the single-block illustration and the final test,ch02-machine-learning,Result code,ch02-machine-learning/analysis.R,1,
 10,Table,10.9,384,tbl-ml-test-sales,The twelve held-out monthly sales values (USD millions),ch02-machine-learning,Chapter code,ch02-machine-learning/analysis.R,,
 10,Table,10.10,389,tbl-ml-network-tasks,Neural-network support calculations,ch02-machine-learning,In the book,,,
 10,Table,10.11,391,tbl-ml-validation,"Linear baseline and tree candidates. Validation ME, RMSE and MAE are in USD millions; MAPE and MPE are percentages",ch02-machine-learning,Result code,ch02-machine-learning/analysis.R,137,
@@ -429,8 +429,8 @@ chapter,kind,number,page,label,caption,module,location,file,line,artifact
 14,Figure,14.4,623,fig-fm-renegotiation-tree,"Financing completion with a binding contribution. The creditor moves first. Each terminal pair gives net payoffs to shareholders and the creditor, in that order, in settlement-date dollars",ch08-financial-management,Result code,ch08-financial-management/figures.R,1,renegotiation_tree.pdf
 14,Table,14.7,624,tbl-fm-offer-grid,"Shareholders' responses to five illustrative offers. Each pair lists the net payments to shareholders and the creditor in that order, in US dollars at the common comparison date. The response assumes the offer was made and that shareholders accept at indifference",ch08-financial-management,Result code,ch08-financial-management/analysis.R,206,offer_grid.csv
 14,Table,14.8,627,tbl-fm-funding-range,Can the parties finance completion on terms both can accept? The cost is $30. The last two columns refer to the lender's contribution. All amounts are in US dollars on the settlement date,ch08-financial-management,Result code,ch08-financial-management/analysis.R,281,funding_range.csv
-15,Table,15.1,635,tbl-vf-investor-comparison,The investment offer and its 5% alternative on the two comparison dates,ch07-valuing-cash-flows,In the book,,,
-15,Table,15.2,636,tbl-vf-borrower-comparison,The loan offer and its 5% alternative on the two comparison dates,ch07-valuing-cash-flows,In the book,,,
+15,Table,15.1,635,tbl-vf-investor-comparison,The investment offer and its 5% alternative on the two comparison dates,ch07-valuing-cash-flows,Result code,ch07-valuing-cash-flows/run.R,178,investor-comparison.csv
+15,Table,15.2,636,tbl-vf-borrower-comparison,The loan offer and its 5% alternative on the two comparison dates,ch07-valuing-cash-flows,Result code,ch07-valuing-cash-flows/run.R,178,borrower-comparison.csv
 15,Table,15.3,638,tbl-vf-revised-offer,Two uses of the same $97 today under the revised offer (USD). Year 2 amounts are measured at year-end,ch07-valuing-cash-flows,Result code,ch07-valuing-cash-flows/analysis.R,1,
 15,Table,15.4,645,tbl-vf-lender-cost,Repayment at maturity by loan term and fee (USD). Both lenders deliver $100 net today in each scenario,ch07-valuing-cash-flows,Result code,ch07-valuing-cash-flows/analysis.R,49,
 15,Table,15.5,650,tbl-vf-savings-schedule,Selected years of the retirement account (USD). Deposits arrive at year-end,ch07-valuing-cash-flows,Result code,ch07-valuing-cash-flows/analysis.R,64,savings-schedule.csv
@@ -527,7 +527,7 @@ chapter,kind,number,page,label,caption,module,location,file,line,artifact
 19,Table,19.2,834,tbl-if-option-properties-hull-parity-output-01,"Hypothetical one-dollar parity violation: initial cash flows and terminal payments. Cash flows are dollars for one-unit positions, with one-year maturity",if-option-properties,Result code,if-option-properties/analysis.R,1145,
 19,Table,19.3,835,tbl-if-option-properties-spx-parity,"Common executable parity bounds on the forward, in index points, for three SPXW expirations. Each row checks 27 matched strikes",if-option-properties,Result code,if-option-properties/analysis.R,1147,
 19,Figure,19.19,836,fig-if-option-properties-spx-smile,Three maturity slices of the SPXW implied-volatility surface fitted to the Cboe demonstration snapshot. Points are evaluations of the fit,if-option-properties,Result code,if-option-properties/analysis.R,1152,fig-if-option-properties-spx-smile.png
-19,Table,19.4,838,tbl-merton-claim-payoffs,Asset proceeds allocated at maturity when the debt promises 100. All amounts are in illustrative monetary units,if-option-properties,In the book,,,
+19,Table,19.4,838,tbl-merton-claim-payoffs,Asset proceeds allocated at maturity when the debt promises 100. All amounts are in illustrative monetary units,if-option-properties,Result code,if-option-properties/run.R,9,claim-payoffs.csv
 19,Table,19.5,841,tbl-if-option-properties-hull-replica-output-01,"Holdings, price and pricing weight for the two-state call. One call covers one share; maturity is three months",if-option-properties,Result code,if-option-properties/analysis.R,1140,
 19,Figure,19.20,844,fig-if-option-properties-rpbp,Implied option rate versus assumed stock growth rate. Both axes show annual continuously compounded rates in decimals; option maturity is three months,if-option-properties,Result code,if-option-properties/analysis.R,561,
 19,Table,19.6,848,tbl-if-option-properties-block-27-output-02,"European and American option values by binomial step count and Black--Scholes benchmark. All prices are dollars per underlying unit, with one-year maturity; steps are counts",if-option-properties,Result code,if-option-properties/analysis.R,603,

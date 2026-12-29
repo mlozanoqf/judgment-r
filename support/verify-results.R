@@ -77,6 +77,9 @@ local({
         close(tails(loss$l3), c(248.89086, 501.9667), 0.0001)
       },
       "pmf-blockchain" = {
+        payment <- csv("utxo-payment")$amount_btc
+        close(payment, c(.80, .40, .90, .28, .02))
+        close(sum(payment[1:2]), sum(payment[3:5]))
         x <- csv("block_decision")
         y <- objects()
         stopifnot(x$tx_id[1] == "tx3", x$status[1] == "Accepted",
@@ -145,6 +148,12 @@ local({
       },
       "ch08-financial-management" = close(csv("operating_plans")$surplus, c(10, -5)),
       "ch07-valuing-cash-flows" = {
+        purchase <- csv("investor-comparison")
+        credit <- csv("borrower-comparison")
+        close(purchase$paid_today_usd, c(97, 97, 100 / 1.05))
+        close(purchase$received_in_one_year_usd, c(100, 101.85, 100))
+        close(credit$received_today_usd, purchase$paid_today_usd)
+        close(credit$repaid_in_one_year_usd, purchase$received_in_one_year_usd)
         x <- csv("quarterly-loan")
         close(x$month, 3 * 1:4)
         close(x$payment, rep(26.9220714574243, 4))
@@ -174,6 +183,10 @@ local({
       },
       "if-option-properties" = {
         close(csv("hull_convergence")$Call[1], 8.48198584932)
+        pay <- csv("claim-payoffs")
+        close(pay$creditor, c(70, 100, 100))
+        close(pay$shareholders, c(0, 0, 30))
+        close(pay$creditor + pay$shareholders, pay$assets)
         spx <- objects()$spx_market
         stopifnot(spx$pairs == 81L, all(spx$parity$forward_bid <= spx$parity$forward),
                   all(spx$parity$forward <= spx$parity$forward_ask))

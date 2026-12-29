@@ -174,4 +174,24 @@ draw_figure("machine-frontier.png", function() {
   machine_frontier_plot(machine_joint, maintenance_frontier, minimum_share,
                         higher_maintenance)
 })
+
+## ---- vf-one-year-offer ----
+# Hold either today's amount or the payment in one year fixed.
+price <- revised_budget
+payment <- 100
+factor_one_year <- 1 + revised_rate
+today <- c(price, price, payment / factor_one_year)
+year_one <- c(payment, price * factor_one_year, payment)
+investor <- data.frame(
+  option = c("Accept the offer", sprintf("Invest the same $%g at %g%%", price, 100 * revised_rate),
+             sprintf("Invest at %g%% to receive $%g", 100 * revised_rate, payment)),
+  paid_today_usd = today, received_in_one_year_usd = year_one)
+borrower <- data.frame(
+  option = c("Accept the loan offer", sprintf("Borrow the same $%g at %g%%", price, 100 * revised_rate),
+             sprintf("Borrow at %g%% with a $%g repayment", 100 * revised_rate, payment)),
+  received_today_usd = today, repaid_in_one_year_usd = year_one)
+stopifnot(abs(today[3] - today[1] - initial_margin) < 1e-12,
+          abs(year_one[1] - year_one[2] - end_gap) < 1e-12)
+write.csv(investor, file.path(output, "investor-comparison.csv"), row.names = FALSE)
+write.csv(borrower, file.path(output, "borrower-comparison.csv"), row.names = FALSE)
 writeLines(capture.output(sessionInfo()), file.path(output, "session-info.txt"))

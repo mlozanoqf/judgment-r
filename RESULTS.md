@@ -232,7 +232,7 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Table 7.18 | Correspondence between the simplified ledger model and Bitcoin | In the book |
 | Table 7.19 | Protocol roles and market access roles | In the book |
 | Table 7.20 | The operational path of a Bitcoin transaction | In the book |
-| Table 7.21 | Inputs, outputs, change and fee in the UTXO example | In the book |
+| Table 7.21 | Inputs, outputs, change and fee in the UTXO example | [Result code](pmf-blockchain/run.R#L9) |
 | Figure 7.5 | Synthetic participant and service flows. Edge widths reflect BTC amounts and node sizes reflect total incoming plus outgoing BTC. The fee pool groups fees for display | [Result code](pmf-blockchain/analysis.R#L532) |
 | Table 7.22 | Participant-flow totals and degree by node. Degree counts incoming and outgoing links. Flows are BTC | [Result code](pmf-blockchain/analysis.R#L656) |
 | Figure 7.6 | Incoming plus outgoing BTC by node in the synthetic participant-flow network | [Result code](pmf-blockchain/analysis.R#L661) |
@@ -312,13 +312,13 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Table 10.1 | First six monthly FRED observations (USD millions) | [Chapter code](ch02-machine-learning/analysis.R) |
 | Table 10.2 | Final six monthly sales observations (USD millions) | [Chapter code](ch02-machine-learning/analysis.R) |
 | Table 10.3 | Rows in the supervised forecasting table | In the book |
-| Table 10.4 | Samples for the single-block illustration and final test | In the book |
+| Table 10.4 | Samples for the single-block illustration and final test | [Result code](ch02-machine-learning/analysis.R#L1) |
 | Figure 10.1 | Monthly wholesale sales. The validation shading marks the single-block illustration; test shading marks the common test | [Result code](ch02-machine-learning/analysis.R#L17) |
 | Figure 10.2 | Single-block illustration and common test, enlarged view of monthly wholesale sales | [Result code](ch02-machine-learning/analysis.R#L22) |
 | Table 10.5 | The data | [Chapter code](ch02-machine-learning/analysis.R) |
 | Table 10.6 | The data | [Result code](ch02-machine-learning/analysis.R#L38) |
 | Table 10.7 | First six rows of the selected modeling table. Sales are in USD millions; the time index is seconds since 1970-01-01 UTC. Year and month are calendar labels | [Chapter code](ch02-machine-learning/analysis.R) |
-| Table 10.8 | Chronological split for the single-block illustration and the final test | In the book |
+| Table 10.8 | Chronological split for the single-block illustration and the final test | [Result code](ch02-machine-learning/analysis.R#L1) |
 | Table 10.9 | The twelve held-out monthly sales values (USD millions) | [Chapter code](ch02-machine-learning/analysis.R) |
 | Table 10.10 | Neural-network support calculations | In the book |
 | Table 10.11 | Linear baseline and tree candidates. Validation ME, RMSE and MAE are in USD millions; MAPE and MPE are percentages | [Result code](ch02-machine-learning/analysis.R#L137) |
@@ -504,8 +504,8 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 
 | Result | Caption | Source |
 | --- | --- | --- |
-| Table 15.1 | The investment offer and its 5% alternative on the two comparison dates | In the book |
-| Table 15.2 | The loan offer and its 5% alternative on the two comparison dates | In the book |
+| Table 15.1 | The investment offer and its 5% alternative on the two comparison dates | [Result code](ch07-valuing-cash-flows/run.R#L178) |
+| Table 15.2 | The loan offer and its 5% alternative on the two comparison dates | [Result code](ch07-valuing-cash-flows/run.R#L178) |
 | Table 15.3 | Two uses of the same $97 today under the revised offer (USD). Year 2 amounts are measured at year-end | [Result code](ch07-valuing-cash-flows/analysis.R#L1) |
 | Table 15.4 | Repayment at maturity by loan term and fee (USD). Both lenders deliver $100 net today in each scenario | [Result code](ch07-valuing-cash-flows/analysis.R#L49) |
 | Table 15.5 | Selected years of the retirement account (USD). Deposits arrive at year-end | [Result code](ch07-valuing-cash-flows/analysis.R#L64) |
@@ -622,7 +622,7 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Table 19.2 | Hypothetical one-dollar parity violation: initial cash flows and terminal payments. Cash flows are dollars for one-unit positions, with one-year maturity | [Result code](if-option-properties/analysis.R#L1145) |
 | Table 19.3 | Common executable parity bounds on the forward, in index points, for three SPXW expirations. Each row checks 27 matched strikes | [Result code](if-option-properties/analysis.R#L1147) |
 | Figure 19.19 | Three maturity slices of the SPXW implied-volatility surface fitted to the Cboe demonstration snapshot. Points are evaluations of the fit | [Result code](if-option-properties/analysis.R#L1152) |
-| Table 19.4 | Asset proceeds allocated at maturity when the debt promises 100. All amounts are in illustrative monetary units | In the book |
+| Table 19.4 | Asset proceeds allocated at maturity when the debt promises 100. All amounts are in illustrative monetary units | [Result code](if-option-properties/run.R#L9) |
 | Table 19.5 | Holdings, price and pricing weight for the two-state call. One call covers one share; maturity is three months | [Result code](if-option-properties/analysis.R#L1140) |
 | Figure 19.20 | Implied option rate versus assumed stock growth rate. Both axes show annual continuously compounded rates in decimals; option maturity is three months | [Result code](if-option-properties/analysis.R#L561) |
 | Table 19.6 | European and American option values by binomial step count and Black--Scholes benchmark. All prices are dollars per underlying unit, with one-year maturity; steps are counts | [Result code](if-option-properties/analysis.R#L603) |
