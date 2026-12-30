@@ -1,0 +1,30 @@
+name: Attach the approved book to a draft
+on:
+  push:
+    branches: [book]
+    paths: [judgment.pdf]
+permissions:
+  contents: write
+jobs:
+  attach:
+    if: github.repository == 'mlozanoqf/judgment-r'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify book and attach it without publishing the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          for file in judgment.pdf release.json; do
+            gh api "repos/$GH_REPO/contents/$file?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$file"
+          done
+          tag=$(jq -er '.tag' release.json)
+          target=$(jq -er '.commit' release.json)
+          sha=$(jq -er '.sha256' release.json)
+          [[ $tag =~ ^edition-[0-9]+(-book-[0-9]+)?$ && $target =~ ^[a-f0-9]{40}$ && $sha =~ ^[a-f0-9]{64}$ ]]
+          echo "$sha  judgment.pdf" | sha256sum --check -
+          gh release view "$tag" --json isDraft,targetCommitish,assets | jq -e --arg t "$target" '.isDraft and .targetCommitish == $t and (.assets | length == 0)'
+          gh release upload "$tag" judgment.pdf
+          gh release view "$tag" --json isDraft,assets | jq -e '.isDraft and .assets[0].name == "judgment.pdf"'
