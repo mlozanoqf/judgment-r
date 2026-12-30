@@ -245,10 +245,12 @@ study_chapter_code <- function(intro, directory, read_code, lines, items, result
   # assignments, loops and RNG setup when only the later result is requested.
   # For example, the ten-stock optimizer replaces the earlier four-stock fit.
   if (!is.null(result)) {
-    for (id in setdiff(wrapped, result$block)) {
+    # Unwrapped base graphics can also load data (e.g. exchange rates).
+    drawings <- union(wrapped, items$block[items$step == "draw"])
+    for (id in setdiff(drawings, result$block)) {
       blocks[[id]] <- study_plot_inputs(blocks[[id]])
     }
-    separate <- setdiff(separate, wrapped)
+    separate <- setdiff(separate, drawings)
   }
   if (has("beta.R")) {
     blocks$end <- c("beta_snapshot <- cs_beta_inputs()",
@@ -400,11 +402,15 @@ study_chapter_code <- function(intro, directory, read_code, lines, items, result
 
 study_plot_inputs <- function(lines) {
   begin <- which(startsWith(lines, "res_plot_begin("))
-  body <- lines[seq_len(begin - 1L)]
-  start <- grep("^res_plot_observed <- withVisible", lines)
-  end <- grep("^res_plot_value <-", lines)
-  if (!length(start) || !length(end)) return(body)
-  inner <- lines[(start + 1L):(end - 2L)]
+  body <- character()
+  inner <- lines
+  if (length(begin)) {
+    body <- lines[seq_len(begin - 1L)]
+    start <- grep("^res_plot_observed <- withVisible", lines)
+    end <- grep("^res_plot_value <-", lines)
+    if (!length(start) || !length(end)) return(body)
+    inner <- lines[(start + 1L):(end - 2L)]
+  }
   expr <- parse(text = inner, keep.source = TRUE)
   for (i in seq_along(expr)) {
     part <- expr[[i]]
