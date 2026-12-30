@@ -2,7 +2,7 @@ name: Attach the approved book to a draft
 on:
   push:
     branches: [book]
-    paths: [judgment.pdf]
+    paths: [judgment.pdf, release.json]
 permissions:
   contents: write
 jobs:
@@ -11,20 +11,32 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Verify book and attach it without publishing the draft
+      - name: Read only the PDF and release metadata from this public revision
+        run: |
+          set -euo pipefail
+          git init --quiet
+          git fetch --quiet --depth=1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git show FETCH_HEAD:judgment.pdf > judgment.pdf
+          git show FETCH_HEAD:release.json > release.json
+      - name: Verify the book and draft before uploading
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
-          for file in judgment.pdf release.json; do
-            gh api "repos/$GH_REPO/contents/$file?ref=$GITHUB_SHA" -H 'Accept: application/vnd.github.raw+json' > "$file"
-          done
           tag=$(jq -er '.tag' release.json)
           target=$(jq -er '.commit' release.json)
           sha=$(jq -er '.sha256' release.json)
           [[ $tag =~ ^edition-[0-9]+(-book-[0-9]+)?$ && $target =~ ^[a-f0-9]{40}$ && $sha =~ ^[a-f0-9]{64}$ ]]
           echo "$sha  judgment.pdf" | sha256sum --check -
           gh release view "$tag" --json isDraft,targetCommitish,assets | jq -e --arg t "$target" '.isDraft and .targetCommitish == $t and (.assets | length == 0)'
+          echo "BOOK_TAG=$tag" >> "$GITHUB_ENV"
+      - name: Attach the PDF and keep the release in draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="$BOOK_TAG"
           gh release upload "$tag" judgment.pdf
           gh release view "$tag" --json isDraft,assets | jq -e '.isDraft and .assets[0].name == "judgment.pdf"'
