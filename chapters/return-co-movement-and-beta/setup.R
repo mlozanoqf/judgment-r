@@ -1,0 +1,15 @@
+res_module_dir <- local({
+ paths<-vapply(sys.frames(),function(frame)if(is.null(frame$ofile))""else as.character(frame$ofile)[1],character(1))
+ dirname(normalizePath(tail(paths[nzchar(paths)],1),mustWork=TRUE))
+})
+library(tidyquant)
+library(ggplot2)
+library(tidyr)
+library(dplyr)
+source(file.path(res_module_dir,"..","..", "support","figure-theme.R"),local=TRUE)
+source(file.path(res_module_dir,"..","..", "support","results-runtime.R"),local=TRUE)
+res_init("return-co-movement-and-beta",res_module_dir,environment())
+source(file.path(res_module_dir,"helpers.R"),local=TRUE)
+res_result_names <- c("R_capm","R_market","R_stocks","R_stocks_market","R_stocks_market_stats","portfolio_growth_monthly","portfolio_growth_monthly_multi","portfolio_returns_monthly","reg","stock_cumret_MA_V","stock_prices_MA_V","stock_ret_MA_V","stock_returns_monthly_multi","stocks","weights","weights_table","wts")
+res_result_names <- c(res_result_names, "normal_equation_example", "market_levels",
+                      "klac_benchmark_comparison", "residual_sd", "initial_portfolio_betas")

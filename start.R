@@ -12,6 +12,10 @@ local({
                     colClasses = "character", fileEncoding = "UTF-8")
   }
 
+  source(file.path(project, "support", "reader-paths.R"), local = TRUE)
+  chapter_home <- if (file.exists(file.path(project, "chapters", "README.md")))
+    file.path(project, "chapters") else project
+
   rscript <- function() {
     file.path(R.home("bin"), if (.Platform$OS.type == "windows") "Rscript.exe" else "Rscript")
   }
@@ -19,14 +23,14 @@ local({
   check_setup <- function() {
     chapters <- chapter_choices()
     modules <- unique(chapters$results_module[nzchar(chapters$results_module)])
-    scripts <- file.path(project, modules, "run.R")
+    scripts <- file.path(chapter_home, modules, "run.R")
     if (!file.exists(rscript())) stop("Rscript is missing from the current R installation.")
     if (any(!file.exists(scripts))) {
-      stop("Extract the complete companion-r folder. Missing runners: ",
+      stop("Extract the complete project folder. Missing runners: ",
            paste(basename(dirname(scripts[!file.exists(scripts)])), collapse = ", "))
     }
     if (!file.exists(file.path(project, "result-index.csv"))) {
-      stop("result-index.csv is missing. Extract the complete companion-r folder.")
+      stop("result-index.csv is missing. Extract the complete project folder.")
     }
     reference <- read.delim(file.path(project, "environment", "packages-4.6.2.tsv"),
                             colClasses = "character")
@@ -36,7 +40,7 @@ local({
     absent <- is.na(position)
     different <- !absent & versions != reference$Version
     cat("R ", as.character(getRversion()), " on ", R.version$platform, "\n", sep = "")
-    cat(length(modules), "chapter programs found. Chapters 12 and 13 share a run.\n")
+    cat(length(modules), "chapter programs found.\n")
     if (getRversion() != "4.6.2")
       message("The reference uses R 4.6.2. Select that R version before restoring packages.")
     if (any(absent)) message("Missing: ", paste(reference$Package[absent], collapse = ", "))
@@ -58,22 +62,39 @@ local({
 
   source(file.path(project, "support", "updates.R"), local = TRUE)
   make_work_folders()
+  keep_earlier_paths()
 
   start_chapter <- function(chapter = NULL, open = interactive()) {
     if (dir.exists(file.path(update_home, "pending")))
       stop("Finish or recover the update before running a chapter. See the README.")
     all_chapters <- chapter_choices()
     chapters <- all_chapters[nzchar(all_chapters$results_module), , drop = FALSE]
-    menu_labels <- ifelse(chapters$printed_chapter == "unnumbered", chapters$title,
-                          paste0(chapters$printed_chapter, ". ", chapters$title))
+    menu_labels <- book_headings(chapters)
     if (is.null(chapter)) {
       if (!interactive()) stop("Supply a chapter number or module name. Use list_chapters() for choices.")
-      choice <- utils::menu(menu_labels, title = "Choose a Judgment chapter")
-      if (choice == 0L) return(invisible(NULL))
+      # A numbered list of options offsets the book numbers by the
+      # unnumbered introduction. Accept the printed number itself.
+      show_contents(prompt = FALSE)
+      chapter <- trimws(readline('Chapter number, "unnumbered" for the introduction, or Return to cancel: '))
+      if (!nzchar(chapter)) return(invisible(NULL))
+      entry <- match(chapter, all_chapters$printed_chapter)
+      if (!is.na(entry) && !nzchar(all_chapters$results_module[entry])) {
+        message(book_headings(all_chapters)[entry], " (reading only)")
+        related <- all_chapters$uses[entry]
+        if (length(related) && nzchar(related))
+          message("Use the reports for chapters ", gsub("/", ", ", related), ".")
+        return(invisible(NULL))
+      }
+      return(start_chapter(chapter, open))
     } else {
       if (length(chapter) != 1L || is.na(chapter)) stop("Supply one chapter number or module name.")
       choice <- match(as.character(chapter), chapters$printed_chapter)
       if (is.na(choice)) choice <- match(as.character(chapter), chapters$results_module)
+      if (is.na(choice)) {
+        paths <- path_history()
+        prior <- match(as.character(chapter), paths$prior)
+        if (!is.na(prior)) choice <- match(paths$current[prior], chapters$results_module)
+      }
       if (is.na(choice)) {
         if (as.character(chapter) %in% all_chapters$printed_chapter) {
           stop("Chapter ", chapter, " has no separate numerical program.")
@@ -88,7 +109,10 @@ local({
       stop("Missing reference files: ", paste(basename(missing$File), collapse = ", "),
            ". Run import_book_inputs() and select the ZIP for this edition.")
     }
-    runner <- file.path(module, "run.R")
+    # From the project root a relative path also avoids Rscript's encoding
+    # of spaces as ~+~ in --file on some installations.
+    runner <- if (identical(chapter_home, project)) file.path(module, "run.R") else
+      file.path("chapters", module, "run.R")
     if (!file.exists(file.path(project, runner))) stop("Missing chapter runner: ", runner)
     output <- file.path(project, "output")
     dir.create(output, showWarnings = FALSE)
@@ -129,7 +153,7 @@ local({
       if (file.exists(log)) message(paste(tail(readLines(log, warn = FALSE), 12L), collapse = "\n"))
       stop("Chapter run failed", if (copied) paste0(". See ", error_log) else ".")
     }
-    write_chapter_report(project, module, chapters, stage)
+    write_chapter_report(project, module, chapters, stage, chapter_home)
 
     backup <- tempfile(paste0(".", module, "-previous-"), tmpdir = output)
     had_report <- dir.exists(destination)
@@ -141,6 +165,7 @@ local({
       stop("Cannot publish the report to ", destination)
     }
     if (had_report) unlink(backup, recursive = TRUE)
+    keep_earlier_outputs(module, destination)
     report <- normalizePath(file.path(destination, "chapter.html"), winslash = "/", mustWork = TRUE)
     cat("Your report is ready:\n", report, "\n", sep = "")
     if (open) utils::browseURL(report)

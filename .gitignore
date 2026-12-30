@@ -1,5 +1,5 @@
-ch03-garch/output/
-ch03-garch/data/refreshed/
+output/garch-volatility/
+chapters/garch-volatility/data/refreshed/
 .Rhistory
 .RData
 Rplots.pdf

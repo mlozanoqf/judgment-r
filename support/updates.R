@@ -25,6 +25,8 @@ safe_names <- function(paths) {
 
 # Check intermediate directories too. A link must never redirect a write.
 checked_paths <- function(root, paths) {
+  if (anyNA(paths) || any(grepl("(^/|:|\\\\|(^|/)[.][.]?(/|$))", paths)))
+    stop("Expected a relative path inside the project.")
   parts <- paths
   parents <- unique(dirname(paths))
   while (length(parents <- setdiff(parents, "."))) {
@@ -113,7 +115,7 @@ edition_plan <- function(current, next_root) {
   conflicts <- c(verify_files(project, old), collisions)
 
   chapters <- read.csv(file.path(next_root, "chapter-map.csv"), colClasses = "character")
-  modules <- sub("/.*", "", edits$File)
+  modules <- sub("/.*", "", sub("^chapters/", "", edits$File))
   ids <- chapters$printed_chapter[chapters$results_module %in% modules]
   inputs <- read.delim(file.path(next_root, "environment/book-inputs.tsv"), colClasses = "character")
   if (anyDuplicated(inputs$File) || !identical(unname(new[inputs$File]), inputs$SHA256))
@@ -136,7 +138,12 @@ edition_plan <- function(current, next_root) {
     if (!length(conflicts)) cat("This copy is up to date.\n")
   } else {
     cat("Changed book files:", nrow(edits), "\n")
-    if (length(ids)) cat("Chapters with changed files or inputs:", paste(ids, collapse = ", "), "\n")
+    if (length(ids)) {
+      changed <- chapters[chapters$printed_chapter %in% ids, , drop = FALSE]
+      titles <- ifelse(grepl("^[0-9]+$", changed$printed_chapter),
+                       paste0(changed$printed_chapter, ". ", changed$title), changed$title)
+      cat("Chapters with changed files or inputs:\n", paste(titles, collapse = "\n"), "\n", sep = "")
+    }
     cat("New or revised reference inputs:", nrow(inputs), "\n")
     cat("New or changed package requirements:", length(packages), "\n")
     if (length(packages)) cat(paste(packages, collapse = ", "), "\n")

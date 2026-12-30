@@ -49,9 +49,9 @@ preview_table <- function(x) {
     paste0("<tr>", rows, "</tr>")[seq_along(rows)], "</tbody></table></div>")
 }
 
-write_chapter_report <- function(project, module, chapters, output) {
+write_chapter_report <- function(project, module, chapters, output, chapter_home = project) {
   metadata <- chapters[chapters$results_module == module, , drop = FALSE]
-  headings <- ifelse(metadata$printed_chapter == "unnumbered", metadata$title,
+  headings <- ifelse(!grepl("^[0-9]+$", metadata$printed_chapter), metadata$title,
                      paste0(metadata$printed_chapter, ". ", metadata$title))
   title <- paste(headings, collapse = " / ")
   index <- utils::read.csv(file.path(project, "result-index.csv"),
@@ -66,18 +66,19 @@ write_chapter_report <- function(project, module, chapters, output) {
   rds_tables <- if ("tables.rds" %in% files) readRDS(file.path(output, "tables.rds"))
   table_keys <- names(rds_tables)
   entries <- setNames(paste0("saved-table-", seq_along(table_keys)), table_keys)
-  sources <- c(list.files(file.path(project, module), pattern = "\\.R$", full.names = FALSE),
+  sources <- c(list.files(file.path(chapter_home, module), pattern = "\\.R$", full.names = FALSE),
                basename(index$file[nzchar(index$file)]))
   sources <- sort(unique(sources))
   source_pages <- setNames(file.path("code", paste0(sources, ".html")), sources)
   dir.create(file.path(output, "code"))
   for (name in sources) {
-    relative <- file.path(module, name)
+    relative <- if (identical(chapter_home, project)) file.path(module, name) else
+      file.path("chapters", module, name)
     lines <- readLines(file.path(project, relative), warn = FALSE, encoding = "UTF-8")
     anchors <- paste0("L", seq_along(lines))
     numbered <- paste0('<span id="', anchors, '">', html_link(paste0("#", anchors),
                        seq_along(lines)), html_text(lines), "</span>")
-    write_report_page(file.path(output, source_pages[[name]]), relative,
+    write_report_page(file.path(output, source_pages[[name]]), paste(title, basename(name), sep = " · "),
                       c(html_link("../chapter.html", "Chapter report"),
                         html_link(paste0("../../../", file_href(relative)), "Plain R file"),
                         "<pre><code>", numbered, "</code></pre>"))

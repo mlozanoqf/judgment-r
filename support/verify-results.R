@@ -14,21 +14,24 @@ local({
   for (module in modules) {
     folder <- file.path("output", module)
     if (!file.exists(file.path(folder, "chapter.html"))) next
-    cat(module, " ")
+    rows <- chapters[chapters$results_module == module, , drop = FALSE]
+    titles <- ifelse(grepl("^[0-9]+$", rows$printed_chapter),
+                     paste0(rows$printed_chapter, ". ", rows$title), rows$title)
+    cat(paste(titles, collapse = " / "), " ")
     csv <- function(name) read.csv(file.path(folder, paste0(name, ".csv")),
                                    fileEncoding = "UTF-8", stringsAsFactors = FALSE)
     objects <- function() readRDS(file.path(folder, "results.rds"))
     switch(module,
-      "pmf-introduction" = stopifnot(nrow(objects()$R_packages) == 25608),
-      "pmf-financial-data" = {
+      "introduction" = stopifnot(nrow(objects()$R_packages) == 25608),
+      "financial-data" = {
         x <- csv("available_payroll")
         stopifnot(x$release_date == "2020-05-08", x$payrolls_thousands == 131045)
       },
-      "pmf-prices-returns" = {
+      "prices-and-returns" = {
         x <- csv("equity_stats")
         close(x$mean[x$symbol == "AMZN"], 0.00972040469665185)
       },
-      "pmf-robotrader" = {
+      "robotrader" = {
         close(csv("classrates")$Accuracy, c(62, 63))
         # Chapter 8 revisits this flat session and the two loss distributions below.
         for (method in c("Forest", "SMA11")) {
@@ -39,8 +42,8 @@ local({
           close(round(day$Return_percent, 2), -0.11)
         }
       },
-      "pmf-return-beta" = close(csv("initial_portfolio_betas")$beta[1], 0.94639522894),
-      "pmf-allocation" = {
+      "return-co-movement-and-beta" = close(csv("initial_portfolio_betas")$beta[1], 0.94639522894),
+      "portfolio-allocation" = {
         close(csv("opt_rand_summary")$mean, 0.0264594165757804)
         x <- objects()
         trades <- csv("rebalance-audit")
@@ -56,7 +59,7 @@ local({
         close(w[c("META", "AMZN", "NFLX", "GOOG")] / sum(w),
               c(0.375701602377, 0.298848092347, 0.205066013311, 0.120384291965))
       },
-      "pmf-value-at-risk" = {
+      "value-at-risk" = {
         close(csv("Results")$VaR[1], 253.385)
         panel <- csv("daily-risk-audit")
         stopifnot(nrow(panel) == 6284L, length(unique(panel$date)) == 1571L,
@@ -76,7 +79,7 @@ local({
         close(tails(loss$l), c(253.385, 477.8410), 0.0001)
         close(tails(loss$l3), c(248.89086, 501.9667), 0.0001)
       },
-      "pmf-blockchain" = {
+      "blockchain" = {
         payment <- csv("utxo-payment")$amount_btc
         close(payment, c(.80, .40, .90, .28, .02))
         close(sum(payment[1:2]), sum(payment[3:5]))
@@ -89,12 +92,12 @@ local({
                   !any(c("alice_key", "bob_key") %in% names(y)),
                   identical(y$mined_block_summary$chain_valid, c(TRUE, FALSE)))
       },
-      "ch01-fpp3" = {
+      "time-series-forecasts" = {
         x <- objects()
         stopifnot(x$ets_max_difference < 1e-8, nrow(x$ets_manual) == 12L)
         close(csv("forecast-accuracy")$MAPE[1], 2.61725892087)
       },
-      "ch02-machine-learning" = {
+      "validation-and-ensembles" = {
         x <- csv("historical_predictions")
         stopifnot(nrow(x) == 72L, all(as.Date(x$origin) < as.Date(x$date)),
                   !anyDuplicated(x$date), max(as.Date(x$date)) == as.Date("2025-09-01"))
@@ -125,7 +128,7 @@ local({
         close(y$test_scores$rmse[y$test_scores$model == "Regression tree"],
               519.949445589452, 1e-6)
       },
-      "ch03-garch" = {
+      "garch-volatility" = {
         scores <- csv("policy_scores")
         close(scores$qlike[1], -8.49449684465, 1e-6)
         daily <- subset(csv("daily_refits"), model == "Variance targeting")
@@ -137,7 +140,7 @@ local({
         stopifnot(identical(order(scores$qlike), c(3L, 2L, 5L, 6L, 1L, 4L)),
                   identical(order(scores$mse), c(3L, 2L, 6L, 5L, 1L, 4L)))
       },
-      "ch04-asset-pricing" = {
+      "linear-factor-models" = {
         # Time-series exposure (12) and cross-sectional risk prices (13).
         fit <- csv("ff3_betas")
         stopifnot(length(unique(fit$symbol)) == 25L)
@@ -146,8 +149,8 @@ local({
         x <- subset(csv("beta_prices"), term == "Mkt_RF")
         close(c(x$free_percent, x$zero_percent), c(-0.9312821387, 0.6693441228))
       },
-      "ch08-financial-management" = close(csv("operating_plans")$surplus, c(10, -5)),
-      "ch07-valuing-cash-flows" = {
+      "financial-management" = close(csv("operating_plans")$surplus, c(10, -5)),
+      "valuing-cash-flows" = {
         purchase <- csv("investor-comparison")
         credit <- csv("borrower-comparison")
         close(purchase$paid_today_usd, c(97, 97, 100 / 1.05))
@@ -160,7 +163,7 @@ local({
         close(sum(x$principal), 100)
         close(tail(x$closing, 1), 0)
       },
-      "ch06-capital-structure" = {
+      "capital-structure" = {
         fit <- csv("candidate_betas")
         ms <- subset(fit, ticker == "MSFT")
         close(c(ms$beta_60, ms$se_60, ms$beta_36, ms$se_36),
@@ -170,18 +173,18 @@ local({
         close(x$executable_debt[2], 6.91)
         stopifnot(x$minimum_maturity_cash[2] >= 15, x$next_maturity_cash[2] < 15)
       },
-      "ch05-business-valuation" = {
+      "business-valuation" = {
         x <- subset(csv("bids"), scenario == "Base")
         close(x$highest_cent, 70.38)
         stopifnot(x$surplus_at_limit_cent >= 0, x$surplus_next_cent < 0)
       },
-      "if-payoffs" = {
+      "payoff-functions" = {
         x <- objects()
         close(x$cl, -x$cs)
         close(x$pl, -x$ps)
         close(x$cl - x$pl, x$ST.seq - x$K)
       },
-      "if-option-properties" = {
+      "options-properties" = {
         close(csv("hull_convergence")$Call[1], 8.48198584932)
         pay <- csv("claim-payoffs")
         close(pay$creditor, c(70, 100, 100))
@@ -192,12 +195,12 @@ local({
                   all(spx$parity$forward <= spx$parity$forward_ask))
         close(spx$parity$forward, c(4423.63335103137, 4443.44187590016, 4457.55051515248))
       },
-      "if-wiener" = {
+      "wiener-processes" = {
         x <- csv("hull_bs_integral")
         close(x$Value[match(c("Call (integral)", "Call (c.bs)"), x$Quantity)],
               rep(7.11562739299, 2))
       },
-      "if-greeks" = {
+      "greeks" = {
         hedges <- objects()$g_spx_hedges
         close(hedges$baseline_forward, 4443.44187590016)
         close(hedges$comparison$purchase, c(0, 5770, 5700))

@@ -1,4 +1,4 @@
-# From companion-r, after restoring the base and EMF environment.
+# From the project root, after restoring the base and econometrics environment.
 local({
  args<-commandArgs(TRUE);target<-if(length(args))args[1]else .libPaths()[1]
  dir.create(target,recursive=TRUE,showWarnings=FALSE);.libPaths(c(target,.libPaths()))

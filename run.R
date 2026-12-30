@@ -8,7 +8,7 @@ local({
   args <- commandArgs(trailingOnly = TRUE)
   if (length(args) > 1L) stop("Usage: Rscript run.R [chapter-number | module | --check | --all]")
   if (!length(args)) {
-    print(list_chapters(), row.names = FALSE)
+    environment(start_chapter)$show_contents(prompt = FALSE)
   } else if (identical(args, "--check")) {
     check_setup()
     check_inputs()

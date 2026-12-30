@@ -1,6 +1,9 @@
+sales_programs_root <- function(module_dir) {
+  if (basename(dirname(module_dir)) == "chapters") dirname(module_dir) else module_dir
+}
 # Shared frozen input and fixed monthly windows for chapters 9 and 10.
 read_forecast_sales <- function(module_dir) {
-  csv <- file.path(module_dir, "..", "support", "forecast-sales", "S4248SM144NCEN.csv")
+  csv <- file.path(dirname(sales_programs_root(module_dir)), "support", "forecast-sales", "S4248SM144NCEN.csv")
   raw <- read.csv(csv, colClasses = c("character", "numeric"))
   stopifnot(identical(names(raw), c("observation_date", "S4248SM144NCEN")))
   dates <- as.Date(raw$observation_date)
@@ -28,6 +31,6 @@ forecast_window_label <- function(dates) {
 }
 
 restore_nnar_state <- function(module_dir) {
-  path <- file.path(module_dir, "..", "support", "forecast-sales", "nnar-rng-state.rds")
+  path <- file.path(dirname(sales_programs_root(module_dir)), "support", "forecast-sales", "nnar-rng-state.rds")
   assign(".Random.seed", readRDS(path), envir = globalenv())
 }

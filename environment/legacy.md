@@ -9,7 +9,7 @@ earlier code and inputs.
 
 ## Additional software for the integrated parts
 
-Use the base R 4.5.3 environment and the 17 pinned EMF additions documented
+Use the base R 4.5.3 environment and the 17 pinned econometrics additions documented
 below. The portfolio and Blockchain examples need 26 further packages, recorded
 separately in `environment/integration-additional-packages.tsv` and
 `integration-additional-sources.tsv`, with exact source URLs and SHA-256 hashes.
@@ -42,42 +42,42 @@ installation; do not disable certificate validation. Compilation/restoration
 and a fresh R session are distinct checks: the package records identify the
 runtime actually used for the numerical comparisons.
 
-## Building and Evaluating Time Series Forecasts (EMF module ch01-fpp3)
+## Building and Evaluating Time Series Forecasts
 
-Download `emf-results-code.zip` and extract the complete `companion-r` folder.
+Download `judgment-r.zip` and extract the complete project folder.
 Use that folder as your working directory. After creating the Linux reference
 environment from `environment/conda-linux-64.lock` (commands below), run:
 
 ```sh
-micromamba run -n judgment-results Rscript --vanilla environment/install-emf-additions.R
-micromamba run -n judgment-results Rscript --vanilla ch01-fpp3/run.R
+micromamba run -n judgment-results Rscript --vanilla environment/install-econometrics-additions.R
+micromamba run -n judgment-results Rscript --vanilla chapters/time-series-forecasts/run.R
 ```
 
 The additional source packages have pinned versions and SHA-256 checksums in
-`environment/emf-additional-sources.tsv`. They add fpp3/fable and X-13 to the
+`environment/econometrics-additional-sources.tsv`. They add fpp3/fable and X-13 to the
 base environment, and ggrepel for readable portfolio labels. Source installation requires the compilation tools supplied
-by that Linux lock. See `ch01-fpp3/README.md` for its reference data, recorded
+by that Linux lock. See `chapters/time-series-forecasts/README.md` for its reference data, recorded
 NNAR random state, result map and outputs. Run chapters in separate fresh R
 sessions; none needs objects left in memory by another chapter.
 
-## Machine learning (EMF module ch02-machine-learning)
+## Machine learning
 
 The machine-learning module (printed Chapter 10) uses the same installed environment and supplies its own frozen
 comparison inputs. Run it independently with:
 
 ```sh
-Rscript --vanilla ch02-machine-learning/run.R
+Rscript --vanilla chapters/validation-and-ensembles/run.R
 ```
 
-See `ch02-machine-learning/README.md` for validation, fixed seeds, calendar
+See `chapters/validation-and-ensembles/README.md` for validation, fixed seeds, calendar
 coding, unknown-target prediction and the result map. It needs no prior R
 session or execution of the forecasting module.
 
-## GARCH (EMF module ch03-garch)
+## GARCH
 
-The complete `emf-results-code.zip` package also includes the GARCH module
+The complete `judgment-r.zip` package also includes the GARCH module
 (printed Chapter 11).
-Open the extracted `companion-r` folder as your working directory. Do not
+Open the project folder as your working directory. Do not
 download `run.R` alone: it needs the chapter's other files and input data.
 
 R is required. The tested reference is R 4.5.3 with the versions in
@@ -88,11 +88,11 @@ the results code.
 
 For the recorded Linux x86_64 environment, first install micromamba using
 its [official installation instructions](https://mamba.readthedocs.io/en/latest/installation/micromamba-installation.html).
-Then run these commands in a terminal from the `companion-r` folder:
+Then run these commands in a terminal from the project folder:
 
 ```sh
 micromamba create -n judgment-results -f environment/conda-linux-64.lock
-micromamba run -n judgment-results Rscript --vanilla ch03-garch/run.R
+micromamba run -n judgment-results Rscript --vanilla chapters/garch-volatility/run.R
 ```
 
 The explicit lock installs R as well as its packages and system dependencies.
@@ -102,22 +102,22 @@ were checked on that platform; other operating systems were not tested here.
 If you already have the recorded R environment active, run:
 
 ```sh
-Rscript --vanilla ch03-garch/run.R
+Rscript --vanilla chapters/garch-volatility/run.R
 ```
 
 Alternatively, in an R or RStudio console whose working directory is the
-`companion-r` folder:
+the project folder:
 
 ```r
-source("ch03-garch/run.R")
+source("chapters/garch-volatility/run.R")
 ```
 
 Use a fresh session. The chapter loads its own dependencies and runs from
 its reference inputs; it needs no objects from other chapters. Open
-`ch03-garch/output/full_summary.csv`, `forecast_losses.csv` and the PNGs in
-`ch03-garch/output/figures/` to inspect the results. `results.rds` retains
+`output/garch-volatility/full_summary.csv`, `forecast_losses.csv` and the PNGs in
+`output/garch-volatility/figures/` to inspect the results. `results.rds` retains
 full-precision numerical objects, and `session-info.txt` records the run.
-See `ch03-garch/README.md` for the complete result-to-code map.
+See `chapters/garch-volatility/README.md` for the complete result-to-code map.
 
 ## Follow the printed code
 
@@ -125,10 +125,10 @@ All paths printed in the chapter are relative to this package's root.
 Start an R session there with:
 
 ```r
-source("ch03-garch/setup.R")
+source("chapters/garch-volatility/setup.R")
 ```
 
-`ch03-garch/analysis.R` contains the full calculation sequence. Its labeled
+`chapters/garch-volatility/analysis.R` contains the full calculation sequence. Its labeled
 blocks match the methodological listings and result map. The printed book
 shows the essential steps; auxiliary checks, repeated operations, object
 assembly and figure formatting remain in the complete code. In particular,
@@ -146,7 +146,7 @@ and adjusted prices. A default run requires no network connection.
 An optional new Yahoo download can be saved in a separate directory:
 
 ```sh
-Rscript --vanilla ch03-garch/download-data.R
+Rscript --vanilla chapters/garch-volatility/download-data.R
 ```
 
 This leaves the reference inputs unchanged. To analyze a new download,
@@ -159,7 +159,7 @@ parameter restrictions and forecast information dates remain documented.
 Thirty-one numerical objects from this implementation were compared with
 the original chapter execution in the recorded runtime, including both
 estimators, variance paths, intervals, diagnostics and policy losses. See
-`ch03-garch/data/reference-checksums.json` for reference input hashes and
+`chapters/garch-volatility/data/reference-checksums.json` for reference input hashes and
 `environment/r-packages.tsv` for the package inventory.
 
 The chapter also applies the existing forecasts to a constructed exposure
@@ -168,15 +168,15 @@ three resulting exposure caps are exported in `results.rds` and
 `exposure_decision.csv`. These are additional decision calculations; they do
 not change the fitted models or the original thirty-one numerical objects.
 
-## Time-series and cross-sectional factor models (EMF module ch04-asset-pricing)
+## Time-series and cross-sectional factor models
 
 ```sh
-Rscript --vanilla ch04-asset-pricing/run.R
+Rscript --vanilla chapters/linear-factor-models/run.R
 ```
 
 This single run reproduces the time-series and cross-sectional results for
 Chapters 12 and 13. The module supplies its own official archived French/Yahoo
-inputs and all regression and SDF-GMM helpers. See `ch04-asset-pricing/README.md` for result
+inputs and all regression and SDF-GMM helpers. See `chapters/linear-factor-models/README.md` for result
 mapping, data-vintage and sample conventions, optional downloads, and the
 separate pinned graphics environment for the 3D surface and rotation.
 The package reproduces the financial econometrics results independently of the

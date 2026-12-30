@@ -2,7 +2,7 @@
 res_init <- function(module, directory, envir) {
  assign('res_module',module,envir);assign('res_directory',directory,envir)
  assign('res_mode',Sys.getenv('RESULTS_MODE',unset='replay'),envir)
- assign('res_output_dir',Sys.getenv('RESULTS_OUTPUT_DIR',unset=file.path(directory,'output')),envir)
+ assign('res_output_dir',Sys.getenv('RESULTS_OUTPUT_DIR',unset=if (basename(dirname(directory)) == "chapters") file.path(dirname(dirname(directory)), "output", basename(directory)) else file.path(directory, "output")),envir)
  dir.create(get('res_output_dir',envir),recursive=TRUE,showWarnings=FALSE)
  assign('res_input_dir',file.path(directory,'data'),envir)
  dir.create(file.path(directory,'data'),recursive=TRUE,showWarnings=FALSE)

@@ -10,7 +10,11 @@ book_inputs <- function(chapter = NULL) {
   if (!is.null(chapter)) {
     if (length(chapter) != 1L || !chapter %in% chapters$printed_chapter)
       stop("Use a printed chapter number or 'unnumbered'.")
-    wanted <- if (chapter == "8") c("3", "6", "7") else as.character(chapter)
+    wanted <- as.character(chapter)
+    if ("uses" %in% names(chapters)) {
+      shared <- chapters$uses[match(chapter, chapters$printed_chapter)]
+      if (nzchar(shared)) wanted <- strsplit(shared, "/", fixed = TRUE)[[1L]]
+    } else if (chapter == "8") wanted <- c("3", "6", "7")
     files <- files[vapply(groups, function(x) any(x %in% wanted), logical(1)), , drop = FALSE]
   }
   files

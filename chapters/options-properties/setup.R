@@ -1,0 +1,21 @@
+res_module_dir <- local({
+ paths<-vapply(sys.frames(),function(frame)if(is.null(frame$ofile))""else as.character(frame$ofile)[1],character(1))
+ dirname(normalizePath(tail(paths[nzchar(paths)],1),mustWork=TRUE))
+})
+library(knitr)
+library(kableExtra)
+library(plotly)
+library(ggplot2)
+library(tidyr)
+library(dplyr)
+library(vembedr)
+source(file.path(res_module_dir,"..","..", "support","results-runtime.R"),local=TRUE)
+source(file.path(res_module_dir, "..", "..", "support", "figure-theme.R"), local = TRUE)
+res_init("options-properties",res_module_dir,environment())
+source(file.path(res_module_dir,"helpers.R"),local=TRUE)
+source(file.path(res_module_dir,"spx-sample.R"),local=TRUE)
+res_result_names <- c("AEoptions","BT","Black.Scholes","K","K.seq","S.paths","S.seq","S0","S0.seq","S0.star","ST.seq","Spaths","TT","TT.seq","a","a.30","a.30x10k","a30","abc","abcx","ax","b","b1","b1t","b2","b20","b200t","b20t","b3","b30","b4","b4t","b500t","b50t","bin","bin.bs","bin_paths","binomial_tree","bx","c","c.S0","c.S0.s","c.S0.s.plot","c.S0.s1","c.S0.s15","c.S0.s5","c.S0.star","c.bs","c30","cT","cx","d","df","lb.call","lb.put","line.star","losing_paths","losing_paths_plot","n","nona","option.df","option.df.fun","option_0","option_T","option_T_real","p","p.S0","p.S0.T","p.S0.T.plot","p.S0.s1","p.S0.s15","p.S0.s5","p.TT","p.bs","p.real","p1.TT","p1.bs","p2.TT","p2.bs","pT","pc","plot_paths","r.seq","rf","rnp","sigma","u","xx")
+
+res_result_names <- c(res_result_names, "hull_replication", "hull_parity", "hull_convergence", "hull_nodes")
+
+res_result_names <- c(res_result_names, "put_zoom", "parrondo_mass", "spx_market")
