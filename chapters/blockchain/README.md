@@ -1,6 +1,6 @@
 # 7. Blockchain
 
-After `source("start.R")`, use `start_chapter(7)` to create `output/blockchain/chapter.html`.
+Use `open_chapter(7)` for an editable copy. Use `start_chapter(7)` for the reference report in `output/blockchain/chapter.html`.
 
 From the project folder, in a fresh R session:
 

@@ -1,6 +1,6 @@
 # Judgment result index
 
-Look up a table or figure by its number in the review PDF.
+In Judgment.Rproj use `open_result()` to select an editable example by caption, or enter the printed name directly inside the parentheses in quotes.
 A **Result code** link points to a calculation, plotting block or export.
 A **Chapter code** link opens the complete analysis when a direct link is unavailable.
 Read **In the book** entries in the PDF. Run the corresponding chapter for its generated files.

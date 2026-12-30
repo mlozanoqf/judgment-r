@@ -1,6 +1,6 @@
 # 4. Return Co-Movement and Beta
 
-After `source("start.R")`, use `start_chapter(4)` to create `output/return-co-movement-and-beta/chapter.html`.
+Use `open_chapter(4)` for an editable copy. Use `start_chapter(4)` for the reference report in `output/return-co-movement-and-beta/chapter.html`.
 
 From the project folder, in a fresh R session:
 

@@ -1,6 +1,6 @@
 # 1. Financial Data
 
-After `source("start.R")`, use `start_chapter(1)` to create `output/financial-data/chapter.html`.
+Use `open_chapter(1)` for an editable copy. Use `start_chapter(1)` for the reference report in `output/financial-data/chapter.html`.
 
 From the project folder, use a fresh R session:
 

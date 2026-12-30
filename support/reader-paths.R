@@ -15,7 +15,7 @@ show_contents <- function(prompt = TRUE) {
                              duplicated(block$results_module, fromLast=TRUE), " (shared run)", ""))
     cat(paste0("  ", book_headings(block), notes, "\n"), sep="")
   }
-  if (prompt) cat('\nRun source("start.R") and then start_chapter(). Open chapters/README.md for the guides.\n')
+  if (prompt) cat('\nUse open_judgment() to explore or start_chapter() to run a report.\n')
 }
 
 path_history <- function() {

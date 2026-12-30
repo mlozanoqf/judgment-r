@@ -1,6 +1,6 @@
 # Introduction
 
-After `source("start.R")`, use `start_chapter("unnumbered")` to create `output/introduction/chapter.html`.
+Use `open_chapter("unnumbered")` for an editable copy. Use `start_chapter("unnumbered")` for the reference report in `output/introduction/chapter.html`.
 
 From the project folder, in a fresh R session:
 

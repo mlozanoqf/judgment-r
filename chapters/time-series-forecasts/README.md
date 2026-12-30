@@ -1,6 +1,6 @@
 # 9. Building and Evaluating Time Series Forecasts
 
-After `source("start.R")`, use `start_chapter(9)` to create `output/time-series-forecasts/chapter.html`.
+Use `open_chapter(9)` for an editable copy. Use `start_chapter(9)` for the reference report in `output/time-series-forecasts/chapter.html`.
 
 From the extracted companion root, run `Rscript chapters/time-series-forecasts/run.R`.
 Supply an output directory as the first argument to keep a run separate.

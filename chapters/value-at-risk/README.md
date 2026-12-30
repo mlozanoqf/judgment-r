@@ -1,6 +1,6 @@
 # 6. Value at Risk
 
-After `source("start.R")`, use `start_chapter(6)` to create `output/value-at-risk/chapter.html`.
+Use `open_chapter(6)` for an editable copy. Use `start_chapter(6)` for the reference report in `output/value-at-risk/chapter.html`.
 
 From the project folder, in a fresh R session:
 

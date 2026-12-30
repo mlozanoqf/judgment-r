@@ -1,6 +1,6 @@
 # 19. Options Properties
 
-After `source("start.R")`, use `start_chapter(19)` to create `output/options-properties/chapter.html`.
+Use `open_chapter(19)` for an editable copy. Use `start_chapter(19)` for the reference report in `output/options-properties/chapter.html`.
 
 From the project folder, in a fresh R session:
 

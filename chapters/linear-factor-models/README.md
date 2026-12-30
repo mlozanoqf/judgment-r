@@ -1,6 +1,6 @@
 # 12. Time-Series Evidence on Linear Factor Models / 13. Cross-Sectional Tests of Linear Factor Models
 
-After `source("start.R")`, use `start_chapter(12)` or `start_chapter(13)` to create `output/linear-factor-models/chapter.html`.
+Use `open_chapter(12)` or `open_chapter(13)` for an editable copy. Use `start_chapter(12)` or `start_chapter(13)` for the reference report in `output/linear-factor-models/chapter.html`.
 
 The same module reproduces Chapter 12, *Time-Series Evidence on Linear
 Factor Models*, and Chapter 13, *Cross-Sectional Tests of Linear Factor

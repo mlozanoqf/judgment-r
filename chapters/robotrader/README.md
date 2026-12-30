@@ -1,6 +1,6 @@
 # 3. Robotrader
 
-After `source("start.R")`, use `start_chapter(3)` to create `output/robotrader/chapter.html`.
+Use `open_chapter(3)` for an editable copy. Use `start_chapter(3)` for the reference report in `output/robotrader/chapter.html`.
 
 This module reproduces two daily signal methods under two execution policies:
 

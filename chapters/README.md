@@ -1,6 +1,6 @@
 # Judgment · Chapters
 
-Open the guide for a chapter or run its command in the Console after `source("start.R")`.
+Open the guide for a chapter or run its command in the Console in Judgment.Rproj. Use `open_judgment()` for the study menu.
 
 
 ## I. Financial Modeling

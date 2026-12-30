@@ -1,6 +1,6 @@
 # 18. Payoff Functions
 
-After `source("start.R")`, use `start_chapter(18)` to create `output/payoff-functions/chapter.html`.
+Use `open_chapter(18)` for an editable copy. Use `start_chapter(18)` for the reference report in `output/payoff-functions/chapter.html`.
 
 From the project folder, in a fresh R session:
 

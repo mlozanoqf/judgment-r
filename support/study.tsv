@@ -1,0 +1,624 @@
+chapter	kind	label	caption	block	display	extra	step
+1	Table	tbl-apple-first		financial-data-02	head(aapl_stock_prices)		value
+1	Table	tbl-apple-last		financial-data-02	tail(aapl_stock_prices)		value
+1	Figure	apple-stock-prices		apple-stock-prices			draw
+1	Figure	apple-adjusted-price-labelled		apple-adjusted-price-labelled			draw
+1	Figure	apple-and-market-prices		apple-and-market-prices			draw
+1	Figure	apple-maximum-range		apple-maximum-range			draw
+1	Table	tbl-apple-history		financial-data-16	head(aapl_prices, 10)		value
+1	Table	tbl-fang-monthly		financial-data-17			last
+1	Table	tbl-wti-first		financial-data-18	head(wti_price_usd, 10)		value
+1	Figure	wti-spot-prices		wti-spot-prices	"market_charts[[""wti-spot-prices""]]"		value
+1	Table	tbl-wti-negative		financial-data-18	subset(wti_price_usd, price < 0)		value
+1	Figure	usd-mxn-exchange-rate		usd-mxn-exchange-rate			draw
+1	Figure	usd-mxn-exchange-rate-density		usd-mxn-exchange-rate-density	"market_charts[[""usd-mxn-exchange-rate-density""]]"		value
+1	Figure	employment-and-recessions		employment-and-recessions	"market_charts[[""employment-and-recessions""]]"		value
+1	Table	tbl-financial-data-payroll-releases		financial-data-payroll-releases	payroll_releases		value
+1	Figure	apple-closing-prices		apple-closing-prices	"market_charts[[""apple-closing-prices""]]"		value
+1	Figure	apple-candlesticks		apple-candlesticks	"market_charts[[""apple-candlesticks""]]"		value
+1	Figure	apple-candlesticks-zoom		apple-candlesticks-zoom	"market_charts[[""apple-candlesticks-zoom""]]"		value
+1	Figure	apple-moving-average-30		apple-moving-average-30	"market_charts[[""apple-moving-average-30""]]"		value
+1	Table	tbl-apple-followup		financial-data-30	AAPL_recent		value
+1	Figure	apple-bollinger-bands		apple-bollinger-bands	"market_charts[[""apple-bollinger-bands""]]"		value
+1	Figure	apple-rsi-and-obv		apple-rsi-and-obv	"market_charts[[""apple-rsi-and-obv""]]"		value
+1	Table	tbl-joint-indicators		complementary-indicators	technical_reading		value
+1	Figure	meta-moving-average-60		meta-moving-average-60	"market_charts[[""meta-moving-average-60""]]"		value
+2	Figure	adjusted-prices		adjusted-prices			draw
+2	Figure	adjusted-prices-by-company		adjusted-prices-by-company			draw
+2	Table	tbl-prices-and-returns-block-04-output-02		prices-and-returns-block-04	prices-and-returns-block-04-output-02		capture
+2	Figure	annual-returns		annual-returns			draw
+2	Figure	annual-wealth-by-company		annual-wealth-by-company			draw
+2	Figure	monthly-wealth		monthly-wealth			draw
+2	Figure	monthly-returns		monthly-returns			draw
+2	Figure	monthly-wealth-by-company		monthly-wealth-by-company			draw
+2	Figure	adjusted-prices-comparison		adjusted-prices-comparison			draw
+2	Table	tbl-prices-and-returns-drawdowns		prices-and-returns-drawdowns	equity_drawdowns		value
+2	Figure	monthly-return-densities		monthly-return-densities			draw
+2	Figure	monthly-return-density-by-company		monthly-return-density-by-company			draw
+2	Figure	monthly-return-density-by-year		monthly-return-density-by-year			draw
+2	Table	tbl-prices-and-returns-block-21-output-02		prices-and-returns-block-21	prices-and-returns-block-21-output-02		capture
+2	Figure	monthly-risk-return		monthly-risk-return			draw
+2	Figure	simulated-returns-and-means		simulated-returns-and-means			draw
+3	Table	tbl-robot-information					reading
+3	Table	tbl-robot-calendar		robot-evaluation-calendar	evaluation_calendar		value
+3	Figure	fig-robot-evaluation-prices		robot-plot-evaluation-prices	plots$evaluation_prices		value
+3	Table	tbl-robot-references		end	tables$reference_summary		shared
+3	Figure	fig-robot-return-density		robot-plot-return-density	plots$return_density		value
+3	Figure	fig-robot-sma-held-actions		end	plots$sma_hold_actions		shared
+3	Figure	fig-robot-sma-hold		end	plots$sma_hold_wealth		shared
+3	Figure	fig-robot-sma11		robot-plot-sma11	plots$sma11		value
+3	Table	tbl-robot-sma-results		end	tables$sma_account_summary		shared
+3	Figure	fig-robot-sma-policies		end	plots$sma_policy_wealth		shared
+3	Table	tbl-robot-inputs		robot-table-inputs	"tables$inputs[, c(""Predictor"", ""Value"", ""Units"")]"		value
+3	Table	tbl-robot-sample		robot-table-sample	tables$sample		value
+3	Figure	fig-robot-price-context		robot-plot-price-context	plots$price_context		value
+3	Table	tbl-robot-gini-cuts		end	tables$gini_candidates		shared
+3	Figure	fig-robot-gini-cuts		end	plots$gini_cuts		shared
+3	Table	tbl-robot-tree-path		robot-table-tree-path	tables$treepath		value
+3	Figure	fig-robot-tree8-route		end	plots$tree8_route		shared
+3	Table	tbl-robot-vote-examples		end	tables$vote_display		shared
+3	Figure	fig-robot-forest-held-actions		end	plots$forest_hold_actions		shared
+3	Figure	fig-robot-forest-window		robot-plot-forest-window	plots$forest_window		value
+3	Table	tbl-robot-forest-results		end	tables$forest_account_summary		shared
+3	Figure	fig-robot-forest-policies		end	plots$forest_policy_wealth		shared
+3	Table	tbl-robot-confusion		end	tables$confusion_display		shared
+3	Figure	fig-robot-roc		robot-plot-roc	plots$roc		value
+3	Table	tbl-robot-contrasting-days		end	tables$contrastingdays		shared
+3	Figure	fig-robot-four-net		end	plots$comparison_net		shared
+3	Table	tbl-robot-subperiods		end	tables$four_subperiods		shared
+3	Table	tbl-robot-attribution		end	tables$four_attribution		shared
+3	Table	tbl-robot-episodes		end	tables$four_episodes		shared
+3	Table	tbl-robot-drawdown-example		end	tables$four_drawdown		shared
+3	Table	tbl-robot-concentration		end	tables$four_concentration		shared
+4	Figure	mastercard-visa-wealth		mastercard-visa-wealth			draw
+4	Table	tbl-return-co-movement-and-beta-block-03-output-01		return-co-movement-and-beta-block-03	return-co-movement-and-beta-block-03-output-01		capture
+4	Figure	mastercard-visa-returns		mastercard-visa-returns			draw
+4	Figure	mastercard-visa-scatter		mastercard-visa-scatter			draw
+4	Table	tbl-return-co-movement-and-beta-block-07-output-00		return-co-movement-and-beta-block-07	return-co-movement-and-beta-block-07-output-00		capture
+4	Figure	mastercard-visa-return-series		mastercard-visa-return-series			draw
+4	Table	tbl-return-co-movement-and-beta-block-11-output-02		return-co-movement-and-beta-block-11	return-co-movement-and-beta-block-11-output-02		capture
+4	Table	tbl-return-co-movement-and-beta-block-12-output-02		return-co-movement-and-beta-block-12	return-co-movement-and-beta-block-12-output-02		capture
+4	Table	tbl-return-co-movement-and-beta-block-13-output-02		return-co-movement-and-beta-block-13	return-co-movement-and-beta-block-13-output-02		capture
+4	Table	tbl-return-co-movement-and-beta-block-14-output-02		return-co-movement-and-beta-block-14	return-co-movement-and-beta-block-14-output-02		capture
+4	Figure	stock-and-market-returns		stock-and-market-returns			draw
+4	Table	tbl-return-co-movement-and-beta-block-16-output-01		return-co-movement-and-beta-block-16	return-co-movement-and-beta-block-16-output-01		capture
+4	Figure	annual-risk-return		annual-risk-return			draw
+4	Figure	cagr-volatility-ranking		cagr-volatility-ranking			draw
+4	Figure	equal-weight-monthly-returns		equal-weight-monthly-returns			draw
+4	Figure	equal-weight-wealth		equal-weight-wealth			draw
+4	Table	tbl-return-co-movement-and-beta-block-21-output-01		return-co-movement-and-beta-block-21	return-co-movement-and-beta-block-21-output-01		capture
+4	Figure	fig-portfolio-wealth-comparison		return-co-movement-and-beta-block-23	portfolio-wealth-comparison		capture
+5	Table	tbl-portfolio-allocation-block-01-output-02		portfolio-allocation-block-01	portfolio-allocation-block-01-output-02		capture
+5	Table	tbl-portfolio-allocation-block-02-output-02		portfolio-allocation-block-02	portfolio-allocation-block-02-output-02		capture
+5	Table	tbl-portfolio-allocation-block-03-output-00		portfolio-allocation-block-03	portfolio-allocation-block-03-output-00		capture
+5	Table	tbl-portfolio-allocation-block-09-output-04		portfolio-allocation-block-09	FANG_stats		frequency
+5	Figure	monthly-mean-and-volatility		monthly-mean-and-volatility	FANG_stats		frequency
+5	Figure	fang-random-search		fang-random-search			draw
+5	Figure	fang-random-weights		fang-random-weights			draw
+5	Table	tbl-portfolio-allocation-block-14-output-07		portfolio-allocation-block-14	portfolio-allocation-block-14-output-07		capture
+5	Figure	fang-optimizer		fang-optimizer			draw
+5	Figure	fang-optimizer-weights		fang-optimizer-weights			draw
+5	Table	tbl-portfolio-allocation-block-18-output-07		portfolio-allocation-block-18	portfolio-allocation-block-18-output-07		capture
+5	Table	tbl-portfolio-allocation-block-20-output-07		portfolio-allocation-block-20	portfolio-allocation-block-20-output-07		capture
+5	Figure	fang-max-sharpe-weights		fang-max-sharpe-weights			draw
+5	Figure	fang-max-sharpe		fang-max-sharpe			draw
+5	Table	tbl-portfolio-allocation-block-25-output-06		portfolio-allocation-block-25	portfolio-allocation-block-25-output-06		capture
+5	Figure	fang-return-simulations		fang-return-simulations			draw
+5	Table	tbl-portfolio-allocation-block-29-output-05		portfolio-allocation-block-29	portfolio-allocation-block-29-output-05		capture
+5	Figure	fang-returns-and-realization		fang-returns-and-realization			draw
+5	Table	tbl-portfolio-allocation-block-31-output-02		portfolio-allocation-block-31	portfolio-allocation-block-31-output-02		capture
+5	Figure	ten-stock-random-search		ten-stock-random-search			draw
+5	Figure	ten-stock-random-weights		ten-stock-random-weights			draw
+5	Figure	ten-stock-optimizer		ten-stock-optimizer			draw
+5	Figure	ten-stock-optimizer-weights		ten-stock-optimizer-weights			draw
+5	Table	tbl-portfolio-allocation-block-39-output-09		portfolio-allocation-block-39	portfolio-allocation-block-39-output-09		capture
+5	Table	tbl-portfolio-allocation-block-40-output-00		portfolio-allocation-block-40	portfolio-allocation-block-40-output-00		capture
+5	Figure	two-asset-frontier		two-asset-frontier			draw
+5	Figure	two-asset-minimum-variance		two-asset-minimum-variance			draw
+5	Figure	random-portfolio-and-fang		random-portfolio-and-fang			draw
+5	Table	tbl-portfolio-allocation-block-50-output-10		portfolio-allocation-block-50	portfolio-allocation-block-50-output-10		capture
+5	Table	tbl-portfolio-allocation-block-51-output-03		portfolio-allocation-block-51	portfolio-allocation-block-51-output-03		capture
+5	Table	tbl-portfolio-allocation-block-52-output-06		portfolio-allocation-block-52	portfolio-allocation-block-52-output-06		capture
+5	Figure	quarterly-weights		quarterly-weights			draw
+5	Table	tbl-portfolio-allocation-block-56-output-03		portfolio-allocation-block-56	portfolio-allocation-block-56-output-03		capture
+5	Figure	constrained-weights		constrained-weights			draw
+5	Table	tbl-portfolio-allocation-block-59-output-03		portfolio-allocation-block-59	portfolio-allocation-block-59-output-03		capture
+5	Figure	asset-class-wealth		asset-class-wealth			draw
+5	Figure	portfolio-allocation-horizon-dispersion		portfolio-allocation-horizon-dispersion			draw
+5	Table	tbl-portfolio-allocation-full-history-comparison-output-00		portfolio-allocation-full-history-comparison	portfolio-allocation-full-history-comparison-output-00		capture
+5	Table	tbl-portfolio-allocation-trade-volume-output-00		portfolio-allocation-full-history-comparison	portfolio-allocation-trade-volume-output-00		capture
+5	Figure	portfolio-allocation-full-history		portfolio-allocation-full-history			draw
+5	Table	tbl-portfolio-allocation-modern-comparison		portfolio-allocation-modern	modern_allocation_summary		value
+6	Table	tbl-value-at-risk-current-loss		value-at-risk-modern	modern_risk_forecasts		value
+6	Table	tbl-value-at-risk-current-evaluation		value-at-risk-modern	modern_risk_coverage		value
+6	Table	tbl-value-at-risk-march-forecast		value-at-risk-modern	modern_risk_march_99		value
+6	Table	tbl-value-at-risk-block-02-output-00		value-at-risk-block-02	value-at-risk-block-02-output-00		capture
+6	Table	tbl-value-at-risk-block-04-output-00		value-at-risk-block-04	value-at-risk-block-04-output-00		capture
+6	Figure	usd-index-levels		usd-index-levels			draw
+6	Figure	usd-index-levels-zoom		usd-index-levels-zoom			draw
+6	Table	tbl-value-at-risk-block-07-output-00		value-at-risk-block-07	value-at-risk-block-07-output-00		capture
+6	Table	tbl-value-at-risk-block-08-output-00		value-at-risk-block-08	value-at-risk-block-08-output-00		capture
+6	Table	tbl-value-at-risk-block-09-output-02		value-at-risk-block-09	value-at-risk-block-09-output-02		capture
+6	Figure	fig-index-levels-by-observation		value-at-risk-block-10	index-levels-by-observation		capture
+6	Table	tbl-value-at-risk-block-11-output-02		value-at-risk-block-11	value-at-risk-block-11-output-02		capture
+6	Figure	scenario-losses		scenario-losses			draw
+6	Figure	loss-histogram		loss-histogram			draw
+6	Figure	loss-density		loss-density			draw
+6	Figure	historical-loss-tail		historical-loss-tail			draw
+6	Table	tbl-value-at-risk-block-17-output-01		value-at-risk-block-17	value-at-risk-block-17-output-01		capture
+6	Table	tbl-value-at-risk-block-18-output-00		value-at-risk-block-18	value-at-risk-block-18-output-00		capture
+6	Table	tbl-value-at-risk-block-19-output-02		value-at-risk-block-19	value-at-risk-block-19-output-02		capture
+6	Figure	largest-historical-losses		largest-historical-losses			draw
+6	Figure	value-at-risk-by-confidence		value-at-risk-by-confidence			draw
+6	Table	tbl-value-at-risk-block-25-output-02		value-at-risk-block-25	value-at-risk-block-25-output-02		capture
+6	Table	tbl-value-at-risk-block-26-output-01		value-at-risk-block-26	value-at-risk-block-26-output-01		capture
+6	Table	tbl-value-at-risk-block-28-output-02		value-at-risk-block-28	value-at-risk-block-28-output-02		capture
+6	Table	tbl-value-at-risk-block-29-output-02		value-at-risk-block-29	value-at-risk-block-29-output-02		capture
+6	Table	tbl-value-at-risk-block-35-output-03		value-at-risk-block-35	value-at-risk-block-35-output-03		capture
+6	Table	tbl-value-at-risk-normal-comparison		value-at-risk-block-38	normal_portfolio_summary	tbl-value-at-risk-normal-comparison	value
+6	Table	tbl-value-at-risk-block-40-output-03		value-at-risk-block-40	value-at-risk-block-40-output-03		capture
+6	Table	tbl-value-at-risk-block-42-output-03		value-at-risk-block-42	value-at-risk-block-42-output-03		capture
+6	Table	tbl-value-at-risk-block-44-output-03		value-at-risk-block-44	value-at-risk-block-44-output-03		capture
+6	Figure	minimum-variance-and-original		minimum-variance-and-original			draw
+6	Figure	three-allocations		three-allocations			draw
+6	Figure	minimum-variance-returns		minimum-variance-returns			draw
+6	Figure	original-portfolio-returns		original-portfolio-returns			draw
+6	Figure	cac-returns		cac-returns			draw
+6	Figure	cac-target-allocation		cac-target-allocation			draw
+6	Table	tbl-value-at-risk-block-71-output-01		value-at-risk-block-71	value-at-risk-block-71-output-01		capture
+6	Figure	historical-portfolio-changes		historical-portfolio-changes			draw
+6	Figure	portfolio-loss-quantiles		portfolio-loss-quantiles			draw
+7	Table	tbl-blockchain-concept-1					reading
+7	Table	tbl-blockchain-concept-2					reading
+7	Table	tbl-blockchain-block-02-output-02		blockchain-block-02	blockchain-block-02-output-02		capture
+7	Table	tbl-blockchain-block-03-output-06		blockchain-block-03	blockchain-block-03-output-06		capture
+7	Table	tbl-blockchain-block-06-output-02		blockchain-block-06	blockchain-block-06-output-02		capture
+7	Table	tbl-blockchain-block-09-output-14		blockchain-block-09	blockchain-block-09-output-14		capture
+7	Table	tbl-blockchain-block-10-output-02		blockchain-block-10	blockchain-block-10-output-02		capture
+7	Table	tbl-blockchain-block-15-output-02		blockchain-block-15	blockchain-block-15-output-02		capture
+7	Figure	blockchain-pow-difficulty		blockchain-pow-difficulty			draw
+7	Table	tbl-blockchain-block-18-output-06		blockchain-block-18	blockchain-block-18-output-06		capture
+7	Table	tbl-blockchain-block-18-output-07		blockchain-block-18	blockchain-block-18-output-07		capture
+7	Figure	blockchain-fee-ranking		blockchain-fee-ranking			draw
+7	Figure	blockchain-wallet-balances		blockchain-wallet-balances			draw
+7	Table	tbl-blockchain-block-22-output-10		blockchain-block-22	blockchain-block-22-output-10		capture
+7	Table	tbl-blockchain-block-24-output-05		blockchain-block-24	blockchain-block-24-output-05		capture
+7	Table	tbl-blockchain-block-25-output-06		blockchain-block-25	blockchain-block-25-output-06		capture
+7	Table	tbl-blockchain-block-26-output-02		blockchain-block-26	blockchain-block-26-output-02		capture
+7	Table	tbl-blockchain-block-28-output-08		blockchain-block-28	blockchain-block-28-output-08		capture
+7	Table	tbl-blockchain-concept-3					reading
+7	Table	tbl-blockchain-block-30-output-02		blockchain-block-30	blockchain-block-30-output-02		capture
+7	Figure	blockchain-network-flow		blockchain-network-flow			draw
+7	Table	tbl-blockchain-concept-4					reading
+7	Table	tbl-blockchain-concept-6					reading
+7	Table	tbl-blockchain-concept-7					reading
+7	Table	tbl-blockchain-concept-8			transaction	tbl-blockchain-concept-8	independent
+7	Figure	blockchain-utxo-transaction-network		blockchain-utxo-transaction-network			draw
+7	Table	tbl-blockchain-block-33-output-02		blockchain-block-33	blockchain-block-33-output-02		capture
+7	Figure	blockchain-utxo-node-flow		blockchain-utxo-node-flow			draw
+7	Figure	blockchain-confirmation-risk		blockchain-confirmation-risk			draw
+7	Table	tbl-blockchain-concept-9					reading
+7	Figure	blockchain-tokenization-layers		blockchain-tokenization-layers			draw
+7	Table	tbl-blockchain-block-38-output-04		blockchain-block-38	blockchain-block-38-output-04		capture
+7	Figure	blockchain-token-register		blockchain-token-register			draw
+7	Table	tbl-blockchain-block-40-output-04		blockchain-block-40	blockchain-block-40-output-04		capture
+7	Table	tbl-blockchain-block-41-output-06		blockchain-block-41	blockchain-block-41-output-06		capture
+7	Table	tbl-blockchain-block-41-output-07		blockchain-block-41	blockchain-block-41-output-07		capture
+7	Figure	blockchain-token-scenario-value		blockchain-token-scenario-value			draw
+7	Table	tbl-blockchain-block-43-output-04		blockchain-block-43	blockchain-block-43-output-04		capture
+7	Figure	blockchain-privacy-exposure		blockchain-privacy-exposure			draw
+7	Figure	blockchain-closing-map		blockchain-closing-map			draw
+7	Table	tbl-blockchain-concept-10					reading
+9	Table	tbl-fpp3-notation					reading
+9	Table	tbl-fpp3-audit-trail					reading
+9	Table	tbl-fpp3-first-sales		fpp3-get-data	"head(beer)[, c(""date"", ""price"")]"		value
+9	Table	tbl-fpp3-last-sales		fpp3-rename-sales	"tail(beer)[, c(""date"", ""sales"")]"		value
+9	Figure	wholesale-sales		wholesale-sales	"fpp3_plots[[""wholesale-sales""]]"		value
+9	Figure	wholesale-sales-zoom		wholesale-sales-zoom	"fpp3_plots[[""wholesale-sales-zoom""]]"		value
+9	Table	tbl-fpp3-decomposition					reading
+9	Figure	sales-x11-decomposition		sales-x11-decomposition	"fpp3_plots[[""sales-x11-decomposition""]]"		value
+9	Table	tbl-fpp3-x11-reconstruction		fpp3-x11-reconstruction	x11_reconstruction		value
+9	Table	tbl-fpp3-trend-check		fpp3-trend-inspection	x11_trend_rows		value
+9	Figure	sales-trend		sales-trend	"fpp3_plots[[""sales-trend""]]"		value
+9	Table	tbl-fpp3-irregular-check		fpp3-irregular-inspection	x11_irregular		value
+9	Figure	irregular-spikes		irregular-spikes	"fpp3_plots[[""irregular-spikes""]]"		value
+9	Figure	sales-seats-decomposition		sales-seats-decomposition	"fpp3_plots[[""sales-seats-decomposition""]]"		value
+9	Figure	seasonal-sales		seasonal-sales	"fpp3_plots[[""seasonal-sales""]]"		value
+9	Figure	recent-seasonal-sales		recent-seasonal-sales	"fpp3_plots[[""recent-seasonal-sales""]]"		value
+9	Figure	monthly-subseries		monthly-subseries	"fpp3_plots[[""monthly-subseries""]]"		value
+9	Figure	sales-autocorrelation		sales-autocorrelation	"fpp3_plots[[""sales-autocorrelation""]]"		value
+9	Table	tbl-fpp3-simple-rules					reading
+9	Table	tbl-fpp3-simple-models		fpp3-simple-fit	glance(beer_fit)		value
+9	Table	tbl-fpp3-simple-mape		fpp3-simple-accuracy	mape_table		value
+9	Figure	four-simple-forecasts		four-simple-forecasts	"fpp3_plots[[""four-simple-forecasts""]]"		value
+9	Figure	four-simple-forecasts-zoom		four-simple-forecasts-zoom	"fpp3_plots[[""four-simple-forecasts-zoom""]]"		value
+9	Figure	seasonal-naive-zoom		seasonal-naive-zoom	"fpp3_plots[[""seasonal-naive-zoom""]]"		value
+9	Table	tbl-fpp3-ets-notation					reading
+9	Figure	ets-state-components		ets-state-components	"fpp3_plots[[""ets-state-components""]]"		value
+9	Table	tbl-fpp3-ets-steps		fpp3-ets-reconstruction	ets_manual		value
+9	Table	tbl-fpp3-ets-forecast		fpp3-ets-forecast	as_tibble(beer_ets_fc)		value
+9	Figure	ets-forecast		ets-forecast	"fpp3_plots[[""ets-forecast""]]"		value
+9	Figure	ets-forecast-zoom		ets-forecast-zoom	"fpp3_plots[[""ets-forecast-zoom""]]"		value
+9	Table	tbl-fpp3-ets-mape		fpp3-ets-comparison	mape_updated		value
+9	Table	tbl-fpp3-arima-orders					reading
+9	Figure	fig-fpp3-conditional-horizons		fig-fpp3-conditional-horizons	"fpp3_plots[[""fig-fpp3-conditional-horizons""]]"		value
+9	Table	tbl-fpp3-seasonal-orders					reading
+9	Figure	fig-fpp3-arima-identification		fig-fpp3-arima-identification	"fpp3_plots[[""fig-fpp3-arima-identification""]]"		value
+9	Table	tbl-fpp3-arima-candidates		fpp3-arima-candidate-diagnostics	arima_candidate_diagnostics		value
+9	Table	tbl-fpp3-selected-arima					reading
+9	Figure	arima-residuals		arima-residuals	"fpp3_plots[[""arima-residuals""]]"		value
+9	Table	tbl-fpp3-arima-forecast		fpp3-arima-forecast	as_tibble(beer_arima_fc)		value
+9	Figure	arima-forecast		arima-forecast	"fpp3_plots[[""arima-forecast""]]"		value
+9	Figure	arima-forecast-zoom		arima-forecast-zoom	"fpp3_plots[[""arima-forecast-zoom""]]"		value
+9	Table	tbl-fpp3-arima-mape		fpp3-arima-comparison	mape_updated		value
+9	Table	tbl-fpp3-nnar-components					reading
+9	Table	tbl-fpp3-nnar-notation					reading
+9	Figure	fig-fpp3-nnar-architecture		fig-fpp3-nnar-architecture	"fpp3_plots[[""fig-fpp3-nnar-architecture""]]"		value
+9	Table	tbl-fpp3-nnar-steps					reading
+9	Table	tbl-fpp3-nnar-forecast		fpp3-nnar-forecast	as_tibble(beer_nnet_fc)		value
+9	Figure	neural-network-forecast		neural-network-forecast	"fpp3_plots[[""neural-network-forecast""]]"		value
+9	Figure	neural-network-forecast-zoom		neural-network-forecast-zoom	"fpp3_plots[[""neural-network-forecast-zoom""]]"		value
+9	Table	tbl-fpp3-final-mape		fpp3-final-comparison	mape_updated		value
+10	Table	tbl-ml-first-sales		ml-get-data	"head(beer)[, c(""date"", ""price"")]"		value
+10	Table	tbl-ml-last-sales		ml-rename-sales	"tail(beer)[, c(""date"", ""sales"")]"		value
+10	Table	tbl-ml-supervised-row					reading
+10	Table	tbl-ml-sample-jobs		ml-get-data	lapply(windows, function(x) c(first = as.character(min(x)), last = as.character(max(x)), n = length(x)))		calendar
+10	Figure	validation-test-windows		validation-test-windows	"ml_plots[[""validation-test-windows""]]"		value
+10	Figure	validation-test-zoom		validation-test-zoom	"ml_plots[[""validation-test-zoom""]]"		value
+10	Table	tbl-ml-signature		ml-calendar-signature	t(as.data.frame(tail(beer_aug, 6)))		value
+10	Table	tbl-ml-feature-decisions		ml-feature-decisions	feature_decisions		value
+10	Table	tbl-ml-model-table		ml-select-features	head(beer_clean)		value
+10	Table	tbl-ml-split-rules		ml-get-data	lapply(windows, function(x) c(first = as.character(min(x)), last = as.character(max(x)), n = length(x)))		calendar
+10	Table	tbl-ml-test-sales		ml-sample-split	select(test_tbl, date, sales)		value
+10	Table	tbl-ml-network-tasks					reading
+10	Table	tbl-ml-validation		ml-validation-leaderboard	validation_leaderboard		value
+10	Table	tbl-ml-validation-network		ml-validate-network	arrange(nnet_validation, mean_rmse)		value
+10	Table	tbl-ml-historical-origins		ml-historical-validation	historical_origins		value
+10	Table	tbl-ml-errors		ml-test-errors	ml_errors		value
+10	Figure	fig-transparent-ml-forecasts		fig-transparent-ml-forecasts	"ml_plots[[""fig-transparent-ml-forecasts""]]"		value
+10	Table	tbl-ml-summary		ml-test-summary	ml_summary		value
+10	Table	tbl-ml-arima-orders					reading
+10	Table	tbl-ml-arima-input		ml-arima-series	beer_sales_ts		value
+10	Table	tbl-ml-arima-coefficients		ml-arima-fit	sw_tidy(fit_arima)		value
+10	Table	tbl-ml-arima-fit-statistics		ml-arima-fit	sw_glance(fit_arima)		value
+10	Table	tbl-ml-arima-fitted		ml-arima-fit	head(sw_augment(fit_arima, timetk_idx = TRUE), 10)		value
+10	Figure	arima-diagnostics		arima-diagnostics	"ml_plots[[""arima-diagnostics""]]"		value
+10	Table	tbl-ml-arima-intervals		ml-arima-forecast	as.data.frame(fcast_arima)		value
+10	Table	tbl-ml-arima-tidy-forecasts		ml-arima-forecast-tibble	tail(fcast_tbl, 12)		value
+10	Table	tbl-ml-arima-errors		ml-arima-test-errors	error_tbl_arima		value
+10	Table	tbl-ml-arima-unrounded-metrics		ml-arima-test-errors	metric_tbl(error_tbl_arima$actual, error_tbl_arima$pred)		value
+10	Figure	arima-sales		arima-sales	"ml_plots[[""arima-sales""]]"		value
+10	Table	tbl-ml-validation-individual		ml-validation-pool	validation_individual		value
+10	Table	tbl-ml-validation-combinations		ml-freeze-blends	validation_blend_scores		value
+10	Table	tbl-ml-average		ml-average-forecast	average		value
+10	Figure	equal-weight-forecast		equal-weight-forecast	"ml_plots[[""equal-weight-forecast""]]"		value
+10	Table	tbl-ml-final-mape		ml-final-comparison	test_scores		value
+11	Table	tbl-garch-prices		get-garch-data	head(sp500)		value
+11	Figure	fig-garch-returns		fig-garch-returns	"garch_plots[[""fig-garch-returns""]]"		value
+11	Table	tbl-garch-parameters					reading
+11	Table	tbl-garch-notation					reading
+11	Table	tbl-garch-full-estimates		fit-full-garch	full_summary		value
+11	Table	tbl-garch-full-daily		garch-daily-calculation	compact_garch_calculation(full_daily)		value
+11	Table	tbl-garch-vt-estimates		fit-vt-garch	vt_summary		value
+11	Table	tbl-garch-vt-daily		vt-daily-calculation	compact_garch_calculation(vt_daily)		value
+11	Table	tbl-garch-daily-comparison		compare-daily-garch	daily_comparison		value
+11	Figure	fig-garch-vt-contour		fig-garch-vt-contour	"garch_plots[[""fig-garch-vt-contour""]]"		value
+11	Table	tbl-garch-estimator-comparison		compare-garch	comparison_tbl		value
+11	Table	tbl-garch-optimization-audit		compare-garch	optimization_audit_tbl		value
+11	Table	tbl-garch-parameter-counts		compare-garch	parameter_count_tbl		value
+11	Table	tbl-garch-volatility		build-volatility-series	volatility_tbl		value
+11	Figure	fig-garch-volatility		fig-garch-volatility	"garch_plots[[""fig-garch-volatility""]]"		value
+11	Table	tbl-garch-forecasts		garch-volatility-forecast	forecast_tbl		value
+11	Figure	fig-garch-volatility-forecast		fig-garch-volatility-forecast	"garch_plots[[""fig-garch-volatility-forecast""]]"		value
+11	Table	tbl-garch-diagnostics		garch-diagnostics	diag_tests		value
+11	Figure	fig-garch-residual-acf		fig-garch-residual-acf	"garch_plots[[""fig-garch-residual-acf""]]"		value
+11	Table	tbl-garch-split		garch-test-data	list(training = range(returns$date), test = range(test_returns$date), counts = c(nrow(returns), nrow(test_returns)))		value
+11	Figure	fig-garch-test-paths		fig-garch-test-paths	"garch_plots[[""fig-garch-test-paths""]]"		value
+11	Figure	fig-garch-test-proxy		fig-garch-test-proxy	"garch_plots[[""fig-garch-test-proxy""]]"		value
+11	Table	tbl-garch-losses		garch-test-losses	evaluation_summary		value
+11	Table	tbl-garch-exposure-decision		garch-exposure-decision	exposure_decision		value
+11	Table	tbl-garch-extended-qlike		garch-long-evaluation	extended_qlike_scores		value
+12	Table	tbl-asset-vocabulary					reading
+12	Table	tbl-asset-question-map					reading
+12	Table	tbl-asset-01		asset-data-sample-tables	"asset_tables[[""asset-01""]]$data"		value
+12	Table	tbl-asset-02		asset-data-sample-tables	"asset_tables[[""asset-02""]]$data"		value
+12	Table	tbl-asset-03		asset-data-sample-tables	"asset_tables[[""asset-03""]]$data"		value
+12	Table	tbl-asset-04		asset-data-sample-tables	"asset_tables[[""asset-04""]]$data"		value
+12	Table	tbl-asset-05		asset-data-sample-tables	"asset_tables[[""asset-05""]]$data"		value
+12	Table	tbl-asset-06		asset-data-sample-tables	"asset_tables[[""asset-06""]]$data"		value
+12	Table	tbl-asset-factor-interpretations					reading
+12	Table	tbl-asset-07		asset-factor-performance	"asset_tables[[""asset-07""]]$data"		value
+12	Figure	fig-ff3-cumulative		fig-ff3-cumulative	"asset_plots[[""fig-ff3-cumulative""]]"		value
+12	Figure	fig-ff3-distribution		fig-ff3-distribution	"asset_plots[[""fig-ff3-distribution""]]"		value
+12	Figure	fig-ff-factor-risk-return		fig-ff-factor-risk-return	"asset_plots[[""fig-ff-factor-risk-return""]]"		value
+12	Figure	fig-ff-factor-cumulative		fig-ff-factor-cumulative	"asset_plots[[""fig-ff-factor-cumulative""]]"		value
+12	Figure	fig-ff-factor-distribution		fig-ff-factor-distribution	"asset_plots[[""fig-ff-factor-distribution""]]"		value
+12	Table	tbl-asset-08		asset-ff5-performance	"asset_tables[[""asset-08""]]$data"		value
+12	Table	tbl-asset-09		asset-additional-factor-performance	"asset_tables[[""asset-09""]]$data"		value
+12	Figure	fig-ff5-risk-return		fig-ff5-risk-return	"asset_plots[[""fig-ff5-risk-return""]]"		value
+12	Figure	fig-all-factor-risk-return		fig-all-factor-risk-return	"asset_plots[[""fig-all-factor-risk-return""]]"		value
+12	Figure	fig-ff5-cumulative		fig-ff5-cumulative	"asset_plots[[""fig-ff5-cumulative""]]"		value
+12	Figure	fig-all-factor-cumulative		fig-all-factor-cumulative	"asset_plots[[""fig-all-factor-cumulative""]]"		value
+12	Figure	fig-ff5-distribution		fig-ff5-distribution	"asset_plots[[""fig-ff5-distribution""]]"		value
+12	Figure	fig-all-factor-distribution		fig-all-factor-distribution	"asset_plots[[""fig-all-factor-distribution""]]"		value
+12	Table	tbl-asset-10		asset-and-portfolio-data	"asset_tables[[""asset-10""]]$data"		value
+12	Table	tbl-asset-11		asset-and-portfolio-data	"asset_tables[[""asset-11""]]$data"		value
+12	Table	tbl-asset-12		asset-fcntx-data-checks	"asset_tables[[""asset-12""]]$data"		value
+12	Table	tbl-asset-13		asset-fcntx-data-checks	"asset_tables[[""asset-13""]]$data"		value
+12	Table	tbl-asset-14		asset-fcntx-data-checks	"asset_tables[[""asset-14""]]$data"		value
+12	Table	tbl-asset-15		asset-fcntx-data-checks	"asset_tables[[""asset-15""]]$data"		value
+12	Table	tbl-asset-16		asset-fcntx-data-checks	"asset_tables[[""asset-16""]]$data"		value
+12	Table	tbl-asset-17		asset-fcntx-data-checks	"asset_tables[[""asset-17""]]$data"		value
+12	Table	tbl-asset-18		asset-fcntx-factor-performance	"asset_tables[[""asset-18""]]$data"		value
+12	Figure	fig-fcntx-factor-risk-return		fig-fcntx-factor-risk-return	"asset_plots[[""fig-fcntx-factor-risk-return""]]"		value
+12	Figure	fig-fcntx-factors-cumulative		fig-fcntx-factors-cumulative	"asset_plots[[""fig-fcntx-factors-cumulative""]]"		value
+12	Figure	fig-fcntx-market-cumulative		fig-fcntx-market-cumulative	"asset_plots[[""fig-fcntx-market-cumulative""]]"		value
+12	Figure	fig-fcntx-market-distribution		fig-fcntx-market-distribution	"asset_plots[[""fig-fcntx-market-distribution""]]"		value
+12	Table	tbl-asset-19		asset-portfolio-performance	"asset_tables[[""asset-19""]]$data"		value
+12	Figure	fig-ff25-risk-return		fig-ff25-risk-return	"asset_plots[[""fig-ff25-risk-return""]]"		value
+12	Figure	fig-kf-hilo-cumulative		fig-kf-hilo-cumulative	"asset_plots[[""fig-kf-hilo-cumulative""]]"		value
+12	Table	tbl-asset-20		asset-portfolio-surface-table	"asset_tables[[""asset-20""]]$data"		value
+12	Figure	fig-ff25-surface-original		asset-portfolio-surface-table	surface_plot	fig-ff25-surface-original	surface
+12	Table	tbl-asset-21		asset-fcntx-capm	"asset_tables[[""asset-21""]]$data"		value
+12	Figure	fig-fcntx-capm-fit		fig-fcntx-capm-fit	"asset_plots[[""fig-fcntx-capm-fit""]]"		value
+12	Figure	fig-fcntx-capm-observed-fitted		fig-fcntx-capm-observed-fitted	"asset_plots[[""fig-fcntx-capm-observed-fitted""]]"		value
+12	Figure	fig-fcntx-capm-residuals-fitted		fig-fcntx-capm-residuals-fitted	"asset_plots[[""fig-fcntx-capm-residuals-fitted""]]"		value
+12	Figure	fig-fcntx-capm-residuals-time		fig-fcntx-capm-residuals-time	"asset_plots[[""fig-fcntx-capm-residuals-time""]]"		value
+12	Figure	fig-fcntx-capm-residual-acf		fig-fcntx-capm-residual-acf	"asset_plots[[""fig-fcntx-capm-residual-acf""]]"		value
+12	Table	tbl-asset-22		asset-fcntx-residual-tests	"asset_tables[[""asset-22""]]$data"		value
+12	Table	tbl-asset-23		asset-portfolio-capm	"asset_tables[[""asset-23""]]$data"		value
+12	Table	tbl-asset-capm-corners		asset-cochrane-capm-example	capm_corner_example		value
+12	Table	tbl-asset-24		asset-portfolio-capm-full-table	"asset_tables[[""asset-24""]]$data"		value
+12	Table	tbl-asset-25		asset-portfolio-capm-diagnostics	"asset_tables[[""asset-25""]]$data"		value
+12	Table	tbl-asset-26		asset-portfolio-capm-residual-tests	"asset_tables[[""asset-26""]]$data"		value
+12	Figure	fig-ff-market-beta-return		fig-ff-market-beta-return	"asset_plots[[""fig-ff-market-beta-return""]]"		value
+12	Figure	fig-ff-size-anomaly		fig-ff-size-anomaly	"asset_plots[[""fig-ff-size-anomaly""]]"		value
+12	Figure	fig-ff-value-anomaly		fig-ff-value-anomaly	"asset_plots[[""fig-ff-value-anomaly""]]"		value
+12	Figure	fig-ff3-time-series-fitted-average		fig-ff3-time-series-fitted-average	"asset_plots[[""fig-ff3-time-series-fitted-average""]]"		value
+12	Table	tbl-asset-27		asset-model-comparison-roadmap	"asset_tables[[""asset-27""]]$data"		value
+12	Table	tbl-asset-ff-window-specification		asset-ff-window-specification	ff_window_corners		value
+13	Table	tbl-asset-cross-section-corners		asset-cross-sectional-beta-method	"cross_section_data[match(c(""SMALL LoBM"", ""SMALL HiBM""), cross_section_data$symbol), ]"		value
+13	Table	tbl-asset-estimation-layers					reading
+13	Table	tbl-asset-28		asset-cross-sectional-beta-method	"asset_tables[[""asset-28""]]$data"		value
+13	Table	tbl-asset-29		asset-cross-sectional-beta-method	"asset_tables[[""asset-29""]]$data"		value
+13	Table	tbl-asset-30		asset-cross-sectional-beta-method	"asset_tables[[""asset-30""]]$data"		value
+13	Table	tbl-asset-beta-prices		asset-cochrane-beta-comparison	beta_prices		value
+13	Table	tbl-asset-beta-restrictions		asset-cochrane-beta-comparison	beta_fit_summary		value
+13	Table	tbl-asset-beta-contributions		asset-cochrane-beta-comparison	beta_contributions		value
+13	Table	tbl-asset-beta-selected		asset-cochrane-beta-comparison	beta_selected		value
+13	Table	tbl-asset-beta-precision		asset-cochrane-beta-comparison	beta_precision		value
+13	Figure	fig-cross-sectional-beta-fit		fig-cross-sectional-beta-fit	"asset_plots[[""fig-cross-sectional-beta-fit""]]"		value
+13	Table	tbl-asset-31		asset-cross-sectional-fitted-table	"asset_tables[[""asset-31""]]$data"		value
+13	Table	tbl-asset-beta-components					reading
+13	Table	tbl-asset-sdf-workflow					reading
+13	Table	tbl-asset-sdf-object-map					reading
+13	Table	tbl-asset-32		asset-sdf-gmm-ff3-first-stage	"asset_tables[[""asset-32""]]$data"		value
+13	Table	tbl-asset-33		asset-sdf-gmm-ff3-first-stage	"asset_tables[[""asset-33""]]$data"		value
+13	Table	tbl-asset-34		asset-sdf-gmm-ff3-first-stage	"asset_tables[[""asset-34""]]$data"		value
+13	Table	tbl-asset-first-stage-reading					reading
+13	Table	tbl-asset-sdf-beta-bridge		asset-cochrane-sdf-bridge	sdf_bridge_table		value
+13	Table	tbl-asset-35		asset-sdf-gmm-ff3-second-stage	"asset_tables[[""asset-35""]]$data"		value
+13	Table	tbl-asset-36		asset-sdf-gmm-ff3-second-stage	"asset_tables[[""asset-36""]]$data"		value
+13	Table	tbl-asset-weighting-example		asset-cochrane-weighting	weighting_example$table		value
+13	Table	tbl-asset-37		asset-sdf-gmm-j-test	"asset_tables[[""asset-37""]]$data"		value
+13	Figure	fig-sdf-fit		fig-sdf-fit	"asset_plots[[""fig-sdf-fit""]]"		value
+13	Table	tbl-asset-38		asset-sdf-fitted-table	"asset_tables[[""asset-38""]]$data"		value
+13	Table	tbl-asset-39		asset-sdf-gmm-comparison-models	"asset_tables[[""asset-39""]]$data"		value
+13	Table	tbl-asset-40		asset-sdf-gmm-comparison-models	"asset_tables[[""asset-40""]]$data"		value
+13	Table	tbl-asset-41		asset-sdf-gmm-comparison-models	"asset_tables[[""asset-41""]]$data"		value
+13	Table	tbl-asset-momentum-increment		asset-cochrane-momentum	momentum_increment		value
+13	Table	tbl-asset-42		asset-compare-cross-sectional-methods	"asset_tables[[""asset-42""]]$data"		value
+13	Table	tbl-asset-43		asset-compare-cross-sectional-methods	"asset_tables[[""asset-43""]]$data"		value
+13	Figure	fig-ff3-method-fitted-comparison		fig-ff3-method-fitted-comparison	"asset_plots[[""fig-ff3-method-fitted-comparison""]]"		value
+13	Figure	fig-ff3-pricing-errors-by-portfolio		fig-ff3-pricing-errors-by-portfolio	"asset_plots[[""fig-ff3-pricing-errors-by-portfolio""]]"		value
+13	Table	tbl-asset-44		asset-pricing-error-characteristics	"asset_tables[[""asset-44""]]$data"		value
+13	Figure	fig-pricing-errors-characteristics		fig-pricing-errors-characteristics	"asset_plots[[""fig-pricing-errors-characteristics""]]"		value
+13	Table	tbl-asset-industry-transfer		asset-industry-transfer	industry_transfer_table		value
+13	Table	tbl-asset-implementation-checks					reading
+13	Table	tbl-asset-econometric-translation					reading
+13	Table	tbl-asset-econometric-limits					reading
+14	Table	tbl-fm-friday		end	results$friday		shared
+14	Figure	fig-fm-orders		end	plot_fm_orders(results)		shared
+14	Table	tbl-fm-operating-plans		end	results$operating_plans		shared
+14	Table	tbl-fm-diversion-sensitivity		end	results$diversion_cases		shared
+14	Table	tbl-fm-debt-states		end	results$priority		shared
+14	Figure	fig-fm-claim-payoffs		end	plot_financial_claim_payoffs(results)		shared
+14	Table	tbl-fm-compensation		end	results$compensation		shared
+14	Table	tbl-fm-expected-payoffs		end	results$expected_payoffs		shared
+14	Figure	fig-fm-underinvestment		end	plot_fm_underinvestment(results)		shared
+14	Figure	fig-fm-renegotiation-tree		end	plot_renegotiation_tree(results)		shared
+14	Table	tbl-fm-offer-grid		end	results$offer_grid		shared
+14	Table	tbl-fm-funding-range		end	results$funding_range		shared
+15	Table	tbl-vf-investor-comparison		vf-date-checks	investor	tbl-vf-investor-comparison	value
+15	Table	tbl-vf-borrower-comparison		vf-date-checks	borrower	tbl-vf-borrower-comparison	value
+15	Table	tbl-vf-revised-offer		vf-date-checks	data.frame(paid_to_seller, received_from_seller, invested_today, investment_at_year_2, wealth_at_year_2)		value
+15	Table	tbl-vf-lender-cost		vf-lender-comparison	data.frame(first_lender_repayments, second_lender_repayments, cheaper_lender)		value
+15	Table	tbl-vf-savings-schedule		vf-saving-plan	saving_schedule[c(1, 2, saving_years - 1L, saving_years), ]		value
+15	Figure	fig-vf-saving-dates		vf-saving-timing	saving_timeline(saving_dates, saving_deferred_dates, saving_goal)		value
+15	Table	tbl-vf-saving-plans		vf-saving-timing	c(ordinary = saving_payment, due = saving_due_payment, deferred = saving_deferred_payment)		value
+15	Table	tbl-vf-car-amortization		vf-car-loan	car_schedule[c(1, 2, car_months - 1L, car_months), ]		value
+15	Figure	fig-vf-car-balance		vf-car-loan	car_loan_plot(car_schedule)		value
+15	Table	tbl-vf-car-comparison		vf-car-loan-alternatives	car_comparison		value
+15	Table	tbl-vf-car-balloon		vf-car-balloon-audit	balloon_terms		value
+15	Table	tbl-vf-quarterly-loan		vf-quarterly-payment	quarterly_schedule		value
+15	Figure	fig-vf-bond-timeline		vf-bond-cash	bond_timeline(bond, cash)		value
+15	Figure	fig-vf-yield-curve		vf-yield	bond_yield_curve(bond, bond_price, yield)		value
+15	Figure	fig-vf-spot-curve		vf-spot	bond_spot_curve(bond$years, spot)		value
+15	Table	tbl-vf-bond-decision		vf-spot-maturity-shifts	bond_curve_comparison		value
+15	Table	tbl-vf-bond-repricing		vf-bond-repricing	payment_repricing		value
+15	Table	tbl-vf-state-values		vf-states	data.frame(state_cash, state_expected, state_value)		value
+15	Table	tbl-vf-state-match		vf-policy-comparison	state_match		value
+15	Table	tbl-vf-risky-bond-comparison		vf-credit-bond	"data.frame(recovery = c(recovery, recovery_at_quote, recovery), good_weight = c(rep(independent_prob[[""Good""]], 2), implied_good), value = c(credit_reference, sum(state_price * c(credit_cash[[""Good""]], recovery_at_quote)), credit_repriced))"		value
+15	Table	tbl-vf-machine-cash		vf-machine	data.frame(year, keep, replace, incremental, discounted)		value
+15	Table	tbl-vf-machine-scale		vf-machine-scale	machine_scale		value
+15	Table	tbl-vf-machine-decision		vf-machine-decision	machine_decision		value
+15	Table	tbl-vf-machine-joint		vf-machine-joint	machine_joint		value
+15	Figure	fig-vf-machine-frontier		vf-machine-negotiation	machine_frontier_plot(machine_joint, maintenance_frontier, minimum_share, higher_maintenance)		value
+15	Table	tbl-vf-machine-operations		vf-machine-rebuild	rebuilt$operations		value
+15	Table	tbl-vf-machine-rebuild		vf-machine-rebuild	rebuilt$flows		value
+15	Figure	fig-vf-continuation-dates		vf-continuation	continuation_timeline(explicit_cash, first_terminal_cash, base_k, base_g)		value
+15	Table	tbl-vf-continuation-dates		vf-continuation-hurdle	rbind(required = c(continuation_needed_at_H, continuation_needed_today), forecast = c(first_terminal_cash / (base_k - base_g), terminal_pv(base_k, base_g)))		value
+15	Table	tbl-vf-continuation-decision		vf-continuation-grid	data.frame(rate = k_grid, continuation_values)		value
+15	Table	tbl-vf-distribution-growth		vf-distribution-comparison	distribution_comparison		value
+16	Table	tbl-cs-capital-claims		end	results$capital_claims		shared
+16	Figure	fig-cs-wmt-maturities		end	plot_financing_maturities(results$walmart_maturities)		shared
+16	Table	tbl-cs-equity-payoffs		end	results$residual_returns		shared
+16	Table	tbl-cs-bond-rates		end	results$issue_yields		shared
+16	Table	tbl-cs-rate-choice		end	results$rate_comparison		shared
+16	Figure	fig-cs-microsoft-beta-reference		end	plot_financing_beta_reference(microsoft_beta$hc3, microsoft_beta$df)		shared
+16	Table	tbl-cs-beta-screen		end	results$candidate_betas		shared
+16	Figure	fig-cs-beta-screen		end	plot_financing_betas(results$candidate_betas)		shared
+16	Table	tbl-cs-beta-wacc		end	results$beta_to_wacc		shared
+16	Table	tbl-cs-permanent-debt		end	results$permanent_debt		shared
+16	Table	tbl-cs-project-hurdle		end	results$project_hurdle_comparison		shared
+16	Table	tbl-cs-funding-operations		end	results$funding_operations		shared
+16	Table	tbl-cs-funding-offers		end	results$funding_offers		shared
+16	Figure	fig-cs-funding		end	plot_financing_investment(financing_investment())		shared
+16	Table	tbl-cs-transfer-order		end	results$transfer_order		shared
+16	Table	tbl-cs-follow-on		end	results$follow_on_maturity		shared
+16	Figure	fig-cs-priority		end	plot_financing_priority(results$follow_on_maturity)		shared
+17	Table	tbl-bv-history		bv-data	bv_history		value
+17	Table	tbl-bv-basis		bv-data	bv_basis		value
+17	Table	tbl-bv-asset		bv-asset	bv_asset		value
+17	Table	tbl-bv-fcff		bv-central	bv_path		value
+17	Figure	fig-bv-fcff		bv-central	valuation_cash_flow_plot(bv_path)		value
+17	Table	tbl-bv-wacc		bv-central	bv_rates		value
+17	Table	tbl-bv-dcf		bv-central	bv_bridge		value
+17	Figure	fig-bv-equity-bridge		bv-central	valuation_equity_bridge(bv_bridge, bv$shares_m)		value
+17	Table	tbl-bv-scenario-inputs		bv-scenario-inputs	bv_scenario_inputs		value
+17	Table	tbl-bv-scenario-values		bv-scenarios	bv_value_table		value
+17	Figure	fig-bv-sensitivity		bv-scenarios	valuation_sensitivity_plot(bv_sensitivity)		value
+17	Table	tbl-bv-reverse		bv-scenarios	bv_inverse		value
+17	Table	tbl-bv-peers		bv-peer	bv_peer		value
+17	Table	tbl-bv-multiples		bv-peer	bv_peer_bridge		value
+17	Table	tbl-bv-precedents		bv-peer	bv_precedents		value
+17	Table	tbl-valuation-buyer-schedule		bv-acquisition	bv_acquisition$schedule		value
+17	Table	tbl-valuation-buyer-cases		bv-acquisition	bv_acquisition$comparison		value
+17	Figure	fig-bv-pilot		bv-pilot	valuation_pilot_plot(bv_option)		value
+17	Table	tbl-valuation-pilot-states		bv-pilot	bv_option$states		value
+17	Table	tbl-valuation-pilot-strategies		bv-pilot	bv_option$strategies		value
+17	Table	tbl-valuation-pilot-signals		bv-pilot	bv_signal$outcomes		value
+17	Figure	fig-bv-reconcile		bv-reconcile	valuation_lenses_plot(bv_value_lenses)		value
+18	Figure	european-option-payoffs		european-option-payoffs			draw
+18	Figure	stock-profit		stock-profit			draw
+18	Figure	zero-coupon-bond-payoffs		zero-coupon-bond-payoffs			draw
+18	Figure	covered-call-profit		covered-call-profit			draw
+18	Figure	covered-call-near-strike		covered-call-near-strike			draw
+18	Figure	synthetic-short-put		synthetic-short-put			draw
+19	Table	tbl-options-properties-block-01-output-07		options-properties-block-01	options-properties-block-01-output-07		capture
+19	Figure	call-by-stock-price		call-by-stock-price			draw
+19	Figure	put-by-stock-price		put-by-stock-price			draw
+19	Figure	call-put-prices-zoom		call-put-prices-zoom			draw
+19	Figure	prices-and-bounds		prices-and-bounds			draw
+19	Figure	option-bounds		option-bounds			draw
+19	Figure	call-price-and-volatility		call-price-and-volatility			draw
+19	Figure	put-price-and-volatility		put-price-and-volatility			draw
+19	Figure	put-price-and-volatility-zoom		put-price-and-volatility-zoom			draw
+19	Figure	call-price-strike-plane		call-price-strike-plane			draw
+19	Figure	call-price-strike-contours		call-price-strike-contours			draw
+19	Figure	european-put-by-maturity		european-put-by-maturity			draw
+19	Figure	put-components		put-components			draw
+19	Figure	put-price-time-plane		put-price-time-plane			draw
+19	Figure	put-price-time-contours		put-price-time-contours			draw
+19	Figure	parity-portfolio-comparison		parity-portfolio-comparison			draw
+19	Figure	parity-payoffs		parity-payoffs			draw
+19	Figure	synthetic-stock		synthetic-stock			draw
+19	Figure	synthetic-bond		synthetic-bond			draw
+19	Table	tbl-options-properties-hull-parity-output-01		options-properties-hull-parity	options-properties-hull-parity-output-01		capture
+19	Table	tbl-options-properties-spx-parity		options-properties-spx-market	options-properties-spx-parity		capture
+19	Figure	options-properties-spx-smile		options-properties-spx-smile			draw
+19	Table	tbl-merton-claim-payoffs			claims	tbl-merton-claim-payoffs	independent
+19	Table	tbl-options-properties-hull-replica-output-01		options-properties-hull-replica	options-properties-hull-replica-output-01		capture
+19	Figure	option-return-and-stock-return		option-return-and-stock-return			draw
+19	Table	tbl-options-properties-block-27-output-02		options-properties-block-27	options-properties-block-27-output-02		capture
+19	Table	tbl-options-properties-hull-crr-output-01		options-properties-hull-crr	options-properties-hull-crr-output-01		capture
+19	Figure	binomial-one-step		binomial-one-step			draw
+19	Figure	binomial-convergence-zoom		binomial-convergence-zoom			draw
+19	Figure	binomial-convergence		binomial-convergence			draw
+19	Table	tbl-options-properties-block-32-output-06		options-properties-block-32	options-properties-block-32-output-06		capture
+19	Table	tbl-options-properties-block-33-output-05		options-properties-block-33	options-properties-block-33-output-05		capture
+19	Figure	binomial-stock-paths		binomial-stock-paths			draw
+19	Table	tbl-options-properties-block-35-output-02		options-properties-block-35	options-properties-block-35-output-02		capture
+19	Table	tbl-options-properties-hull-american-output-01		options-properties-hull-american	options-properties-hull-american-output-01		capture
+19	Figure	early-exercise-premium		early-exercise-premium			draw
+19	Figure	five-year-returns		five-year-returns			draw
+19	Figure	five-year-wealth		five-year-wealth			draw
+19	Figure	thirty-year-wealth		thirty-year-wealth			draw
+19	Figure	wealth-paths		wealth-paths			draw
+19	Figure	terminal-wealth-sample		terminal-wealth-sample			draw
+19	Figure	terminal-log-wealth		terminal-log-wealth			draw
+19	Figure	log-wealth-paths		log-wealth-paths			draw
+19	Table	tbl-options-properties-block-62-output-01		options-properties-block-62	options-properties-block-62-output-01		capture
+19	Table	tbl-options-properties-block-72-output-01		options-properties-block-72	options-properties-block-72-output-01		capture
+19	Figure	rebalanced-wealth		rebalanced-wealth			draw
+19	Figure	rebalanced-log-wealth		rebalanced-log-wealth			draw
+19	Figure	log-wealth-frequencies		log-wealth-frequencies			draw
+20	Figure	wiener-path		wiener-path			draw
+20	Figure	wiener-100-paths		wiener-100-paths			draw
+20	Table	tbl-wiener-processes-block-07-output-00		wiener-processes-block-07	wiener-processes-block-07-output-00		capture
+20	Figure	levels-and-increments		levels-and-increments			draw
+20	Figure	wiener-time-grids		wiener-time-grids			draw
+20	Figure	drift-and-diffusion		drift-and-diffusion			draw
+20	Figure	generalized-wiener-zoom		generalized-wiener-zoom			draw
+20	Figure	drift-comparison		drift-comparison			draw
+20	Figure	diffusion-comparison		diffusion-comparison			draw
+20	Table	tbl-wiener-processes-block-16-output-09		wiener-processes-block-16	wiener-processes-block-16-output-09		capture
+20	Figure	correlated-processes		correlated-processes			draw
+20	Table	tbl-wiener-processes-hull-integral-output-01		wiener-processes-hull-integral	wiener-processes-hull-integral-output-01		capture
+20	Figure	euler-100-paths		euler-100-paths			draw
+20	Figure	euler-1000-paths		euler-1000-paths			draw
+20	Table	tbl-wiener-processes-hull-paired-output-01		wiener-processes-hull-paired	wiener-processes-hull-paired-output-01		capture
+20	Table	tbl-wiener-processes-hull-bias-output-01		wiener-processes-hull-bias	wiener-processes-hull-bias-output-01		capture
+20	Figure	euler-versus-exact		euler-versus-exact			draw
+20	Table	tbl-wiener-processes-hull-precision-output-01		wiener-processes-hull-precision	wiener-processes-hull-precision-output-01		capture
+20	Table	tbl-wiener-processes-hull-coverage-output-01		wiener-processes-hull-coverage	wiener-processes-hull-coverage-output-01		capture
+20	Table	tbl-wiener-processes-hull-mc-output-01		wiener-processes-hull-mc	wiener-processes-hull-mc-output-01		capture
+20	Table	tbl-wiener-processes-barrier-mesh-output-01		wiener-processes-barrier-mesh	wiener-processes-barrier-mesh-output-01		capture
+21	Table	tbl-option-assumptions		greeks-case	g_inputs		value
+21	Table	tbl-opening-positions		greeks-case	g_composition		value
+21	Table	tbl-unit-sensitivities		greeks-measures	g_single		value
+21	Table	tbl-wing-widths		greeks-design	g_menu		value
+21	Figure	terminal-option-payments		terminal-option-payments			draw
+21	Table	tbl-option-and-cash-ledgers		greeks-ledger	g_ledger		value
+21	Table	tbl-greeks-composition-adjusted		greeks-ledger	g_composition_adjusted		value
+21	Table	tbl-position-sensitivities		greeks-ledger	g_measures		value
+21	Table	tbl-terminal-ledger		greeks-terminal	g_terminal_ledger		value
+21	Table	tbl-spot-revaluation		greeks-local	g_local		value
+21	Table	tbl-scenario-assumptions		greeks-scenarios	g_scenario_states		value
+21	Table	tbl-scenario-valuations		greeks-scenarios	g_scenario_values		value
+21	Table	tbl-excess-profit		greeks-scenarios	g_scenario_excess		value
+21	Table	tbl-state-sensitivities		greeks-scenarios	g_state_measures		value
+21	Table	tbl-interest-rate-comparison		greeks-rate-check	g_rate_comparison		value
+21	Figure	profit-by-stock-price		profit-by-stock-price			draw
+21	Figure	gamma-by-stock-price		gamma-by-stock-price			draw
+21	Table	tbl-higher-derivatives		greeks-higher	g_higher_derivatives		value
+21	Table	tbl-joint-revaluation		greeks-higher	g_higher_comparison		value
+21	Figure	higher-order-revaluation		higher-order-revaluation			draw
+21	Table	tbl-stress-path-knots		greeks-path	g_path_knots		value
+21	Table	tbl-close-out-snapshots		greeks-path	g_path_milestones		value
+21	Figure	funded-profit-path		funded-profit-path			draw
+21	Table	tbl-greeks-spx-hedge		greeks-spx-hedge	greeks-spx-hedge		capture
+unnumbered	Example	example-counting-packages-in-the-archived-catalogue	Counting packages in the archived catalogue	cran-catalogue	cran_summary		value
+1	Example	example-apple-s-largest-daily-range	Apple's largest daily range	financial-data-14	data.frame(date = when, range = top)		value
+2	Example	example-sampling-precision-of-the-mean	Sampling precision of the mean	prices-and-returns-google-mean-precision	google_mean_precision		value
+3	Example	example-forest-votes-in-the-test-period	Forest votes in the test period	robot-votes	head(votes_test)		value
+4	Example	example-the-normal-equations	The normal equations	return-co-movement-and-beta-normal-equation-example	normal_equation_example		value
+5	Example	example-random-portfolio-weights	Random portfolio weights	ten-stock-random-search	extractWeights(opt_rand)		value
+5	Example	example-rebalancing-trades-and-turnover	Rebalancing trades and turnover	portfolio-allocation-modern	modern_allocation_results$trades		value
+6	Example	example-tail-losses-in-march	Tail losses in March	value-at-risk-modern	modern_risk_march_tail		value
+7	Example	example-cash-flow-scenarios-for-token-holders	Cash flow scenarios for token holders	blockchain-block-41	cash_flow_scenarios		value
+9	Example	example-manual-ets-reconstruction-error	Manual ETS reconstruction error	fpp3-ets-reconstruction	ets_max_difference		value
+10	Example	example-frozen-ensemble-membership	Frozen ensemble membership	ml-historical-validation	frozen_members		value
+11	Example	example-one-day-variance-forecast	One-day variance forecast	garch-volatility-forecast	v_next		value
+12	Example	example-factor-loadings-by-portfolio	Factor loadings by portfolio	asset-ff3-expected-returns	head(ff3_betas)		value
+13	Example	example-market-exposure-and-average-excess-returns	Market exposure and average excess returns	asset-cross-sectional-beta-method	summary(cross_section_fit)		value
+14	Example	example-ties-in-the-financing-game	Ties in the financing game	end	results$strict_offer_grid		shared
+15	Example	example-refinancing-at-month-32	Refinancing at month 32	vf-decision-checks	switch_at_32		value
+15	Example	example-implications-of-the-second-loan-fee	Implications of the second loan fee	vf-quarterly-comparison	cost_at_comparison_fees		value
+15	Example	example-reinvestment-and-growth	Reinvestment and growth	vf-continuation-reinvestment	reinvestment_cases		value
+16	Example	example-financing-flexibility	Financing flexibility	end	results$financing_flexibility		shared
+17	Example	example-pilot-fees-and-signal-quality	Pilot fees and signal quality	bv-pilot	bv_fees		value
+18	Example	example-long-and-short-positions-at-expiry	Long and short positions at expiry	end	head(data.frame(ST.seq, cl, pl, cs, ps))		shared
+19	Example	example-binomial-replication-and-holdings	Binomial replication and holdings	options-properties-hull-replica	hull_replication		value
+20	Example	example-euler-and-exact-terminal-coverage	Euler and exact terminal coverage	wiener-processes-hull-coverage	hull_coverage		value
+21	Example	example-cash-and-option-positions-through-time	Cash and option positions through time	greeks-path	g_path		value

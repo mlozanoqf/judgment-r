@@ -1,6 +1,6 @@
 # 15. Valuing Cash Flows for Financial Decisions
 
-After `source("start.R")`, use `start_chapter(15)` to create `output/valuing-cash-flows/chapter.html`.
+Use `open_chapter(15)` for an editable copy. Use `start_chapter(15)` for the reference report in `output/valuing-cash-flows/chapter.html`.
 
 From the companion root, run `Rscript chapters/valuing-cash-flows/run.R`
 or pass an output directory as the first argument. The examples use base R,

@@ -1,6 +1,6 @@
 # 21. Greeks
 
-After `source("start.R")`, use `start_chapter(21)` to create `output/greeks/chapter.html`.
+Use `open_chapter(21)` for an editable copy. Use `start_chapter(21)` for the reference report in `output/greeks/chapter.html`.
 
 From the project folder, run in a fresh R session:
 

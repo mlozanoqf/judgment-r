@@ -1,6 +1,6 @@
 # 17. Business Valuation and Acquisition Decisions
 
-After `source("start.R")`, use `start_chapter(17)` to create `output/business-valuation/chapter.html`.
+Use `open_chapter(17)` for an editable copy. Use `start_chapter(17)` for the reference report in `output/business-valuation/chapter.html`.
 
 The reference decision is March 4, 2026, at the New York equity close.
 From the extracted companion package's root, run:

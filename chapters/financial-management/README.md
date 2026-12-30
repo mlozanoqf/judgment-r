@@ -1,6 +1,6 @@
 # 14. Financial Management: Investment, Incentives, and Control
 
-After `source("start.R")`, use `start_chapter(14)` to create `output/financial-management/chapter.html`.
+Use `open_chapter(14)` for an editable copy. Use `start_chapter(14)` for the reference report in `output/financial-management/chapter.html`.
 
 Run from the project folder with R 4.1 or newer:
 

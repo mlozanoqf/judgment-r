@@ -1,6 +1,6 @@
 # 11. GARCH Volatility Forecasting
 
-After `source("start.R")`, use `start_chapter(11)` to create `output/garch-volatility/chapter.html`.
+Use `open_chapter(11)` for an editable copy. Use `start_chapter(11)` for the reference report in `output/garch-volatility/chapter.html`.
 
 Run from the companion root with `Rscript chapters/garch-volatility/run.R`.
 The script writes only results to `output/garch-volatility/`. It does not build

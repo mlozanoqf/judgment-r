@@ -1,6 +1,6 @@
 # 16. Capital Structure and the Cost of Financing
 
-After `source("start.R")`, use `start_chapter(16)` to create `output/capital-structure/chapter.html`.
+Use `open_chapter(16)` for an editable copy. Use `start_chapter(16)` for the reference report in `output/capital-structure/chapter.html`.
 
 From the extracted companion root, run:
 

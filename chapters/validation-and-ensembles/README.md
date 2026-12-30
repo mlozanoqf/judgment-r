@@ -1,6 +1,6 @@
 # 10. Time Series Forecasting: Validation and Ensembles
 
-After `source("start.R")`, use `start_chapter(10)` to create `output/validation-and-ensembles/chapter.html`.
+Use `open_chapter(10)` for an editable copy. Use `start_chapter(10)` for the reference report in `output/validation-and-ensembles/chapter.html`.
 
 From the extracted companion root, run `Rscript chapters/validation-and-ensembles/run.R`.
 An optional first argument sets the output directory. The run reads the exact

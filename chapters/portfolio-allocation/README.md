@@ -1,6 +1,6 @@
 # 5. Portfolio Allocation
 
-After `source("start.R")`, use `start_chapter(5)` to create `output/portfolio-allocation/chapter.html`.
+Use `open_chapter(5)` for an editable copy. Use `start_chapter(5)` for the reference report in `output/portfolio-allocation/chapter.html`.
 
 From the project folder, in a fresh R session:
 

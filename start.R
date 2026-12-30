@@ -177,8 +177,9 @@ local({
     choices[nzchar(choices$results_module), c("printed_chapter", "title", "results_module")]
   }
 
+  source(file.path(project, "support", "study.R"), local = TRUE)
   export <- parent.env(environment())
-  for (name in c("check_setup", "restore_packages", "prepare_sources", "check_inputs", "fetch_book_inputs", "import_book_inputs", "list_chapters", "start_chapter",
+  for (name in c("open_judgment", "open_chapter", "open_result", "check_setup", "restore_packages", "prepare_sources", "check_inputs", "fetch_book_inputs", "import_book_inputs", "list_chapters", "start_chapter",
                  "check_for_updates", "update_judgment", "undo_judgment_update")) {
     assign(name, get(name), envir = export)
   }

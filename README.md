@@ -2,6 +2,13 @@
 
 **Methods, Applications, and Judgment** · Martín Lozano
 
+[**Download the latest complete book (PDF)**](https://github.com/mlozanoqf/judgment-r/releases/latest/download/judgment.pdf)
+
+For a matching pair, use **ZIP for this edition** in *Using the Book and
+Companion Resources* in the downloaded PDF. Keep that PDF with your exercise.
+The R updater leaves PDFs alone. [Earlier releases](https://github.com/mlozanoqf/judgment-r/releases)
+remain available.
+
 Run the book's calculations on your computer and open a local report for
 each chapter. Each report links numbered tables and figures to the R code
 and output files. The printed listings concentrate on the reasoning. The
@@ -40,19 +47,48 @@ Already using the book? See [Keep your work and update the book](#keep-your-work
    Internet to install itself. A message about unsynchronized packages is
    normal before the first restoration.
 
-## See a result before installing the full library
+## Open, run and change an example
 
-In the **RStudio Console**, run
+Once the project is open, type **`open_judgment()`** in the Console. Choose a
+part and chapter, then a table, figure or example by title. Use **Back** to
+change your choice or **0** to exit. The commands load with the project
+profile. If a command is missing, run `source("start.R")` once in that session.
+
+You can also go straight to a result. **Before the full package installation**,
+try `open_result("Table 15.10")`. Click **Source** in the editor. The four
+quarterly payments and balances appear in the Console using base R.
+
+**After restoring the library below**, enter these commands one at a time.
+Click **Source** after each to run the script from the beginning.
 
 ```r
-source("start.R")
-start_chapter(15)
+open_result("Table 5.4")
+open_result("Figure 5.1")
+open_chapter(5)
 ```
 
-The first line loads the reader commands. The second runs the cash-flow
-calculations in a fresh session. The calculations in Chapter 15 require
-only base R. If you need a first run without Internet access, use
-`Rscript --vanilla run.R 15` in a terminal at the project root.
+In the figure script, change `return_period <- "monthly"` to
+`return_period <- "quarterly"`. Click **Source** again. Compare the new
+table in the Console and the four points in **Plots**. Save your changes.
+Every request creates a new numbered file in `my-work/exercises/`. Reopen
+your own file in **Files** and run it again when you return.
+
+The chapter script puts the calculations and captions together. Use the
+editor's section menu and **Run** to work through it progressively.
+`open_chapter()` and `open_result()` also offer menus. Some results require a
+shared fit and may take time. Reading entries give the PDF page. Study
+scripts show numerical data before typesetting. Interactive charts can
+open in the Viewer. Restart R before switching between chapters if their
+packages use the same function names. For the animated portfolio surface,
+the exercise rebuilds the data and its color layer. Set `show_3d` to `TRUE`
+only if you have the optional graphics tools described in the chapter guide.
+
+## Run a reference report
+
+Use `start_chapter(15)` in the Console. This runs the original cash-flow
+program in a fresh session even if you changed your own copy.
+For a first run offline, you can also use `Rscript --vanilla run.R 15` at
+the project root.
 
 R prints the path to the report and, in an interactive session, asks the
 browser to open it. You can open
@@ -68,7 +104,6 @@ the final balance.
 With an Internet connection, run the following from the same project.
 
 ```r
-source("start.R")
 restore_packages()
 check_setup()
 ```
@@ -100,8 +135,7 @@ or a missing or different package. Avoid updating packages mid-exercise.
 
 ## Keep your work and update the book
 
-**Where do I save my exercises?** The first time you run `source("start.R")`,
-R creates `my-work/` in your project. Use **File → New File → R Script** in
+**Where do I save my exercises?** When you open the project, R creates `my-work/` in your project. Use **File → New File → R Script** in
 RStudio and save the script as `my-work/exercises/loan.R`. Put your own
 assignments, projects, data and results in the other folders inside
 `my-work/`. Keep a separate backup of your work as you would for any course.
@@ -369,7 +403,7 @@ required packages already on its default library paths.
 | Symptom | What to check |
 |---|---|
 | R cannot find `start.R` | Extract the whole ZIP, open `Judgment.Rproj` and run `getwd()`. The folder should contain `start.R`. |
-| R cannot find `start_chapter` | Run `source("start.R")` in the current session. |
+| R cannot find `open_judgment`, `open_result`, `open_chapter` or `start_chapter` | Run `source("start.R")` in the current session. |
 | Wrong R version or project library | Select R 4.6.2 in RStudio and restart the project. Check that `.Rprofile` and `renv/activate.R` were extracted. If needed run `source("renv/activate.R")` at the project root. |
 | `renv` reports an out-of-sync project after setup | Run `source("start.R")` and `check_setup()`. Restore if versions differ. If all 225 match, inspect `renv::status()`. Its scan can miss packages loaded by name and flag `av`, `rgl` and `rayshader` from the separate [graphics environment](chapters/linear-factor-models/README.md). Keep the edition lockfile intact. |
 | Packages are missing or differ | Run `check_setup()`, then `restore_packages()`. Restart R before trying the chapter again. |

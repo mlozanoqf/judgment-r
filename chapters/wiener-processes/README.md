@@ -1,6 +1,6 @@
 # 20. Wiener Processes
 
-After `source("start.R")`, use `start_chapter(20)` to create `output/wiener-processes/chapter.html`.
+Use `open_chapter(20)` for an editable copy. Use `start_chapter(20)` for the reference report in `output/wiener-processes/chapter.html`.
 
 From the project folder, in a fresh R session:
 

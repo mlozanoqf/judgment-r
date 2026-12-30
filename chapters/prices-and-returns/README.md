@@ -1,6 +1,6 @@
 # 2. Prices and Returns
 
-After `source("start.R")`, use `start_chapter(2)` to create `output/prices-and-returns/chapter.html`.
+Use `open_chapter(2)` for an editable copy. Use `start_chapter(2)` for the reference report in `output/prices-and-returns/chapter.html`.
 
 From the project folder, in a fresh R session:
 
