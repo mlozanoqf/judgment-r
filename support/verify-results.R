@@ -199,6 +199,13 @@ local({
         x <- csv("hull_bs_integral")
         close(x$Value[match(c("Call (integral)", "Call (c.bs)"), x$Quantity)],
               rep(7.11562739299, 2))
+        grid <- csv("heat_prices")
+        close(grid$dy, c(0.005, 0.0025))
+        close(grid$steps, c(7200, 28800))
+        close(grid$formula, rep(x$Value[x$Quantity == "Call (integral)"], 2))
+        close(grid$heat, c(7.11552431136, 7.11560162240))
+        close(grid$error, abs(grid$heat - grid$formula), 1e-12)
+        stopifnot(grid$error[2] < 3e-5, grid$error[2] < grid$error[1] / 3)
       },
       "greeks" = {
         hedges <- objects()$g_spx_hedges

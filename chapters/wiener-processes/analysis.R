@@ -606,3 +606,81 @@ res_capture("wiener-processes-hull-mc-output-01", { hull_mc$table })
 res_current_block <- "wiener-processes-barrier-mesh"
 barrier_mesh <- barrier_mesh_example()
 res_capture("wiener-processes-barrier-mesh-output-01", { barrier_mesh$summary })
+
+## ---- heat-diffusion ----
+res_current_block <- "heat-diffusion"
+res_plot_begin("heat-diffusion")
+res_plot_observed <- withVisible({
+  local({
+    # Two clocks. The same line style identifies seconds on the rod
+    # and months to expiration on the call. Only the update rule is shared.
+    elapsed <- c(0, 1, 3, 6, 12)
+    alpha <- 0.5             # square centimetres per second
+    ambient <- 20            # degrees Celsius
+    peak <- 60
+    dx <- 0.05
+    x <- seq(-20, 20, by = dx)
+    warm <- ambient + (peak - ambient) * exp(-x^2 / 2)
+    rod <- sapply(elapsed, function(seconds) {
+      if (seconds == 0) return(warm)
+      n <- max(1, round(4 * alpha * seconds / dx^2))
+      heat_profile(warm, dx, alpha, seconds / n, rep(ambient, n))
+    })
+
+    strike <- 50
+    rate <- 0.05
+    sigma <- 0.30
+    spots <- strike * seq(0.6, 1.4, length.out = 161)
+    calls <- sapply(elapsed, function(months) {
+      if (months == 0) return(pmax(spots - strike, 0))
+      heat_call(spots, strike, rate, sigma, months / 12, 0.005)$price
+    })
+
+    saved <- par(no.readonly = TRUE)
+    on.exit(par(saved))
+    par(mfrow = c(1, 2), mar = c(4.1, 3.7, 2.7, 0.8), oma = c(2.1, 0, 0, 0),
+        mgp = c(2.2, 0.55, 0), tcl = -0.25, las = 1, family = "sans",
+        cex = 0.84, fg = "#364559", col.axis = "#364559", bty = "l")
+    colors <- c("#1C2833", "#187B9B", "#248455", "#8A57A2", "#C24B16")
+    styles <- c(1, 3, 2, 5, 1)
+    widths <- c(1.7, 2.0, 2.0, 2.0, 2.4)
+    plot(NA, xlim = c(-7, 7), ylim = c(19, peak + 2), xaxs = "i", yaxs = "i",
+         main = "A   Heat along a rod", xlab = "Position (cm)",
+         ylab = expression(paste("Temperature (",degree,"C)")), cex.main = 1.05)
+    abline(h = seq(20, peak, 10), col = "#E2E6EA")
+    matlines(x, rod, col = colors, lty = styles, lwd = widths)
+    points(rep(0, 5), rod[which.min(abs(x)), ], pch = 16, col = colors)
+    plot(NA, xlim = range(spots), ylim = c(-0.6, max(calls) * 1.04),
+         main = "B   European call", xlab = "Stock price (USD)",
+         ylab = "Call value (USD)", xaxs = "i", yaxs = "i", cex.main = 1.05)
+    abline(h = pretty(c(0, max(calls))), col = "#E2E6EA")
+    abline(v = strike, col = "#939FAB", lty = 3)
+    matlines(spots, calls, col = colors, lty = styles, lwd = widths)
+    points(rep(strike, 5), calls[which.min(abs(spots - strike)), ],
+           pch = 16, col = colors)
+    legend(grconvertX(0.5, "ndc", "user"), grconvertY(0.02, "ndc", "user"),
+           c("0 s / expiry", "1 s / 1 mo", "3 s / 3 mo", "6 s / 6 mo", "12 s / 12 mo"),
+           col = colors, lty = styles, lwd = widths, ncol = 5, bty = "n",
+           xjust = 0.5, yjust = 0, xpd = NA, cex = 0.85, seg.len = 1.7, x.intersp = 0.45)
+  })
+})
+res_plot_value <- res_plot_observed$value
+res_plot_display <- res_plot_end("heat-diffusion", res_plot_value)
+if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
+
+## ---- wiener-processes-heat-grid ----
+res_current_block <- "wiener-processes-heat-grid"
+heat_prices <- local({
+  spot <- strike <- 50
+  rate <- 0.05
+  sigma <- 0.30
+  years <- 1
+  exact <- c.bs(spot, strike, rate, years, sigma)
+  grids <- lapply(c(0.005, 0.0025), function(dy) {
+    fit <- heat_call(spot, strike, rate, sigma, years, dy)
+    data.frame(dy, steps = fit$steps, heat = fit$price,
+               formula = exact, error = abs(fit$price - exact))
+  })
+  do.call(rbind, grids)
+})
+res_capture("wiener-processes-heat-grid-output-01", { heat_prices })

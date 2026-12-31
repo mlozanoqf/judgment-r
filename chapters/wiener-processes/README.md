@@ -55,3 +55,11 @@ checks the full-precision repricing. The result is `call_implied_volatility`.
 The barrier-call example uses conditional GBM paths with the same terminal
 price. `barrier_mesh` preserves the observations and classifications on both
 monitoring grids. Run the chapter to reconstruct the prices from seed 19256.
+
+The heat equation figure uses `heat_profile()` for both the rod and the
+European call. The table `heat_prices` compares two grid spacings with
+`c.bs()`. Open the table with `open_result()` and run the full exercise.
+Then change only `sigma` from 0.30 to 0.15 and rerun it. Compare the
+call prices and the number of time steps. Why does halving volatility
+divide the diffusivity by four? In the figure exercise the same edit
+affects the call curves while the temperature curves stay fixed.

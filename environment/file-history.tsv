@@ -153,6 +153,7 @@ fig-if-wiener-gwp	drift-and-diffusion
 fig-if-wiener-gwphb	diffusion-comparison
 fig-if-wiener-gwpla	drift-comparison
 fig-if-wiener-gwpzv	generalized-wiener-zoom
+fig-if-wiener-heat-profiles	heat-diffusion
 fig-if-wiener-hull-paired	euler-versus-exact
 fig-if-wiener-owp1sipa2ritmat	wiener-100-paths
 fig-if-wiener-wp1sfbtir	wiener-path

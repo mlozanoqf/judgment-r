@@ -170,3 +170,34 @@ hull_option_mc <- function(M = 100000L, seed = 20261109L) {
       terminal = terminal, discounted_call = call, discounted_put = put)
   })
 }
+
+# The left endpoint stays at its initial value. Supply the right endpoint
+# at the end of each step. Update the entire interior from the previous row.
+heat_profile <- function(u, spacing, diffusivity, dt, right) {
+  last <- length(u)
+  j <- 2:(last - 1L)
+  w <- diffusivity * dt / spacing^2
+  stopifnot(last >= 3L, w >= 0, w <= 0.5)
+  for (boundary in right) {
+    u[j] <- w * u[j - 1L] + (1 - 2*w) * u[j] + w * u[j + 1L]
+    u[last] <- boundary
+  }
+  u
+}
+
+# The strike sits at y = 0. The numerical solution uses no option formula.
+heat_call <- function(spot, strike, rate, sigma, years, dy, limit = 2) {
+  stopifnot(all(spot > 0), strike > 0, sigma > 0, years > 0, dy > 0, limit > dy)
+  D <- sigma^2 / 2
+  half <- ceiling(limit / dy)
+  y <- (-half):half * dy
+  steps <- max(1, round(4 * D * years / dy^2))
+  dt <- years / steps
+  initial <- strike * pmax(expm1(y), 0)
+  right <- strike * expm1(max(y) + D * dt * seq_len(steps))
+  u <- heat_profile(initial, dy, D, dt, right)
+  at <- log(spot / strike) + (rate - D) * years
+  stopifnot(all(abs(at) < max(y)))
+  value <- approx(y, u, xout = at)$y
+  data.frame(steps, at, value, price = exp(-rate * years) * value)
+}

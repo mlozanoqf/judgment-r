@@ -565,6 +565,8 @@ chapter	kind	label	caption	block	display	extra	step
 20	Table	tbl-wiener-processes-block-16-output-09		wiener-processes-block-16	wiener-processes-block-16-output-09		capture
 20	Figure	correlated-processes		correlated-processes			draw
 20	Table	tbl-wiener-processes-hull-integral-output-01		wiener-processes-hull-integral	wiener-processes-hull-integral-output-01		capture
+20	Figure	heat-diffusion		heat-diffusion			draw
+20	Table	tbl-wiener-processes-heat-grid-output-01		wiener-processes-heat-grid	wiener-processes-heat-grid-output-01		capture
 20	Figure	euler-100-paths		euler-100-paths			draw
 20	Figure	euler-1000-paths		euler-1000-paths			draw
 20	Table	tbl-wiener-processes-hull-paired-output-01		wiener-processes-hull-paired	wiener-processes-hull-paired-output-01		capture

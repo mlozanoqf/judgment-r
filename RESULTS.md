@@ -665,15 +665,17 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Table 20.2 | A ten-week Euler stock-price path. Prices and next-week changes are dollars per share; normal shocks are dimensionless | [Result code](chapters/wiener-processes/analysis.R#L343) |
 | Figure 20.9 | Simulated correlated processes x1 and x2. Levels use the illustrative process scale over one year; the shock correlation is a dimensionless 0.8 | [Result code](chapters/wiener-processes/analysis.R#L363) |
 | Table 20.3 | Normal-integral components and existing Black-Scholes function values. Monetary entries are present values per underlying unit, with one-year maturity | [Result code](chapters/wiener-processes/analysis.R#L524) |
-| Figure 20.10 | Euler approximation, 100 half-year paths; horizontal red lines are exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L411) |
-| Figure 20.11 | Euler approximation, 1,000 half-year paths; horizontal lines mark exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L478) |
-| Table 20.4 | Half-year terminal stock-price summaries from 20,000 common-shock GBM paths. All price statistics are dollars per share | [Result code](chapters/wiener-processes/analysis.R#L550) |
-| Table 20.5 | Half-year Euler mean bias and paired Euler-minus-exact differences. Bias, differences and standard errors are dollars per share; steps count time intervals | [Result code](chapters/wiener-processes/analysis.R#L554) |
-| Figure 20.12 | Euler and exact GBM transitions on the same first path; 12 intervals over half a year | [Result code](chapters/wiener-processes/analysis.R#L556) |
-| Table 20.6 | Half-year terminal-price dispersion and precision of the exact sample mean. Mean, path SD and mean SE are dollars per share; paths are simulation counts | [Result code](chapters/wiener-processes/analysis.R#L584) |
-| Table 20.7 | Sampling uncertainty for the original Euler terminal coverage proportion. Coverage refers to half-year terminal prices; probabilities, limits and SE use decimal proportions | [Result code](chapters/wiener-processes/analysis.R#L598) |
-| Table 20.8 | One-year European option Monte Carlo prices and Black-Scholes references. Prices and price SE are dollars per underlying unit; Error / SE is dimensionless | [Result code](chapters/wiener-processes/analysis.R#L603) |
-| Table 20.9 | Observed maxima and terminal barrier-call payments (USD) under two monitoring grids. Both paths end at USD 55 | [Result code](chapters/wiener-processes/analysis.R#L605) |
+| Figure 20.10 | Heat spreading from the center of a rod and the value of a European call before expiration. Each line style pairs elapsed seconds in A with months remaining in B. The clocks have different units. The strike is USD 50, the continuously compounded rate is 5% and annual volatility is 30% | [Result code](chapters/wiener-processes/analysis.R#L610) |
+| Table 20.4 | One-year call at the strike. Spacing is in log units. Both premiums and the absolute difference are in USD per share | [Result code](chapters/wiener-processes/analysis.R#L671) |
+| Figure 20.11 | Euler approximation, 100 half-year paths; horizontal red lines are exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L411) |
+| Figure 20.12 | Euler approximation, 1,000 half-year paths; horizontal lines mark exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L478) |
+| Table 20.5 | Half-year terminal stock-price summaries from 20,000 common-shock GBM paths. All price statistics are dollars per share | [Result code](chapters/wiener-processes/analysis.R#L550) |
+| Table 20.6 | Half-year Euler mean bias and paired Euler-minus-exact differences. Bias, differences and standard errors are dollars per share; steps count time intervals | [Result code](chapters/wiener-processes/analysis.R#L554) |
+| Figure 20.13 | Euler and exact GBM transitions on the same first path; 12 intervals over half a year | [Result code](chapters/wiener-processes/analysis.R#L556) |
+| Table 20.7 | Half-year terminal-price dispersion and precision of the exact sample mean. Mean, path SD and mean SE are dollars per share; paths are simulation counts | [Result code](chapters/wiener-processes/analysis.R#L584) |
+| Table 20.8 | Sampling uncertainty for the original Euler terminal coverage proportion. Coverage refers to half-year terminal prices; probabilities, limits and SE use decimal proportions | [Result code](chapters/wiener-processes/analysis.R#L598) |
+| Table 20.9 | One-year European option Monte Carlo prices and Black-Scholes references. Prices and price SE are dollars per underlying unit; Error / SE is dimensionless | [Result code](chapters/wiener-processes/analysis.R#L603) |
+| Table 20.10 | Observed maxima and terminal barrier-call payments (USD) under two monitoring grids. Both paths end at USD 55 | [Result code](chapters/wiener-processes/analysis.R#L605) |
 
 ## 21. Greeks
 

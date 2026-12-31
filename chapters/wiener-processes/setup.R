@@ -15,4 +15,4 @@ source(file.path(res_module_dir,"..","options-properties","helpers.R"),local=TRU
 res_result_names <- c(res_result_names, "hull_bs_integral", "hull_paired", "hull_coverage", "hull_mc")
 
 res_result_names <- c(res_result_names, "gbm_seed", "call_implied_volatility",
-                      "barrier_mesh")
+                      "barrier_mesh", "heat_prices")
