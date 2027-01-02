@@ -95,3 +95,36 @@ historical_validation <- function(pretest, tree_grid, nnet_grid, seeds, methods)
        final_network = nnet_grid[final["network"], ],
        tree_sse = tree_sse, network_sse = network_sse)
 }
+
+# Replay membership decisions using only predictions archived at past origins.
+# The last row describes selection. No test outcome is supplied to this function.
+compare_sign_rules <- function(history, methods) {
+  origins <- unique(history$origin)
+  stopifnot(length(origins) >= 2L, all(diff(origins) > 0),
+            !anyDuplicated(history$date), all(history$origin < history$date),
+            all(table(history$origin) == 12L), all(diff(history$date) > 0))
+  forecasts <- as.matrix(history[, methods])
+  y <- history$actual
+  bind_rows(lapply(seq_along(origins), function(j) {
+    closed <- history$origin <= origins[j]
+    decision <- max(history$date[closed])
+    later <- history$origin == decision
+    stopifnot(sum(closed) == j * 12L, all(history$date[later] > decision),
+              sum(later) == if (j < length(origins)) 12L else 0L)
+    bind_rows(lapply(c(TRUE, FALSE), function(screen) {
+      choice <- validation_blends(forecasts[closed, , drop = FALSE],
+                                  y[closed], require_majority = screen)
+      members <- choice$rules[[choice$winner]]
+      next_rmse <- NA_real_
+      if (any(later)) {
+        projection <- rowMeans(forecasts[later, members, drop = FALSE])
+        if (screen) stopifnot(isTRUE(all.equal(
+          unname(projection), unname(history$selected_average[later]), tolerance = 1e-10)))
+        next_rmse <- metric_tbl(y[later], projection)$rmse
+      }
+      tibble(origin = decision, months_used = sum(closed),
+             require_majority = screen, members = paste(members, collapse = " + "),
+             selection_rmse = min(choice$scores$rmse), next_rmse = next_rmse)
+    }))
+  }))
+}

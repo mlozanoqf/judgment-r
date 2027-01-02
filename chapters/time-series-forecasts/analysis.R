@@ -593,6 +593,18 @@ nnet_mape <- fabletools::accuracy(beer_nnet_fc, beer_test) |>
   unlist()
 nnet_mape
 
+## ---- fpp3-nnar-intervals ----
+# Each quantile uses the simulated sales for one horizon, before scoring.
+stopifnot(identical(beer_nnet_fc$date, beer_test$date))
+nnar_test_bands <- beer_nnet_fc |>
+  as_tibble() |>
+  transmute(month = date, forecast = .mean,
+            lower = quantile(sales, 0.025), upper = quantile(sales, 0.975),
+            observed = beer_test$sales, inside = observed >= lower & observed <= upper,
+            absolute_error = abs(observed - forecast))
+stopifnot(all(is.finite(nnar_test_bands$lower)), all(is.finite(nnar_test_bands$upper)),
+          all(nnar_test_bands$lower <= nnar_test_bands$upper))
+
 ## ---- neural-network-forecast ----
 fpp3_plots[["neural-network-forecast"]] <- {
 beer_nnet_fc |>
@@ -631,7 +643,7 @@ mape_updated <- mape_updated |>
 mape_updated
 
 ## ---- fpp3-export-comparison ----
-# Consumed by the next chapter; run.R exports it to the selected output.
+# run.R exports this comparison. Validation refits the models at each origin.
 stopifnot(nrow(mape_updated) == 7L)
 
 ## ---- fpp3-export-forecasts ----

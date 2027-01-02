@@ -166,6 +166,26 @@ selected_rule <- historical$final_blend$winner
 frozen_members <- frozen_rules[[selected_rule]]
 stopifnot(max(historical_predictions$date) < min(windows$test))
 
+## ---- ml-sign-sensitivity ----
+# Diagnostic only. Neither comparison changes the frozen rules.
+pair_errors <- tibble(
+  date = valid_tbl$date,
+  ets = valid_tbl$sales - valid_predictions[, "ETS"],
+  tree = valid_tbl$sales - valid_predictions[, "Regression tree"],
+  pair = (ets + tree) / 2, opposite = ets * tree < 0,
+  smaller_than_ets = abs(pair) < abs(ets)
+)
+sign_comparison <- compare_sign_rules(historical_predictions, eligible_methods)
+next_block_scores <- sign_comparison |>
+  filter(!is.na(next_rmse)) |>
+  group_by(require_majority) |>
+  summarise(months = 12L * n(), pooled_rmse = sqrt(mean(next_rmse^2)),
+            .groups = "drop")
+stopifnot(max(sign_comparison$origin) == max(windows$pretest),
+          tail(sign_comparison$members[sign_comparison$require_majority], 1) ==
+            paste(frozen_members, collapse = " + "),
+          all(next_block_scores$months == nrow(historical_predictions) - 12L))
+
 ## ---- ml-final-models ----
 train_valid_tbl <- bind_rows(train_tbl, valid_tbl)
 stopifnot(identical(train_valid_tbl$date, windows$pretest))
@@ -389,6 +409,19 @@ test_scores <- bind_rows(test_individual, test_benchmarks, test_blend_scores) |>
   arrange(rmse)
 
 
+## ---- ml-budget-errors ----
+# Attribute the full test loss, keeping every date and the original membership.
+budget_errors <- tibble(
+  date = test_tbl$date,
+  members_above = rowSums(test_predictions[, frozen_members, drop = FALSE] > test_tbl$sales),
+  all_above = members_above == length(frozen_members),
+  combined_error = average$error,
+  seasonal_error = test_tbl$sales - test_predictions[, "Seasonal naive"],
+  share_squared_error = combined_error^2 / sum(combined_error^2)
+)
+stopifnot(identical(budget_errors$date, as.Date(average$date)),
+          isTRUE(all.equal(sum(budget_errors$share_squared_error), 1)))
+
 ## ---- ml-reference-summary ----
 arima_coefficients <- sw_tidy(fit_arima)
 arima_statistics <- sw_glance(fit_arima)
@@ -406,4 +439,5 @@ objects <- c("beer", "windows", "beer_clean", "train_tbl", "valid_tbl", "test_tb
   "historical_origins", "historical_predictions", "historical",
   "frozen_rules", "selected_rule", "blend_steps", "test_predictions", "test_scores",
   "test_blend_scores", "average", "arima_coefficients", "arima_statistics",
-  "arima_augmented", "lm_coefficients", "tree_structure", "nnet_parameters")
+  "arima_augmented", "lm_coefficients", "tree_structure", "nnet_parameters",
+  "pair_errors", "sign_comparison", "next_block_scores", "budget_errors")

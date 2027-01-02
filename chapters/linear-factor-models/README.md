@@ -44,7 +44,11 @@ See `data/README.md` for the archived primary-provider files, checksums and
 monthly conventions. Frozen French inputs declare CRSP 202607; the sample
 ends at 2020-12-31. FF3 and momentum use January 1927--December 2020
 (1,128 months); FF5 uses July 1963--December 2020 (690 months). All use the
-same 25 size-value portfolios within each window.
+same 25 size-value portfolios within each window. The reader verifies
+each archive and reads the first monthly block through its last dated
+observation. In the 25-portfolio file, that block contains value-weighted
+returns. The next monthly block reports equally weighted returns for the
+same dates. Appending it would mix two investment rules.
 
 FCNTX monthly returns use the frozen Yahoo adjusted prices. The effective
 fund/factor comparison retains 490 complete months, February 1980 through
@@ -53,6 +57,16 @@ ends at the archived final daily price, 2020-12-30, because the Yahoo upper
 endpoint is exclusive. These partial months are excluded, without changing
 prices or substituting factor observations. The original cumulative corner-portfolio plot has its own
 July 1927--December 1999 window; it is not the regression sample.
+
+The block `asset-history-comparisons` reproduces the comparisons in Chapter 12.
+`factor_history.csv` retains each plot's dates, growth indices, quartiles and
+counts of moves beyond 10% in either direction. `factor_pairs.csv` uses
+matched months for correlations and opposite signs. `factor_episodes.csv`
+compounds over the specified months, including both endpoints. Returns in
+these files are decimals. Use `ff3_momentum.csv` or `all_factors.csv` to
+inspect individual months and `fund_capm_aug.csv` for the fund residuals.
+`similar_market_betas.csv` breaks down the ME2 BM4 minus ME5 BM3 mean excess
+return difference into alpha and FF3 contributions in monthly percentage points.
 
 The author-approved T02 correction makes `time_series_source_fit` use
 percentage units for the complete fitted average, including alpha.
@@ -212,6 +226,18 @@ the implied beta prices are Sigma_f b / mean(m). Moment errors g and
 beta-representation return errors differ by that mean multiplier. Existing
 SDF estimates, HAC matrices, standard errors and tables are preserved;
 no standard errors for transformed beta prices are asserted.
+
+The additional `asset-ff3-return-errors` block uses those same estimates and
+1,128 months. `ff3_return_errors.csv` has a row per method and portfolio.
+For each SDF, compare `raw_moment_pp / mean_m` with `return_error_pp`. The
+fitted mean in percent is the observed mean less that return error. The
+beta rows already use return units and have no corresponding SDF columns.
+`ff3_return_summary.csv` gives the four fits on this common scale, including
+the zero-intercept beta comparison. `ff3_small_spread.csv` decomposes SMALL HiBM
+less SMALL LoBM at each set of fitted prices. `ff3_error_concentration.csv`
+checks how many errors shrink in absolute value and the share of squared
+errors contributed by SMALL LoBM under each weighting. These comparisons
+leave the original GMM objectives, inference and plotted errors unchanged.
 
 `weighting_example` is explicitly hypothetical. Its two error vectors use
 one fixed long-run covariance with correlation 0.95; Q excludes T and has

@@ -6,7 +6,7 @@ collect_fpp3_results <- function(envir) {
     "fpp3_fc", "x11_components", "seats_components", "model_details",
     "model_coefficients", "model_statistics", "conditional_horizons",
     "x11_reconstruction", "x11_level_change", "x11_level_pct",
-    "ets_states", "ets_manual", "ets_max_difference", "ets_intervals", "ets_test_bands", "updated", "relative_error",
+    "ets_states", "ets_manual", "ets_max_difference", "ets_intervals", "ets_test_bands", "nnar_test_bands", "updated", "relative_error",
     "arima_acf", "arima_peak", "arima_correlograms", "arima_candidate_diagnostics")
   mget(objects, envir = envir, inherits = FALSE)
 }
@@ -31,6 +31,8 @@ save_fpp3_results <- function(envir, output_dir, figures = TRUE) {
   write.csv(as.data.frame(x$ets_manual), file.path(output_dir, "ets-reconstruction.csv"), row.names = FALSE)
   write.csv(mutate(x$ets_test_bands, month = as.character(month)),
             file.path(output_dir, "ets-test-bands.csv"), row.names = FALSE)
+  write.csv(mutate(x$nnar_test_bands, month = as.character(month)),
+            file.path(output_dir, "nnar-test-bands.csv"), row.names = FALSE)
   if (figures) {
     dir.create(file.path(output_dir, "figures"), showWarnings = FALSE)
     plots <- get("fpp3_plots", envir = envir, inherits = FALSE)

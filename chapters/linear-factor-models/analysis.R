@@ -1239,6 +1239,67 @@ ff_window_corners <- ff_window_comparison |>
   select(symbol, specification, alpha_pp, market, size, value)
 stopifnot(nrow(ff_window_comparison) == 3L * 25L, nrow(ff_window_corners) == 6L)
 
+## ---- asset-history-comparisons ----
+# Same observations and windows as the plots. Index levels start from one.
+factor_history <- local({
+  path <- function(data, window) {
+    stopifnot(!is.unsorted(data$date, strictly = TRUE))
+    data |>
+      pivot_longer(-date, names_to = "series", values_to = "r") |>
+      group_by(series) |>
+      summarise(window = window, start = first(date), end = last(date),
+        months = n(), annual_growth = prod(1 + r)^(12 / n()) - 1,
+        lower_quartile = quantile(r, .25), upper_quartile = quantile(r, .75),
+        moves_over_10pct = sum(abs(r) > .10),
+        peak_date = date[which.max(cumprod(1 + r))],
+        peak = max(cumprod(1 + r)), final = prod(1 + r),
+        change_since_peak = final / peak - 1, .groups = "drop")
+  }
+  corners <- portfolios_25 |>
+    filter(date >= as.Date("1927-07-31"), date <= as.Date("1999-12-31")) |>
+    select(date, `SMALL HiBM`, `SMALL LoBM`, `BIG HiBM`, `BIG LoBM`)
+  bind_rows(path(ff3, "FF3"), path(ff3_momentum, "FF3 with momentum"),
+            path(all_factors, "Combined"), path(fund_factor_returns, "Fund"),
+            path(corners, "Four corners"))
+})
+factor_pairs <- local({
+  pair <- function(data, a, b) {
+    x <- data[[a]]
+    y <- data[[b]]
+    tibble(first_series = a, second_series = b, months = nrow(data),
+           correlation = cor(x, y), opposite_signs = sum(x * y < 0))
+  }
+  bind_rows(pair(ff3_momentum, "Mkt_RF", "Mom"),
+            pair(all_factors, "SMB3", "SMB5"),
+            pair(all_factors, "RMW", "CMA"), pair(all_factors, "HML", "CMA"),
+            pair(fund_factor_returns, "FCNTX", "Mkt_RF"))
+})
+factor_episodes <- local({
+  compound <- function(data, from, to) {
+    d <- filter(data, date >= as.Date(from), date <= as.Date(to))
+    stopifnot(min(d$date) == as.Date(from), max(d$date) == as.Date(to))
+    d |> summarise(start = min(date), end = max(date), months = n(),
+      across(all_of(setdiff(names(d), "date")), ~ prod(1 + .x) - 1))
+  }
+  bind_rows(compound(all_factors, "2000-02-29", "2000-03-31"),
+            compound(all_factors, "2008-12-31", "2009-09-30"))
+})
+# ME2 BM4 less ME5 BM3, monthly percentage points at the traded factor means.
+similar_market_betas <- local({
+  means <- c(1, colMeans(ff3_momentum[, ff3_factors]))
+  names(means) <- c("(Intercept)", ff3_factors)
+  contribution <- function(asset) {
+    slopes <- coef(portfolio_ff3$model[[match(asset, portfolio_ff3$symbol)]])
+    100 * slopes[names(means)] * means
+  }
+  symbols <- c("ME2 BM4", "ME5 BM3")
+  gap <- contribution(symbols[1]) - contribution(symbols[2])
+  observed <- ff3_expected$ERe_percent[match(symbols, ff3_expected$symbol)]
+  stopifnot(abs(sum(gap) - (observed[1] - observed[2])) < 1e-10)
+  tibble(term = names(means), contribution_pp = as.numeric(gap))
+})
+
+
 ## ---- asset-cross-sectional-beta-method ----
 beta_wide <- ff3_betas |>
   select(symbol, term, estimate) |>
@@ -1812,3 +1873,84 @@ weighting_stage_comparison <- gmm_j_test_table(sdf_ff3_first_stage, sdf_ff3_seco
 momentum_increment <- momentum_increment_comparison(
   sdf_ff4_first_stage, sdf_ff4_second_stage, portfolio_factor_data)
 
+## ---- asset-ff3-return-errors ----
+# The estimates stay fixed. Convert each SDF moment to a return error with
+# that candidate's own mean, then compare fitted means on identical portfolios.
+ff3_return_errors <- local({
+  beta <- beta_comparison
+  a <- sdf_ff3_first_stage$inputs
+  stopifnot(identical(a$dates, beta$inputs$dates),
+            identical(a$assets, beta$inputs$assets),
+            identical(a$factor_matrix, beta$inputs$factor_matrix),
+            identical(a$returns_matrix, beta$inputs$returns_matrix))
+  y <- a$mean_returns
+  row_set <- function(label, errors, mean_m = NA_real_, moments = NA_real_) {
+    tibble(method = label, symbol = a$assets,
+      observed_percent = 100 * y, fitted_percent = 100 * (y - errors),
+      return_error_pp = 100 * errors, mean_m = mean_m,
+      raw_moment_pp = 100 * moments)
+  }
+  from_sdf <- function(label, bridge) {
+    m <- 1 - drop(a$factor_matrix %*% bridge$b)
+    g <- colMeans(a$returns_matrix * m)
+    stopifnot(is.finite(bridge$mean_m), abs(bridge$mean_m) > 1e-8,
+              abs(mean(m) - bridge$mean_m) < 1e-12,
+              max(abs(g - bridge$moment_errors)) < 1e-12)
+    errors <- g / bridge$mean_m
+    stopifnot(max(abs(y - errors - bridge$beta_fitted)) < 1e-12,
+              max(abs(beta$B - bridge$B)) < 1e-12)
+    row_set(label, errors, bridge$mean_m, g)
+  }
+  result <- bind_rows(
+    row_set("Beta, free intercept", beta$errors[, "Free intercept"]),
+    row_set("Beta, zero intercept", beta$errors[, "Zero intercept"]),
+    from_sdf("SDF, identity", sdf_bridge_first),
+    from_sdf("SDF, HAC", sdf_bridge_second))
+  # The plotted series use the original units and a different row order.
+  labels <- c("Beta-method cross-section" = "Beta, free intercept",
+              "First-stage SDF-GMM" = "SDF, identity",
+              "Second-stage SDF-GMM" = "SDF, HAC")
+  for (label in names(labels)) {
+    original <- comparison_methods[comparison_methods$method == label, ]
+    ordered <- original[match(a$assets, original$symbol), ]
+    current <- result[result$method == labels[[label]], ]
+    gap <- if (is.na(current$mean_m[1])) current$return_error_pp else current$raw_moment_pp
+    stopifnot(identical(ordered$symbol, a$assets),
+              max(abs(ordered$observed_percent - current$observed_percent)) < 1e-10,
+              max(abs(ordered$pricing_error_percent - gap)) < 1e-10)
+  }
+  result
+})
+
+ff3_return_summary <- ff3_return_errors |>
+  group_by(method) |>
+  summarise(rmse_pp = sqrt(mean(return_error_pp^2)),
+            mae_pp = mean(abs(return_error_pp)),
+            maximum_pp = max(abs(return_error_pp)),
+            small_spread_pp = fitted_percent[symbol == "SMALL HiBM"] -
+                              fitted_percent[symbol == "SMALL LoBM"],
+            .groups = "drop") |>
+  arrange(match(method, unique(ff3_return_errors$method)))
+
+ff3_small_spread <- local({
+  beta <- beta_comparison
+  difference <- beta$B["SMALL HiBM", ] - beta$B["SMALL LoBM", ]
+  prices <- rbind(beta$free[-1], beta$zero,
+                  sdf_bridge_first$lambda, sdf_bridge_second$lambda)
+  parts <- 100 * sweep(prices, 2, difference, "*")
+  stopifnot(max(abs(rowSums(parts) - ff3_return_summary$small_spread_pp)) < 1e-10)
+  tibble(method = ff3_return_summary$method, market_pp = parts[, 1],
+    size_pp = parts[, 2], value_pp = parts[, 3], fitted_pp = rowSums(parts),
+    observed_pp = 100 * (beta$y["SMALL HiBM"] - beta$y["SMALL LoBM"]))
+})
+
+ff3_error_concentration <- local({
+  e <- ff3_return_errors |>
+    filter(method %in% c("SDF, identity", "SDF, HAC")) |>
+    select(symbol, method, return_error_pp) |>
+    pivot_wider(names_from = method, values_from = return_error_pp)
+  share <- function(x) x[e$symbol == "SMALL LoBM"]^2 / sum(x^2)
+  tibble(smaller_absolute_error = sum(abs(e[["SDF, HAC"]]) < abs(e[["SDF, identity"]])),
+         small_growth_share_identity = share(e[["SDF, identity"]]),
+         small_growth_share_hac = share(e[["SDF, HAC"]]))
+})

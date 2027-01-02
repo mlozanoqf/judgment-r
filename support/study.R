@@ -262,8 +262,9 @@ study_chapter_code <- function(intro, directory, read_code, lines, items, result
   selected <- function(r) {
     if (r$step == "independent") return(character())
     stopifnot(r$block %in% names(blocks))
-    if (r$block == "heat-diffusion" ||
-        grepl("-(modern|spx-hedge|spx-market|hull-replica|hull-parity|hull-crr|hull-american|heat-grid)$", r$block))
+    if (r$block %in% c("heat-diffusion", "metal-computer", "particle-cloud",
+                        "price-exposure", "four-profiles", "electron-interference") ||
+        grepl("-(modern|spx-hedge|spx-market|hull-replica|hull-parity|hull-crr|hull-american|heat-grid|heat-map|rod-readings|split-pricing|common-volatility)$", r$block))
       return(r$block)
     if (endsWith(r$block, "-spx-smile")) return(c(sub("smile$", "market", r$block), r$block))
     prefix <- names(blocks)[seq_len(match(r$block, names(blocks)))]

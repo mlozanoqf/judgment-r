@@ -153,7 +153,12 @@ fig-if-wiener-gwp	drift-and-diffusion
 fig-if-wiener-gwphb	diffusion-comparison
 fig-if-wiener-gwpla	drift-comparison
 fig-if-wiener-gwpzv	generalized-wiener-zoom
+fig-if-wiener-particle-cloud	particle-cloud
+fig-if-wiener-price-exposure	price-exposure
+fig-if-wiener-four-profiles	four-profiles
+fig-if-wiener-electron-interference	electron-interference
 fig-if-wiener-heat-profiles	heat-diffusion
+fig-if-wiener-metal-computer	metal-computer
 fig-if-wiener-hull-paired	euler-versus-exact
 fig-if-wiener-owp1sipa2ritmat	wiener-100-paths
 fig-if-wiener-wp1sfbtir	wiener-path

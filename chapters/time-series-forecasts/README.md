@@ -16,8 +16,12 @@ reports, the decompositions, figures, and the ETS seasonal states used in
 states and twelve hand-reconstructed forecasts against the fable objects.
 NNAR uses the archived random state and does not select a seed by accuracy.
 
-`ets-test-bands.csv` pairs the 95% ETS bands and point forecasts with the
-twelve observed sales, their band indicators and absolute forecast errors.
+`ets-test-bands.csv` and `nnar-test-bands.csv` match the central 95% intervals
+and point forecasts to each of the twelve observations, with an indicator of
+inclusion and the absolute error. The NNAR limits are the 2.5th and 97.5th
+percentiles of the same 5,000 draws per month used for the forecasts.
+Both files use USD millions. Compare the August rows before counting how
+often the observed monthly totals fall within each set of limits.
 
 `download-data.R` can save a later FRED response to a new directory. It
 validates the dates and values, and records the request and download time.

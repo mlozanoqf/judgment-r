@@ -17,9 +17,12 @@ objects <- c("sample_end", "download_date", "ff_source_manifest", "fund_source_m
  "beta_contributions", "beta_selected", "alpha_hac", "beta_precision",
  "sdf_bridge_first", "sdf_bridge_second", "sdf_bridge_table", "weighting_example", "weighting_stage_comparison",
  "momentum_increment", "hml_residualization", "sdf_ff4_discount_factors",
+ "factor_history", "factor_pairs", "factor_episodes", "similar_market_betas",
  "ff_market_control", "ff_window_comparison", "ff_window_corners", "industry_source",
  "industry_betas", "transfer_coefficients", "size_transfer_errors",
- "industry_transfer_errors", "industry_transfer_table")
+ "industry_transfer_errors", "industry_transfer_table",
+ "ff3_return_errors", "ff3_return_summary", "ff3_small_spread",
+ "ff3_error_concentration")
 missing <- objects[!vapply(objects, exists, logical(1), envir = envir, inherits = FALSE)]
 stopifnot(!length(missing))
 results <- mget(objects, envir = envir)

@@ -34,14 +34,39 @@ The combined forecasts use equal weights; the member selection uses the
 validation data and the test is reserved for the final comparison. The single
 frozen vintage represents a retrospective observation-month design.
 
+## What the sign requirement changes
+
+Start with `pair_errors.csv`. In the twelve-month illustration, compare
+`opposite` with `smaller_than_ets`. A change of sign and a reduction in the
+size of the error answer different questions. To recover the pair's RMSE
+take the square root of the mean of `pair^2`.
+
+`sign_comparison.csv` repeats the membership search on the historical
+forecasts with and without the majority requirement. The settings of the
+eight forecasts at each origin stay fixed. `selection_rmse` uses the
+months already available to the search. `next_rmse` scores the subsequent
+twelve months with membership fixed. It stays empty in September 2025
+because the comparison stops before the test. `next_block_scores.csv`
+pools the squared errors of the five following blocks, weighting each
+month equally. The two assessments overlap and should never be stacked.
+
+`budget_errors.csv` keeps all twelve test months under the original rule.
+Sum the signed errors to check the error in total sales. Sum
+`share_squared_error` over `all_above` to see how much of the selected
+average's squared error came from months when every member was too high.
+None of these diagnostics changes the forecasts.
+
 ## Check a run on another platform
 
 Compare the dates, the inputs and the choices before interpreting small
 differences in forecast errors. The reference run used R 4.6.2 on Linux.
-A second run using R 4.6.2 for Windows under Wine selected the same tree
-(`cp = 0.02`), network (size 5, decay 0.01) and eight-member average.
-All six historical origins used the same settings and membership as on
-Linux. The test RMSE of the average was 674.837226767069 on Linux and
+A second run using R 4.6.2 for Windows under Wine agreed on the choices.
+The single-block illustration selects `cp = 0.02` and network size 5 with
+decay 0.01. At the final origin, the six completed blocks select
+`cp = 0.001` and network size 1 with decay 0.01. Both select the
+eight-member average. The settings and membership at each historical
+origin also agreed across platforms. The test RMSE of the average was
+674.837226767069 on Linux and
 674.837243525981 in the Windows run, in USD millions. Both give 674.84
 at two decimals. The ranking by test RMSE was unchanged.
 

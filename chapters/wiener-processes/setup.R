@@ -15,4 +15,6 @@ source(file.path(res_module_dir,"..","options-properties","helpers.R"),local=TRU
 res_result_names <- c(res_result_names, "hull_bs_integral", "hull_paired", "hull_coverage", "hull_mc")
 
 res_result_names <- c(res_result_names, "gbm_seed", "call_implied_volatility",
-                      "barrier_mesh", "heat_prices")
+                      "barrier_mesh", "heat_prices", "heat_map", "rod_readings",
+                      "split_prices", "common_vol")
+source(file.path(res_module_dir, "..", "options-properties", "spx-sample.R"), local = TRUE)

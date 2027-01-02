@@ -684,3 +684,318 @@ heat_prices <- local({
   do.call(rbind, grids)
 })
 res_capture("wiener-processes-heat-grid-output-01", { heat_prices })
+
+## ---- wiener-processes-heat-map ----
+res_current_block <- "wiener-processes-heat-map"
+heat_map <- data.frame(
+  Question = c("Where?", "Starting profile", "Clock", "Rate of spread",
+               "Local shape", "Reading", "Conversion"),
+  Rod = c("Position along the metal", "Initial temperature", "Seconds elapsed",
+          "Thermal diffusivity", "Curvature in distance", "Temperature at the probe",
+          "Degrees above baseline"),
+  Call = c("Shifted log price", "Payment at expiration", "Years to expiration",
+           "Half the variance rate", "Curvature in shifted log price",
+           "Value in expiration dollars", "Scale, then discount to today")
+)
+res_capture("wiener-processes-heat-map-output-01", { heat_map })
+
+## ---- metal-computer ----
+res_current_block <- "metal-computer"
+res_plot_begin("metal-computer")
+res_plot_observed <- withVisible({
+  local({
+    sigma <- 0.30
+    rate <- 0.05
+    strike <- spot <- 50
+    years <- c(0, 0.25, 1)
+    # Heat diffusion on the left. Price the call independently on the right.
+    saved <- par(no.readonly = TRUE)
+    on.exit(par(saved))
+    par(mfrow = c(3, 2), mar = c(0.65, 3.1, 1.4, 0.55),
+        oma = c(2.4, 0, 1.7, 0.5), family = "sans", las = 1, tcl = -0.18,
+        mgp = c(1.25, 0.35, 0), cex = 0.80, col.axis = "#37465B")
+    ink <- "#172E43"
+    copper <- "#B34018"
+    blue <- "#12698C"
+    hues <- colorRampPalette(c("#1B568C","#65B8CD","#FAE4A2","#E2813A","#B33518"))(256)
+    for (i in seq_along(years)) {
+      t <- years[i]
+      rod <- call_rod(t, sigma, rate, spot, strike)
+      keep <- abs(rod$z) <= 3
+      z <- rod$z[keep]
+      y <- rod$y[keep]
+      temp <- rod$temperature[keep]
+      # Invert the coordinate shift for each point before calling Black-Scholes.
+      prices <- strike * exp(y - (rate - sigma^2 / 2) * t)
+      u <- exp(rate * t) * c.bs(prices, strike, rate, t, sigma)
+      at <- log(spot / strike) + (rate - sigma^2 / 2) * t
+      value <- exp(rate * t) * c.bs(spot, strike, rate, t, sigma)
+      for (left in c(TRUE, FALSE)) {
+        xx <- if (left) z else y
+        yy <- if (left) temp else u
+        origin <- if (left) 20 else 0
+        step <- if (left) 2 else 10
+        ticks <- origin + step * 0:2
+        accent <- if (left) copper else blue
+        marker <- if (left) rod$probe else at
+        level <- if (left) rod$reading else value
+        plot.new()
+        plot.window(range(xx), origin + step * c(-0.47, 2.35), xaxs = "i", yaxs = "i")
+        abline(h = ticks, col = "#D7DFE5", lwd = 0.8)
+        axis(2, at = ticks, col = NA, col.ticks = NA, cex.axis = 0.94)
+        if (i == 1) {
+          title <- if (left) expression(bold("A   Metal rod")~"("*degree*"C)") else
+            "B   Undiscounted call (USD)"
+          mtext(title, 3, line = 1.35, cex = 0.86, font = 2, col = ink)
+        }
+        if (i > 1) {
+          initial <- if (left) rod$initial[keep] else strike * pmax(expm1(y), 0)
+          lines(xx, initial, lty = 2, lwd = 1.6, col = "#788793")
+        }
+        if (left) {
+          # One fixed temperature scale for the three strips.
+          pigment <- hues[1 + round(255 * pmin(1, pmax(0, (temp - 20) / 4)))]
+          rasterImage(as.raster(matrix(pigment, nrow = 1)), min(z), origin - 0.43 * step,
+                      max(z), origin - 0.14 * step)
+          rect(min(z), origin - 0.43 * step, max(z), origin - 0.14 * step,
+               border = ink, lwd = 0.6)
+          segments(marker, origin - 0.45 * step, marker, level, col = ink, lwd = 1.2)
+        } else {
+          segments(marker, origin - 0.1 * step, marker, level, col = ink, lwd = 1.2)
+        }
+        lines(xx, yy, col = accent, lwd = 2.4)
+        points(marker, level, pch = 21, bg = ink, col = "white", lwd = 1, cex = 1.25)
+        label <- if (left) {
+          sprintf("%g s     %.3f\u00B0C", rod$seconds, rod$reading)
+        } else sprintf("%s     $%.2f", c("Expiry", "3 months", "1 year")[i], value)
+        text(min(xx), origin + 1.65 * step, label, adj = 0, font = 2, col = ink)
+        if (i == 3) {
+          axis(1, at = seq(min(xx), max(xx), length.out = 5), cex.axis = 0.92,
+               col = "#788793")
+          mtext(if (left) "Position along the rod (cm)" else "Shifted log price",
+                1, line = 1.55, cex = 0.85, col = ink)
+        }
+      }
+    }
+  })
+})
+res_plot_value <- res_plot_observed$value
+res_plot_display <- res_plot_end("metal-computer", res_plot_value)
+if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
+
+## ---- wiener-processes-rod-readings ----
+res_current_block <- "wiener-processes-rod-readings"
+rod_readings <- local({
+  sigma <- 0.30
+  do.call(rbind, lapply(c(sigma, sigma / 2), function(vol) {
+    r <- call_rod(years = 1, sigma = vol)
+    data.frame(volatility = vol, D = vol^2 / 2, seconds = r$seconds,
+               cm = r$probe, celsius = r$reading, premium = r$price)
+  }))
+})
+res_capture("wiener-processes-rod-readings-output-01", { rod_readings })
+
+## ---- particle-cloud ----
+res_current_block <- "particle-cloud"
+res_plot_begin("particle-cloud")
+res_plot_observed <- withVisible({
+  local({
+    diffusivity <- 0.5
+    n <- 2000L
+    a <- particle_cloud(diffusivity, n)
+    saved <- par(no.readonly = TRUE)
+    on.exit(par(saved))
+    par(mfrow = c(2, 3), mar = c(1.6, 2.35, 1.45, 0.5),
+        oma = c(1.1, 1.2, 0.45, 0.25), family = "sans", las = 1,
+        mgp = c(1.3, 0.37, 0), tcl = -0.16, cex = 0.78,
+        fg = "#526676", col.axis = "#334658", bty = "l")
+    ink <- "#172E43"
+    accent <- "#AE3B12"
+    span <- 4 * max(a$width)
+    ticks <- pretty(c(-span, span), 4)
+    for (j in 1:3) {
+      plot(a$x[, j], a$y[, j], asp = 1, xaxs = "i", yaxs = "i", axes = FALSE,
+           pch = 16, cex = 0.36, col = "#116B903C", xlab = "", ylab = "",
+           xlim = c(-span, span), ylim = c(-span, span))
+      axis(1, ticks)
+      axis(2, ticks)
+      title(main = paste(a$seconds[j], "s"), cex.main = 1.08, line = 0.25, col.main = ink)
+      lines(a$track[1:(100 * a$seconds[j] + 1), ], col = accent, lwd = 1.35)
+      points(a$x[1, j], a$y[1, j], pch = 21, col = "white", bg = ink, cex = 1.15)
+      if (j == 1) mtext("Vertical position", 2, line = 1.55, las = 0, cex = 0.78)
+    }
+    grid <- seq(-span, span, length.out = 501)
+    bins <- max(span, abs(a$x))
+    for (j in 1:3) {
+      h <- hist(a$x[, j], breaks = seq(-bins, bins, length.out = 49), plot = FALSE)
+      plot(NA, xlim = c(-span, span), ylim = c(0, 0.46 / a$width[1]),
+           xlab = "", ylab = "", axes = FALSE, xaxs = "i", yaxs = "i")
+      rect(head(h$breaks, -1), 0, tail(h$breaks, -1), h$density,
+           col = "#80BCCF", border = "white", lwd = 0.45)
+      lines(grid, dnorm(grid, sd = a$width[j]), lwd = 2, col = ink)
+      axis(1, ticks)
+      axis(2, at = pretty(c(0, 0.4 / a$width[1]), 3))
+      if (j == 1) mtext("Density", 2, line = 1.7, las = 0, cex = 0.78)
+    }
+    mtext("Horizontal position (micrometers)", 1, outer = TRUE, line = 0, cex = 0.78)
+  })
+})
+res_plot_value <- res_plot_observed$value
+res_plot_display <- res_plot_end("particle-cloud", res_plot_value)
+if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
+
+## ---- price-exposure ----
+res_current_block <- "price-exposure"
+res_plot_begin("price-exposure")
+res_plot_observed <- withVisible({
+  local({
+    start <- 50
+    base <- 100
+    sigma <- 0.30
+    p <- weekly_comparison(start, base, sigma = sigma)
+    saved <- par(no.readonly = TRUE)
+    on.exit(par(saved))
+    par(mfrow = c(1, 2), mar = c(3.5, 3.55, 2.4, 0.8),
+        oma = c(1.6, 0, 0, 0.2), family = "sans", las = 1,
+        mgp = c(2.1, 0.52, 0), tcl = -0.18, cex = 0.82,
+        fg = "#526676", col.axis = "#334658", bty = "l")
+    colors <- c("#A33E15", "#12698C")
+    prices <- seq(0, 1.5 * base, length.out = 151)
+    sd <- sigma * prices / sqrt(52)
+    plot(prices, sd, type = "n", xlab = "Current price (USD)",
+         main = "A   One week of risk", ylab = "Standard deviation (USD)")
+    abline(h = axTicks(2), col = "#D7DFE5")
+    abline(v = base, col = "#7A8589", lty = 3)
+    abline(h = sigma * base / sqrt(52), col = colors[1], lty = 2, lwd = 2.3)
+    lines(prices, sd, col = colors[2], lwd = 2.5)
+    points(base, sigma * base / sqrt(52), pch = 16, cex = 1.3)
+    plot(p$week, p$fixed, ylim = range(p$fixed, p$proportional),
+         type = "n", xlab = "Week", ylab = "Stock price (USD)",
+         main = "B   The same ten shocks")
+    abline(h = axTicks(2), col = "#D7DFE5")
+    lines(p$week, p$fixed, type = "o", col = colors[1], lty = 2, pch = 1, lwd = 1.9)
+    lines(p$week, p$proportional, type = "o", col = colors[2], pch = 16, lwd = 2)
+    par(fig = c(0, 1, 0, 1), mar = rep(0, 4), oma = rep(0, 4), new = TRUE)
+    plot.new()
+    legend("bottom", c("Fixed dollar exposure", "Proportional exposure"),
+           col = colors, pch = c(1, 16), lty = c(2, 1), lwd = 2, bty = "n", horiz = TRUE,
+           cex = 0.83, inset = -0.01)
+  })
+})
+res_plot_value <- res_plot_observed$value
+res_plot_display <- res_plot_end("price-exposure", res_plot_value)
+if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
+
+## ---- four-profiles ----
+res_current_block <- "four-profiles"
+res_plot_begin("four-profiles")
+res_plot_observed <- withVisible({
+  local({
+    sigma <- 0.30
+    xi <- seq(-5, 5, length.out = 501)
+    clocks <- c(0, 1, 3)
+    curves <- lapply(clocks, function(h) four_profiles(xi, h, sigma))
+    saved <- par(no.readonly = TRUE)
+    on.exit(par(saved))
+    par(mfrow = c(2, 2), mar = c(1.65, 3.55, 1.85, 0.68),
+        oma = c(2.65, 0.1, 0.2, 0.3), family = "sans", las = 1, cex = 0.8,
+        mgp = c(2.15, 0.44, 0), tcl = -0.18, bty = "l",
+        fg = "#526676", col.axis = "#334658")
+    colors <- c("#263D4A", "#147B94", "#B34419")
+    labels <- c("A   Warm spot", "B   Brownian cloud",
+                "C   Electron position", "D   Transformed call")
+    units <- c("Degrees C", "Density", "Density", "USD at expiry")
+    limits <- list(c(20, 62), c(0, 0.43), c(0, 0.43), c(0, 35))
+    for (j in 1:4) {
+      curves_j <- sapply(curves, function(p) p[[j]])
+      plot(xi, curves_j[, 1], type = "n", ylim = range(limits[[j]], curves_j),
+           xlab = "", ylab = units[j], xaxs = "i", yaxs = "i", xaxt = "n")
+      axis(1, at = c(-5, -2.5, 0, 2.5, 5))
+      abline(h = axTicks(2), v = 0, col = "#D7DFE5")
+      title(main = labels[j], line = 0.35, cex.main = 1.06, col.main = "#172E43")
+      matlines(xi, curves_j, col = colors, lty = c(3, 2, 1), lwd = c(2.4, 2, 2.1))
+      points(rep(0, 3), curves_j[251, ], pch = 16, col = colors, xpd = NA)
+    }
+    mtext("Scaled position", 1, outer = TRUE, cex = 0.8, line = -0.1)
+    par(fig = c(0, 1, 0, 1), mar = rep(0, 4), oma = rep(0, 4), new = TRUE)
+    plot.new()
+    legend("bottom", c("Start", "h = 1", "h = 3"), horiz = TRUE, lwd = 2.2,
+           lty = c(3, 2, 1), col = colors, bty = "n", cex = 0.83, inset = -0.01)
+  })
+})
+res_plot_value <- res_plot_observed$value
+res_plot_display <- res_plot_end("four-profiles", res_plot_value)
+if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
+
+## ---- electron-interference ----
+res_current_block <- "electron-interference"
+res_plot_begin("electron-interference")
+res_plot_observed <- withVisible({
+  local({
+    angle <- pi / 2
+    f <- seq(0, 1, length.out = 501)
+    saved <- par(no.readonly = TRUE)
+    on.exit(par(saved))
+    par(mfrow = c(1, 2), mar = c(3.5, 3.15, 2.1, 0.7), oma = c(1.7, 0, 0, 0.3),
+        family = "sans", las = 1, cex = 0.82, mgp = c(1.95, 0.52, 0), tcl = -0.19,
+        fg = "#526676", col.axis = "#334658", bty = "l")
+    colors <- c("#12698C", "#A33E15", "#414F52")
+    for (j in 1:2) {
+      q <- ring_density(f, c(0, angle)[j])
+      plot(f, q$positive, ylim = c(0, 2.12), xaxs = "i", yaxs = "i",
+           xaxt = "n", xlab = "Fraction of a turn", ylab = "Density per turn", type = "n")
+      title(main = c("A   Initial position", "B   After a phase shift")[j],
+            cex.main = 1.08, line = 0.55)
+      axis(1, at = (0:4) / 4, labels = c("0", "1/4", "1/2", "3/4", "1"))
+      abline(v = (1:3)/4, col = "#D7DFE5")
+      lines(f, q$mixture, lty = 3, lwd = 2.2, col = colors[3])
+      lines(f, q$positive, lwd = 2.4, col = colors[1])
+      lines(f, q$negative, lwd = 1.9, lty = 2, col = colors[2])
+      if (j == 2) {
+        points(c(0.25, 0.25), unlist(q[126, 1:2]), pch = 16, cex = 1.3,
+               col = colors[1:2], xpd = NA)
+      }
+    }
+    par(fig = c(0, 1, 0, 1), mar = rep(0, 4), oma = rep(0, 4), new = TRUE)
+    plot.new()
+    legend("bottom", c("Positive direction", "Negative direction", "Mixture"),
+           horiz = TRUE, lty = c(1, 2, 3), lwd = 2.2, col = colors, bty = "n",
+           cex = 0.83, inset = -0.01)
+  })
+})
+res_plot_value <- res_plot_observed$value
+res_plot_display <- res_plot_end("electron-interference", res_plot_value)
+if(inherits(res_plot_value,"htmlwidget"))res_plot_display else if(isTRUE(res_plot_observed$visible)&&!is.null(res_plot_value))res_plot_value
+
+## ---- wiener-processes-split-pricing ----
+res_current_block <- "wiener-processes-split-pricing"
+split_prices <- local({
+  sigma <- 0.30
+  elapsed <- c(0, 0.25, 0.50, 0.75, 1)
+  do.call(rbind, lapply(elapsed, split_call, sigma = sigma))
+})
+res_capture("wiener-processes-split-pricing-output-01", { split_prices })
+
+## ---- wiener-processes-common-volatility ----
+res_current_block <- "wiener-processes-common-volatility"
+common_vol <- local({
+  # Same archived SPXW contracts, horizon and carry conventions as Chapter 19.
+  fit <- spx_project_fit(res_module_dir)
+  october <- 2L
+  anchor <- 4450
+  strikes <- c(anchor, 4425, 4175)
+  quotes <- subset(fit$pairs, expiry == october)
+  q <- quotes[match(strikes, quotes$strike), ]
+  forward <- fit$series$forward[october]
+  time <- fit$series$time[october]
+  scale <- fit$series$discount[october] * forward
+  x <- strikes / forward
+  limits <- function(prices) mapply(spx_volatility, prices / scale, x, time)
+  low <- limits(q$bid_1545_call)
+  high <- limits(q$ask_1545_call)
+  data.frame(strike = strikes, bid = q$bid_1545_call, ask = q$ask_1545_call,
+             vol_bid = low, vol_ask = high,
+             model_low = scale * spx_normalized_call(x, time, low[1]),
+             model_high = scale * spx_normalized_call(x, time, high[1]))
+})
+res_capture("wiener-processes-common-volatility-output-01", { common_vol })

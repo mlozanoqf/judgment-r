@@ -132,7 +132,7 @@ score_forecasts <- function(predictions, actual) {
   }))
 }
 
-validation_blends <- function(predictions, actual) {
+validation_blends <- function(predictions, actual, require_majority = TRUE) {
   stopifnot(nrow(predictions) > 0L, nrow(predictions) %% 12L == 0L,
             length(actual) == nrow(predictions))
   rmse <- function(pred) sqrt(mean((actual - pred)^2))
@@ -152,7 +152,8 @@ validation_blends <- function(predictions, actual) {
     trial <- vapply(remaining, function(candidate) {
       rmse(rowMeans(predictions[, c(members, candidate), drop = FALSE]))
     }, numeric(1))
-    eligible <- which(opposite > length(actual) / 2 & trial < rmse(current))
+    frequent <- opposite > length(actual) / 2
+    eligible <- which((!require_majority | frequent) & trial < rmse(current))
     added <- rep(FALSE, length(remaining))
     if (length(eligible)) added[eligible[which.min(trial[eligible])]] <- TRUE
     steps <- bind_rows(steps, tibble(base = paste(members, collapse = " + "),
@@ -178,6 +179,7 @@ apply_blends <- function(predictions, rules) {
   }))
 }
 
+## ---- ml-plot-windows ----
 plot_ml_windows <- function(data, windows, zoom = FALSE) {
   if (zoom) data <- filter(data, date >= windows$train[length(windows$train) - 11L])
   ggplot(data, aes(date, sales)) +

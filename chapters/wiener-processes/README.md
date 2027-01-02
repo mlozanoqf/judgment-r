@@ -56,10 +56,47 @@ The barrier-call example uses conditional GBM paths with the same terminal
 price. `barrier_mesh` preserves the observations and classifications on both
 monitoring grids. Run the chapter to reconstruct the prices from seed 19256.
 
-The heat equation figure uses `heat_profile()` for both the rod and the
+The figure with a warm spot in the center of the rod uses `heat_profile()` for both the rod and the
 European call. The table `heat_prices` compares two grid spacings with
 `c.bs()`. Open the table with `open_result()` and run the full exercise.
 Then change only `sigma` from 0.30 to 0.15 and rerun it. Compare the
 call prices and the number of time steps. Why does halving volatility
 divide the diffusivity by four? In the figure exercise the same edit
 affects the call curves while the temperature curves stay fixed.
+
+In the metal computer figure the starting temperature encodes the
+payoff. The left column simulates heat conduction with fixed end
+temperatures. The right uses the option formula independently.
+Look at the nine-second reading. Subtract 20 degrees, multiply by
+five dollars per degree and discount for one year. To see all the
+digits, run `call_rod(1)$reading` after sourcing the figure exercise.
+The `rod_readings` table shows where and when to read the same rod for
+two volatilities. Why can the three-month profile at 30% also price
+a one-year call at 15%? Check the probe position and the discount.
+
+Open the particle cloud figure to follow particle 1 across the three
+snapshots. Run `apply(particle_cloud()$x, 2, sd)` after sourcing the
+exercise. Double the diffusivity and predict the change in width.
+In the stock exposure figure change `start` from 50 to 100. Where do
+the dollar changes first disagree if the normal draws are identical?
+
+The four profiles share a plotting scale. Call `four_profiles(0, 1)`
+and `four_profiles(0, 3)` to compare the two densities at the center.
+In the interference figure change `angle` from `pi / 2` to `pi`.
+Which curves coincide now? The separate mixture retains its uniform
+density. The free packet and the ring are idealized quantum examples.
+
+Open the table of intermediate valuation dates. The exercise computes
+the average call value under the pricing measure at each date and
+discounts that average to today. Run `split_call(0.4)` for another
+date. The intermediate values use the option formula. The last row
+integrates the payoff itself. Compare the present values before
+changing the volatility, then repeat with the new volatility held
+fixed across both parts of the year.
+
+The common-volatility table uses the same archived Cboe sample and
+pricing functions as the options properties chapter. Leave that folder
+in place. Keep 4450 as the first strike and replace 4175 with another
+strike on the 25-point grid from 4100 to 4750. Check both model bounds
+against the new quote before deciding whether the ranges overlap.
+The forward comes from parity across the same chain.

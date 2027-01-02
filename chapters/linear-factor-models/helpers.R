@@ -21,8 +21,21 @@ load_ff_reference <- function(url, skip, source_id, manifest = asset_ff_manifest
     declared_version = declared, archive_zip = manifest$archive_zip[[1]],
     archive_csv = manifest$archive_csv[[1]], zip_md5 = manifest$zip_md5[[1]],
     csv_md5 = manifest$csv_md5[[1]], snapshot_dir = dirname(manifest$archive_csv[[1]]))
-  list(data = readr::read_csv(csv, skip = skip, show_col_types = FALSE, progress = FALSE),
-       metadata = metadata)
+  # The first table contains the monthly observations. The same CSV can
+  # continue with annual data or a second panel under a different heading.
+  lines <- readLines(csv, warn = FALSE)
+  heading <- which(seq_along(lines) > skip & startsWith(lines, ","))[1]
+  stopifnot(is.finite(heading))
+  rows <- lines[-seq_len(heading)]
+  end <- which(!nzchar(trimws(rows)))[1]
+  stopifnot(is.finite(end), end > 1L)
+  block <- rows[seq_len(end - 1L)]
+  stopifnot(all(grepl("^[0-9]{6},", block)))
+  months <- readr::read_csv(I(c(lines[heading], block)),
+                           name_repair = "unique_quiet",
+                           show_col_types = FALSE, progress = FALSE)
+  stopifnot(nrow(months) == length(block), nrow(readr::problems(months)) == 0L)
+  list(data = months, metadata = metadata)
 }
 
 # Preserve the source's table data and captions without typesetting a book.
@@ -167,7 +180,7 @@ augment_factor_model <- function(model_tbl) {
 ## ---- asset-helper-expected-return-from-betas ----
 expected_return_from_betas <- function(data, model_tbl, factors) {
   factor_means <- data |>
-    summarise(across(all_of(factors), mean, na.rm = TRUE)) |>
+    summarise(across(all_of(factors), ~ mean(.x, na.rm = TRUE))) |>
     pivot_longer(everything(), names_to = "term", values_to = "factor_mean")
 
   average_returns <- data |>

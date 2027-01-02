@@ -301,8 +301,8 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Figure 9.22 | One 11--6--1 network in the NNAR fit. The fit combines predictions from twenty networks with this architecture | [Result code](chapters/time-series-forecasts/analysis.R#L559) |
 | Table 9.24 | The four steps of neural-network forecasting | In the book |
 | Table 9.25 | Monthly NNAR forecasts for October 2025--September 2026. Point forecasts and predictive draws are in USD millions; sample[5000] denotes 5,000 draws at each horizon | [Result code](chapters/time-series-forecasts/analysis.R#L585) |
-| Figure 9.23 | Monthly sales forecast from NNAR(10,1,6)[12] | [Result code](chapters/time-series-forecasts/analysis.R#L596) |
-| Figure 9.24 | Monthly sales forecast from NNAR(10,1,6)[12], enlarged view. MAPE is in percent over October 2025--September 2026 | [Result code](chapters/time-series-forecasts/analysis.R#L606) |
+| Figure 9.23 | Monthly sales forecast from NNAR(10,1,6)[12] | [Result code](chapters/time-series-forecasts/analysis.R#L608) |
+| Figure 9.24 | Monthly sales forecast from NNAR(10,1,6)[12], enlarged view. MAPE is in percent over October 2025--September 2026 | [Result code](chapters/time-series-forecasts/analysis.R#L618) |
 | Table 9.26 | Forecast accuracy for all seven rules over October 2025--September 2026 | [Chapter code](chapters/time-series-forecasts/analysis.R) |
 
 ## 10. Time Series Forecasting: Validation and Ensembles
@@ -315,33 +315,33 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Table 10.4 | Samples for the single-block illustration and final test | [Result code](chapters/validation-and-ensembles/analysis.R#L1) |
 | Figure 10.1 | Monthly wholesale sales. The validation shading marks the single-block illustration; test shading marks the common test | [Result code](chapters/validation-and-ensembles/analysis.R#L17) |
 | Figure 10.2 | Single-block illustration and common test, enlarged view of monthly wholesale sales | [Result code](chapters/validation-and-ensembles/analysis.R#L22) |
-| Table 10.5 | The data | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
-| Table 10.6 | The data | [Result code](chapters/validation-and-ensembles/analysis.R#L38) |
+| Table 10.5 | Calendar and trend predictors at the forecast origin | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
+| Table 10.6 | Calendar and trend predictors at the forecast origin | [Result code](chapters/validation-and-ensembles/analysis.R#L38) |
 | Table 10.7 | First six rows of the selected modeling table. Sales are in USD millions; the time index is seconds since 1970-01-01 UTC. Year and month are calendar labels | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
 | Table 10.8 | Chronological split for the single-block illustration and the final test | [Result code](chapters/validation-and-ensembles/analysis.R#L1) |
 | Table 10.9 | The twelve held-out monthly sales values (USD millions) | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
 | Table 10.10 | Neural-network support calculations | In the book |
 | Table 10.11 | Linear baseline and tree candidates. Validation ME, RMSE and MAE are in USD millions; MAPE and MPE are percentages | [Result code](chapters/validation-and-ensembles/analysis.R#L137) |
 | Table 10.12 | Network selection on the five common starts. All RMSE quantities are in USD millions. SD is the sample standard deviation of the five run RMSEs | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
-| Table 10.13 | Annual-origin forecast decisions using completed blocks only. Months counts training observations. RMSEs refer to the next twelve months and are in USD millions | [Result code](chapters/validation-and-ensembles/analysis.R#L159) |
-| Table 10.14 | Test forecasts | [Result code](chapters/validation-and-ensembles/analysis.R#L186) |
-| Figure 10.3 | Supervised monthly forecasts (red) against observed sales (black), all from the September 2025 origin | [Result code](chapters/validation-and-ensembles/analysis.R#L203) |
-| Table 10.15 | October 2025–September 2026 test performance: ME, RMSE and MAE are in USD millions; MAPE and MPE are percentages | [Result code](chapters/validation-and-ensembles/analysis.R#L223) |
+| Table 10.13 | Annual-origin forecast decisions using completed blocks only. The Months column gives the number of training observations. RMSEs refer to the next twelve months and are in USD millions | [Result code](chapters/validation-and-ensembles/analysis.R#L159) |
+| Table 10.14 | Test forecasts | [Result code](chapters/validation-and-ensembles/analysis.R#L206) |
+| Figure 10.3 | Supervised monthly forecasts (red) against observed sales (black), all from the September 2025 origin | [Result code](chapters/validation-and-ensembles/analysis.R#L223) |
+| Table 10.15 | October 2025–September 2026 test performance: ME, RMSE and MAE are in USD millions; MAPE and MPE are percentages | [Result code](chapters/validation-and-ensembles/analysis.R#L243) |
 | Table 10.16 | Seasonal ARIMA order notation | In the book |
 | Table 10.17 | Complete monthly ARIMA input, October 2013--September 2025 (USD millions). Dashes mark months outside the fitting window | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
-| Table 10.18 | Coefficients of the selected forecast::auto.arima benchmark | [Result code](chapters/validation-and-ensembles/analysis.R#L260) |
+| Table 10.18 | Coefficients of the selected forecast::auto.arima benchmark | [Result code](chapters/validation-and-ensembles/analysis.R#L280) |
 | Table 10.19 | ARIMA model description, fit criteria and training accuracy through September 2025. AIC and BIC are information criteria; MASE and lag-1 correlation are dimensionless | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
 | Table 10.20 | First ten fitted values and residuals (USD millions); the complete series is in the results package | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
-| Figure 10.4 | Residual diagnostics for the fitted forecast::auto.arima model | [Result code](chapters/validation-and-ensembles/analysis.R#L273) |
+| Figure 10.4 | Residual diagnostics for the fitted forecast::auto.arima model | [Result code](chapters/validation-and-ensembles/analysis.R#L293) |
 | Table 10.21 | ARIMA point forecasts and 80% and 95% prediction limits (USD millions) | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
 | Table 10.22 | The twelve forecast rows returned by sw_sweep (USD millions) | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
-| Table 10.23 | ARIMA test errors; levels and errors are in USD millions | [Result code](chapters/validation-and-ensembles/analysis.R#L303) |
+| Table 10.23 | ARIMA test errors; levels and errors are in USD millions | [Result code](chapters/validation-and-ensembles/analysis.R#L323) |
 | Table 10.24 | ARIMA test metrics for October 2025–September 2026. ME, RMSE and MAE are in USD millions; MAPE and MPE are percentages | [Result code](chapters/validation-and-ensembles/helpers.R#L2) |
-| Figure 10.5 | Monthly wholesale-sales forecasts from auto.arima, with test observations. Darker and lighter bands are central 80% and 95% prediction intervals. MAPE is in percent over October 2025--September 2026 | [Result code](chapters/validation-and-ensembles/analysis.R#L312) |
+| Figure 10.5 | Monthly wholesale-sales forecasts from auto.arima, with test observations. Darker and lighter bands are central 80% and 95% prediction intervals. MAPE is in percent over October 2025--September 2026 | [Result code](chapters/validation-and-ensembles/analysis.R#L332) |
 | Table 10.25 | Eight eligible methods in the single-block illustration. ME and RMSE are in USD millions; MAPE is in percent | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
 | Table 10.26 | Single-block demonstration of combination selection (October 2024–September 2025). ME and RMSE are in USD millions; MAPE is in percent. The complementary search returned no combination | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
-| Table 10.27 | Selected equal-weight forecast and realized test errors by month. Amounts are in USD millions | [Result code](chapters/validation-and-ensembles/analysis.R#L352) |
-| Figure 10.6 | Validation-selected equal-weight forecast and the twelve test observations. MAPE is in percent over October 2025--September 2026 | [Result code](chapters/validation-and-ensembles/analysis.R#L358) |
+| Table 10.27 | Selected equal-weight forecast and realized test errors by month. Amounts are in USD millions | [Result code](chapters/validation-and-ensembles/analysis.R#L372) |
+| Figure 10.6 | Validation-selected equal-weight forecast and the twelve test observations. MAPE is in percent over October 2025--September 2026 | [Result code](chapters/validation-and-ensembles/analysis.R#L378) |
 | Table 10.28 | Final test comparison on the common twelve months (October 2025–September 2026). ME and RMSE are in USD millions; MAPE is in percent | [Chapter code](chapters/validation-and-ensembles/analysis.R) |
 
 ## 11. GARCH Volatility Forecasting
@@ -427,8 +427,8 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | Figure 12.23 | Autocorrelation function for FCNTX CAPM residuals | [Result code](chapters/linear-factor-models/analysis.R#L899) |
 | Table 12.25 | Breusch-Godfrey residual test for the FCNTX CAPM regression through 10 monthly lags | [Result code](chapters/linear-factor-models/analysis.R#L929) |
 | Table 12.26 | Lowest and highest CAPM market betas among the 25 portfolios | [Result code](chapters/linear-factor-models/analysis.R#L943) |
-| Table 12.27 | Small-growth and small-value portfolios under the CAPM, January 1927–December 2020. Means and fitted returns are monthly percentages; alphas are percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1791) |
-| Table 12.28 | Time-series asset pricing regressions | [Result code](chapters/linear-factor-models/analysis.R#L953) |
+| Table 12.27 | Small-growth and small-value portfolios under the CAPM, January 1927–December 2020. Means and fitted returns are monthly percentages; alphas are percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1852) |
+| Table 12.28 | Time-series regressions and the CAPM | [Result code](chapters/linear-factor-models/analysis.R#L953) |
 | Table 12.29 | Lowest and highest CAPM goodness-of-fit values among the 25 portfolios. R-squared values are proportions and sigma is the residual standard deviation in monthly decimal returns | [Result code](chapters/linear-factor-models/analysis.R#L967) |
 | Table 12.30 | Lowest and highest Breusch-Godfrey p-values through 10 monthly lags for the 25 CAPM residual series | [Result code](chapters/linear-factor-models/analysis.R#L979) |
 | Figure 12.24 | FF3 conditional market beta and average monthly excess returns for the 25 portfolios | [Result code](chapters/linear-factor-models/analysis.R#L1029) |
@@ -444,44 +444,45 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 | --- | --- | --- |
 | Table 13.1 | Two rows from the FF3 cross-section. Returns are monthly means (%) | [Chapter code](chapters/linear-factor-models/analysis.R) |
 | Table 13.2 | Time-series and cross-sectional estimation layers | In the book |
-| Table 13.3 | Cross-sectional asset pricing tests | [Result code](chapters/linear-factor-models/analysis.R#L1262) |
-| Table 13.4 | Cross-sectional regression on estimated betas. The intercept and prices of risk use monthly percentage returns. Standard errors are monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1270) |
-| Table 13.5 | Beta-method cross-sectional fit. Residual sigma uses monthly percentage points, deviance uses their square and R-squared values are proportions | [Result code](chapters/linear-factor-models/analysis.R#L1278) |
-| Table 13.6 | FF3 prices under three restrictions on the same 25 portfolios. Entries are monthly percentages; the traded-factor column fixes the intercept at zero and uses observed factor means | [Result code](chapters/linear-factor-models/analysis.R#L1794) |
-| Table 13.7 | Average-return errors under the three FF3 pricing rules. RMSE and maximum absolute error are monthly percentage points; every R-squared uses the same centered total sum of squares | [Result code](chapters/linear-factor-models/analysis.R#L1794) |
-| Table 13.8 | Contributions to SMALL LoBM's fitted monthly mean under the three FF3 rules, in percentage points. Sum each column to obtain its fitted mean | [Result code](chapters/linear-factor-models/analysis.R#L1796) |
-| Table 13.9 | Small-stock corner portfolios under the common-sample FF3 comparison. Means and fits are monthly percentages; alpha is the observed mean minus the traded-factor fit, in percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1796) |
-| Table 13.10 | Precision of the unchanged free-intercept two-pass estimates. Estimates are monthly percentages; both standard-error columns are percentage points. Joint HAC uses six Bartlett lags and propagates estimated-beta uncertainty | [Result code](chapters/linear-factor-models/analysis.R#L1800) |
-| Figure 13.1 | Observed and fitted mean monthly excess returns from the beta-method cross-section | [Result code](chapters/linear-factor-models/analysis.R#L1284) |
-| Table 13.11 | Cross-sectional asset pricing tests | [Result code](chapters/linear-factor-models/analysis.R#L1312) |
+| Table 13.3 | Estimating prices of risk from portfolio betas | [Result code](chapters/linear-factor-models/analysis.R#L1323) |
+| Table 13.4 | Cross-sectional regression on estimated betas. The intercept and prices of risk use monthly percentage returns. Standard errors are monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1331) |
+| Table 13.5 | Beta-method cross-sectional fit. Residual sigma uses monthly percentage points, deviance uses their square and R-squared values are proportions | [Result code](chapters/linear-factor-models/analysis.R#L1339) |
+| Table 13.6 | FF3 prices under three restrictions on the same 25 portfolios. Entries are monthly percentages; the traded-factor column fixes the intercept at zero and uses observed factor means | [Result code](chapters/linear-factor-models/analysis.R#L1855) |
+| Table 13.7 | Average-return errors under the three FF3 pricing rules. RMSE and maximum absolute error are monthly percentage points; every R-squared uses the same centered total sum of squares | [Result code](chapters/linear-factor-models/analysis.R#L1855) |
+| Table 13.8 | Contributions to SMALL LoBM's fitted monthly mean under the three FF3 rules, in percentage points. Sum each column to obtain its fitted mean | [Result code](chapters/linear-factor-models/analysis.R#L1857) |
+| Table 13.9 | Small-stock corner portfolios under the common-sample FF3 comparison. Means and fits are monthly percentages; alpha is the observed mean minus the traded-factor fit, in percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1857) |
+| Table 13.10 | Precision of the unchanged free-intercept two-pass estimates. Estimates are monthly percentages; both standard-error columns are percentage points. Joint HAC uses six Bartlett lags and propagates estimated-beta uncertainty | [Result code](chapters/linear-factor-models/analysis.R#L1861) |
+| Figure 13.1 | Observed and fitted mean monthly excess returns from the beta-method cross-section | [Result code](chapters/linear-factor-models/analysis.R#L1345) |
+| Table 13.11 | Estimating prices of risk from portfolio betas | [Result code](chapters/linear-factor-models/analysis.R#L1373) |
 | Table 13.12 | Data, estimation and interpretation in beta pricing | In the book |
 | Table 13.13 | From the pricing condition to SDF-GMM tests | In the book |
 | Table 13.14 | SDF notation mapped to the numerical code | In the book |
-| Table 13.15 | SDF-GMM and pricing logic | [Result code](chapters/linear-factor-models/analysis.R#L1338) |
-| Table 13.16 | FF3 first-stage SDF loadings and standard errors with identity weighting. Factor inputs are monthly decimal returns | [Result code](chapters/linear-factor-models/analysis.R#L1346) |
-| Table 13.17 | FF3 first-stage moment errors in monthly percentage points. The identity criterion is the sum of squared decimal moment errors times the sample size | [Result code](chapters/linear-factor-models/analysis.R#L1354) |
+| Table 13.15 | Estimating a stochastic discount factor by GMM | [Result code](chapters/linear-factor-models/analysis.R#L1399) |
+| Table 13.16 | FF3 first-stage SDF loadings and standard errors with identity weighting. Factor inputs are monthly decimal returns | [Result code](chapters/linear-factor-models/analysis.R#L1407) |
+| Table 13.17 | FF3 first-stage moment errors in monthly percentage points. The identity criterion is the sum of squared decimal moment errors times the sample size | [Result code](chapters/linear-factor-models/analysis.R#L1415) |
 | Table 13.18 | How to read the first-stage GMM tables | In the book |
-| Table 13.19 | First-stage FF3 SDF loadings and their implied beta prices on the common sample. Factor means, Sigma times b, and lambda are shown in monthly percentage units; b uses decimal factor inputs | [Result code](chapters/linear-factor-models/analysis.R#L1804) |
-| Table 13.20 | FF3 second-stage SDF loadings and standard errors with covariance weighting. Factor inputs are monthly decimal returns | [Result code](chapters/linear-factor-models/analysis.R#L1365) |
-| Table 13.21 | FF3 second-stage moment errors in monthly percentage points. The HAC criterion is a dimensionless weighted quadratic | [Result code](chapters/linear-factor-models/analysis.R#L1373) |
-| Table 13.22 | Hypothetical correlated-error illustration with a common fixed covariance matrix. Errors and RMSE are percentage points; Q is g-prime S-inverse g, without a sample-size multiplier | [Result code](chapters/linear-factor-models/analysis.R#L1808) |
-| Table 13.23 | FF3 SDF-GMM overidentifying-restrictions tests. The identity criterion uses squared decimal moment errors. The HAC criterion and J are dimensionless. First-stage J-statistics and p-values are not reported; the HAC criterion is diagnostic. Formal J-test inference uses the second stage | [Result code](chapters/linear-factor-models/analysis.R#L1385) |
-| Figure 13.2 | First-stage SDF-GMM moment fit. Observed mean monthly excess returns and monthly Db components use percentage units | [Result code](chapters/linear-factor-models/analysis.R#L1391) |
-| Table 13.24 | SDF-GMM and pricing logic | [Result code](chapters/linear-factor-models/analysis.R#L1417) |
-| Table 13.25 | SDF-GMM tests across FF3, FF3 plus momentum, and FF5. The identity criterion uses squared decimal moment errors. The HAC criterion and J are dimensionless. First-stage J-statistics and p-values are not reported; the HAC criterion is diagnostic. Formal J-test inference uses the second stage. Columns I and II identify first-stage and second-stage GMM; the weight matrices are shown in the first row. FF3+Mom adds momentum | [Result code](chapters/linear-factor-models/analysis.R#L1503) |
-| Table 13.26 | SDF-GMM and pricing logic | [Result code](chapters/linear-factor-models/analysis.R#L1520) |
-| Table 13.27 | Checks against adopted CRSP 202607 HAC results (native FF5). J is dimensionless and RMSE is in monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1528) |
-| Table 13.28 | Momentum restriction using the same 25 assets, 1,128 months, and four-factor HAC weight matrix in both fits. Criteria include T; RMSE describes the unscaled pricing-moment errors in monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1812) |
-| Table 13.29 | FF3 average-return and SDF pricing-moment error statistics in monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1581) |
-| Table 13.30 | SDF-GMM and pricing logic | [Result code](chapters/linear-factor-models/analysis.R#L1609) |
-| Figure 13.3 | FF3 fits on the monthly percentage scale. Beta fitted mean returns and SDF Db components are shown against observed mean excess returns. All panels share the same axis ranges; the dashed line marks equality | [Result code](chapters/linear-factor-models/analysis.R#L1615) |
-| Figure 13.4 | Beta average-return errors and SDF pricing-moment errors by FF3 test portfolio (monthly percentage points) | [Result code](chapters/linear-factor-models/analysis.R#L1643) |
-| Table 13.31 | Largest errors by absolute magnitude in monthly percentage points for the Beta return and SDF moment fits | [Result code](chapters/linear-factor-models/analysis.R#L1690) |
-| Figure 13.5 | Beta average-return errors and SDF pricing-moment errors across the size-value grid (monthly percentage points) | [Result code](chapters/linear-factor-models/analysis.R#L1696) |
-| Table 13.32 | FF3 pricing errors for 12 value-weighted industries and RMSE by portfolio set (monthly percentage points). All prices and SDF loadings were estimated on the 25 size–value portfolios. Both sets use July 1963–December 2020 | [Result code](chapters/linear-factor-models/analysis.R#L1735) |
-| Table 13.33 | Implementation checks for factor-model estimation | In the book |
-| Table 13.34 | Econometric questions and their empirical counterparts | In the book |
-| Table 13.35 | Econometric limits of the implemented workflow | In the book |
+| Table 13.19 | First-stage FF3 SDF loadings and their implied beta prices on the common sample. Factor means, Sigma times b, and lambda are shown in monthly percentage units; b uses decimal factor inputs | [Result code](chapters/linear-factor-models/analysis.R#L1865) |
+| Table 13.20 | FF3 second-stage SDF loadings and standard errors with covariance weighting. Factor inputs are monthly decimal returns | [Result code](chapters/linear-factor-models/analysis.R#L1426) |
+| Table 13.21 | FF3 second-stage moment errors in monthly percentage points. The HAC criterion is a dimensionless weighted quadratic | [Result code](chapters/linear-factor-models/analysis.R#L1434) |
+| Table 13.22 | Hypothetical correlated-error illustration with a common fixed covariance matrix. Errors and RMSE are percentage points; Q is g-prime S-inverse g, without a sample-size multiplier | [Result code](chapters/linear-factor-models/analysis.R#L1869) |
+| Table 13.23 | FF3 SDF-GMM overidentifying-restrictions tests. The identity criterion uses squared decimal moment errors. The HAC criterion and J are dimensionless. First-stage J-statistics and p-values are not reported; the HAC criterion is diagnostic. Formal J-test inference uses the second stage | [Result code](chapters/linear-factor-models/analysis.R#L1446) |
+| Figure 13.2 | First-stage SDF-GMM moment fit. Observed mean monthly excess returns and monthly Db components use percentage units | [Result code](chapters/linear-factor-models/analysis.R#L1452) |
+| Table 13.24 | Estimating a stochastic discount factor by GMM | [Result code](chapters/linear-factor-models/analysis.R#L1478) |
+| Table 13.25 | SDF-GMM tests across FF3, FF3 plus momentum, and FF5. The identity criterion uses squared decimal moment errors. The HAC criterion and J are dimensionless. First-stage J-statistics and p-values are not reported; the HAC criterion is diagnostic. Formal J-test inference uses the second stage. Columns I and II identify first-stage and second-stage GMM; the weight matrices are shown in the first row. FF3+Mom adds momentum | [Result code](chapters/linear-factor-models/analysis.R#L1564) |
+| Table 13.26 | Estimating a stochastic discount factor by GMM | [Result code](chapters/linear-factor-models/analysis.R#L1581) |
+| Table 13.27 | Checks against adopted CRSP 202607 HAC results (native FF5). J is dimensionless and RMSE is in monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1589) |
+| Table 13.28 | Momentum restriction using the same 25 assets, 1,128 months, and four-factor HAC weight matrix in both fits. Criteria include T; RMSE describes the unscaled pricing-moment errors in monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1873) |
+| Table 13.29 | FF3 average-return and SDF pricing-moment error statistics in monthly percentage points | [Result code](chapters/linear-factor-models/analysis.R#L1642) |
+| Table 13.30 | Pricing errors across methods and portfolios | [Result code](chapters/linear-factor-models/analysis.R#L1670) |
+| Figure 13.3 | FF3 fits on the monthly percentage scale. Beta fitted mean returns and SDF Db components are shown against observed mean excess returns. All panels share the same axis ranges; the dashed line marks equality | [Result code](chapters/linear-factor-models/analysis.R#L1676) |
+| Figure 13.4 | Beta average-return errors and SDF pricing-moment errors by FF3 test portfolio (monthly percentage points) | [Result code](chapters/linear-factor-models/analysis.R#L1704) |
+| Table 13.31 | FF3 errors in mean excess returns for the 25 portfolios and fitted SMALL HiBM minus SMALL LoBM spread (monthly percentage points). January 1927 through December 2020 | [Result code](chapters/linear-factor-models/analysis.R#L1876) |
+| Table 13.32 | Largest errors by absolute magnitude in monthly percentage points for the Beta return and SDF moment fits | [Result code](chapters/linear-factor-models/analysis.R#L1751) |
+| Figure 13.5 | Beta average-return errors and SDF pricing-moment errors across the size-value grid (monthly percentage points) | [Result code](chapters/linear-factor-models/analysis.R#L1757) |
+| Table 13.33 | FF3 pricing errors for 12 value-weighted industries and RMSE by portfolio set (monthly percentage points). All prices and SDF loadings were estimated on the 25 size–value portfolios. Both sets use July 1963–December 2020 | [Result code](chapters/linear-factor-models/analysis.R#L1796) |
+| Table 13.34 | Implementation checks for factor-model estimation | In the book |
+| Table 13.35 | Econometric questions and their empirical counterparts | In the book |
+| Table 13.36 | Econometric limits of the implemented workflow | In the book |
 
 ## 14. Financial Management: Investment, Incentives, and Control
 
@@ -653,29 +654,38 @@ Read **In the book** entries in the PDF. Run the corresponding chapter for its g
 
 | Result | Caption | Source |
 | --- | --- | --- |
-| Figure 20.1 | One Wiener path over 10,000 steps; blue marks level 25 at time zero and orange the terminal level 26.2. Time is in years; additive levels use the illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L11) |
-| Figure 20.2 | One hundred Wiener paths over 10,000 steps, starting at 25; orange marks the terminal sample mean. Time is in years; additive levels use the illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L40) |
+| Figure 20.1 | One track and 2,000 simulated particles in still water. Both position coordinates are in micrometers. The curves below give the model density per micrometer for the horizontal coordinate. The scale stays fixed across photographs | [Result code](chapters/wiener-processes/analysis.R#L798) |
+| Figure 20.2 | One Wiener path over 10,000 steps; blue marks level 25 at time zero and orange the terminal level 26.2. Time is in years; additive levels use the illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L11) |
+| Figure 20.3 | One hundred Wiener paths over 10,000 steps, starting at 25; orange marks the terminal sample mean. Time is in years; additive levels use the illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L40) |
 | Table 20.1 | Terminal-value statistics for 100 Wiener paths starting at 25. The horizon is five years; values use the illustrative additive-level scale | [Result code](chapters/wiener-processes/analysis.R#L82) |
-| Figure 20.3 | Wiener levels and increments over five years and the first month. Time is in years; levels and increments use the same illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L87) |
-| Figure 20.4 | A fixed Wiener path observed at four grid resolutions. Time is in years and the vertical scale gives the level of the process | [Result code](chapters/wiener-processes/analysis.R#L121) |
-| Figure 20.5 | Accumulated generalized Wiener level, deterministic drift and stochastic component. Levels use an illustrative process scale over fifty years | [Result code](chapters/wiener-processes/analysis.R#L197) |
-| Figure 20.6 | Generalized Wiener path, enlarged view. The window is the first year; levels use the illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L225) |
-| Figure 20.7 | Generalized Wiener paths with drift coefficients 0.30 and 0.15. Drift coefficients are process-level units per year; the shared diffusion is 1.5 level units per square root of a year | [Result code](chapters/wiener-processes/analysis.R#L255) |
-| Figure 20.8 | Generalized Wiener paths with diffusion coefficients 1.5 and 3.0. Diffusion coefficients are process-level units per square root of a year; drift is 0.30 level units per year | [Result code](chapters/wiener-processes/analysis.R#L288) |
+| Figure 20.4 | Wiener levels and increments over five years and the first month. Time is in years; levels and increments use the same illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L87) |
+| Figure 20.5 | A fixed Wiener path observed at four grid resolutions. Time is in years and the vertical scale gives the level of the process | [Result code](chapters/wiener-processes/analysis.R#L121) |
+| Figure 20.6 | Accumulated generalized Wiener level, deterministic drift and stochastic component. Levels use an illustrative process scale over fifty years | [Result code](chapters/wiener-processes/analysis.R#L197) |
+| Figure 20.7 | Generalized Wiener path, enlarged view. The window is the first year; levels use the illustrative process scale | [Result code](chapters/wiener-processes/analysis.R#L225) |
+| Figure 20.8 | Generalized Wiener paths with drift coefficients 0.30 and 0.15. Drift coefficients are process-level units per year; the shared diffusion is 1.5 level units per square root of a year | [Result code](chapters/wiener-processes/analysis.R#L255) |
+| Figure 20.9 | Generalized Wiener paths with diffusion coefficients 1.5 and 3.0. Diffusion coefficients are process-level units per square root of a year; drift is 0.30 level units per year | [Result code](chapters/wiener-processes/analysis.R#L288) |
 | Table 20.2 | A ten-week Euler stock-price path. Prices and next-week changes are dollars per share; normal shocks are dimensionless | [Result code](chapters/wiener-processes/analysis.R#L343) |
-| Figure 20.9 | Simulated correlated processes x1 and x2. Levels use the illustrative process scale over one year; the shock correlation is a dimensionless 0.8 | [Result code](chapters/wiener-processes/analysis.R#L363) |
+| Figure 20.10 | Fixed and proportional dollar exposures. The additive rule is calibrated at USD 100. Both paths start at USD 50 and use the same weekly innovations. The proportional path uses the Euler update | [Result code](chapters/wiener-processes/analysis.R#L847) |
+| Figure 20.11 | Simulated correlated processes x1 and x2. Levels use the illustrative process scale over one year; the shock correlation is a dimensionless 0.8 | [Result code](chapters/wiener-processes/analysis.R#L363) |
 | Table 20.3 | Normal-integral components and existing Black-Scholes function values. Monetary entries are present values per underlying unit, with one-year maturity | [Result code](chapters/wiener-processes/analysis.R#L524) |
-| Figure 20.10 | Heat spreading from the center of a rod and the value of a European call before expiration. Each line style pairs elapsed seconds in A with months remaining in B. The clocks have different units. The strike is USD 50, the continuously compounded rate is 5% and annual volatility is 30% | [Result code](chapters/wiener-processes/analysis.R#L610) |
-| Table 20.4 | One-year call at the strike. Spacing is in log units. Both premiums and the absolute difference are in USD per share | [Result code](chapters/wiener-processes/analysis.R#L671) |
-| Figure 20.11 | Euler approximation, 100 half-year paths; horizontal red lines are exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L411) |
-| Figure 20.12 | Euler approximation, 1,000 half-year paths; horizontal lines mark exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L478) |
-| Table 20.5 | Half-year terminal stock-price summaries from 20,000 common-shock GBM paths. All price statistics are dollars per share | [Result code](chapters/wiener-processes/analysis.R#L550) |
-| Table 20.6 | Half-year Euler mean bias and paired Euler-minus-exact differences. Bias, differences and standard errors are dollars per share; steps count time intervals | [Result code](chapters/wiener-processes/analysis.R#L554) |
-| Figure 20.13 | Euler and exact GBM transitions on the same first path; 12 intervals over half a year | [Result code](chapters/wiener-processes/analysis.R#L556) |
-| Table 20.7 | Half-year terminal-price dispersion and precision of the exact sample mean. Mean, path SD and mean SE are dollars per share; paths are simulation counts | [Result code](chapters/wiener-processes/analysis.R#L584) |
-| Table 20.8 | Sampling uncertainty for the original Euler terminal coverage proportion. Coverage refers to half-year terminal prices; probabilities, limits and SE use decimal proportions | [Result code](chapters/wiener-processes/analysis.R#L598) |
-| Table 20.9 | One-year European option Monte Carlo prices and Black-Scholes references. Prices and price SE are dollars per underlying unit; Error / SE is dimensionless | [Result code](chapters/wiener-processes/analysis.R#L603) |
-| Table 20.10 | Observed maxima and terminal barrier-call payments (USD) under two monitoring grids. Both paths end at USD 55 | [Result code](chapters/wiener-processes/analysis.R#L605) |
+| Table 20.4 | Reading a call value from a temperature profile. The call is expressed in the transformed coordinates | [Result code](chapters/wiener-processes/analysis.R#L688) |
+| Figure 20.12 | Heat spreading from the center of a rod and the value of a European call before expiration. Each line style pairs elapsed seconds in A with months remaining in B. The clocks have different units. The strike is USD 50, the continuously compounded rate is 5% and annual volatility is 30% | [Result code](chapters/wiener-processes/analysis.R#L610) |
+| Figure 20.13 | A metal rod as an analog computer. Each row pairs elapsed time with time to expiration. The dots mark the readings for a USD 50 stock and strike. Dashed curves retain the starting profiles. Only the central six centimeters of the simulated rod are shown | [Result code](chapters/wiener-processes/analysis.R#L702) |
+| Table 20.5 | One-year call at the strike. Spacing is in log units. Both premiums and the absolute difference are in USD per share | [Result code](chapters/wiener-processes/analysis.R#L671) |
+| Table 20.6 | One-year call at two annual volatilities. D is half the annual variance rate. The probe position is measured from the midpoint. Prices are per share today | [Result code](chapters/wiener-processes/analysis.R#L786) |
+| Figure 20.14 | Four profiles at three readings of their respective clocks. A shows temperature, B and C show position density per scaled unit, and D shows the call value carried to expiration. D uses a USD 50 strike. The dots follow the origin of each horizontal scale | [Result code](chapters/wiener-processes/analysis.R#L889) |
+| Figure 20.15 | Interference on an ideal ring. Two coherent preparations have the same initial position density. Their densities separate after a quarter cycle of relative phase. Randomly choosing one component or the other gives the uniform dotted line | [Result code](chapters/wiener-processes/analysis.R#L930) |
+| Table 20.7 | A one-year call valued at five intermediate dates under Q, including the two endpoints. The first columns give months elapsed and remaining. Dollar amounts are per share | [Result code](chapters/wiener-processes/analysis.R#L970) |
+| Table 20.8 | October SPXW calls in index points. The two model columns use the volatilities implied by the bid and ask at strike 4,450 for all three strikes | [Result code](chapters/wiener-processes/analysis.R#L979) |
+| Figure 20.16 | Euler approximation, 100 half-year paths; horizontal red lines are exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L411) |
+| Figure 20.17 | Euler approximation, 1,000 half-year paths; horizontal lines mark exact-lognormal terminal quantiles at T, not pathwise bands. Stock prices are dollars per underlying unit | [Result code](chapters/wiener-processes/analysis.R#L478) |
+| Table 20.9 | Half-year terminal stock-price summaries from 20,000 common-shock GBM paths. All price statistics are dollars per share | [Result code](chapters/wiener-processes/analysis.R#L550) |
+| Table 20.10 | Half-year Euler mean bias and paired Euler-minus-exact differences. Bias, differences and standard errors are dollars per share; steps count time intervals | [Result code](chapters/wiener-processes/analysis.R#L554) |
+| Figure 20.18 | Euler and exact GBM transitions on the same first path; 12 intervals over half a year | [Result code](chapters/wiener-processes/analysis.R#L556) |
+| Table 20.11 | Half-year terminal-price dispersion and precision of the exact sample mean. Mean, path SD and mean SE are dollars per share; paths are simulation counts | [Result code](chapters/wiener-processes/analysis.R#L584) |
+| Table 20.12 | Sampling uncertainty for the original Euler terminal coverage proportion. Coverage refers to half-year terminal prices; probabilities, limits and SE use decimal proportions | [Result code](chapters/wiener-processes/analysis.R#L598) |
+| Table 20.13 | One-year European option Monte Carlo prices and Black-Scholes references. Prices and price SE are dollars per underlying unit; Error / SE is dimensionless | [Result code](chapters/wiener-processes/analysis.R#L603) |
+| Table 20.14 | Observed maxima and terminal barrier-call payments (USD) under two monitoring grids. Both paths end at USD 55 | [Result code](chapters/wiener-processes/analysis.R#L605) |
 
 ## 21. Greeks
 

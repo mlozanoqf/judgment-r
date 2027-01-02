@@ -411,6 +411,7 @@ chapter	kind	label	caption	block	display	extra	step
 13	Table	tbl-asset-43		asset-compare-cross-sectional-methods	"asset_tables[[""asset-43""]]$data"		value
 13	Figure	fig-ff3-method-fitted-comparison		fig-ff3-method-fitted-comparison	"asset_plots[[""fig-ff3-method-fitted-comparison""]]"		value
 13	Figure	fig-ff3-pricing-errors-by-portfolio		fig-ff3-pricing-errors-by-portfolio	"asset_plots[[""fig-ff3-pricing-errors-by-portfolio""]]"		value
+13	Table	tbl-asset-ff3-return-errors		asset-ff3-return-errors	ff3_return_summary		value
 13	Table	tbl-asset-44		asset-pricing-error-characteristics	"asset_tables[[""asset-44""]]$data"		value
 13	Figure	fig-pricing-errors-characteristics		fig-pricing-errors-characteristics	"asset_plots[[""fig-pricing-errors-characteristics""]]"		value
 13	Table	tbl-asset-industry-transfer		asset-industry-transfer	industry_transfer_table		value
@@ -553,6 +554,7 @@ chapter	kind	label	caption	block	display	extra	step
 19	Figure	rebalanced-wealth		rebalanced-wealth			draw
 19	Figure	rebalanced-log-wealth		rebalanced-log-wealth			draw
 19	Figure	log-wealth-frequencies		log-wealth-frequencies			draw
+20	Figure	particle-cloud		particle-cloud			draw
 20	Figure	wiener-path		wiener-path			draw
 20	Figure	wiener-100-paths		wiener-100-paths			draw
 20	Table	tbl-wiener-processes-block-07-output-00		wiener-processes-block-07	wiener-processes-block-07-output-00		capture
@@ -563,10 +565,18 @@ chapter	kind	label	caption	block	display	extra	step
 20	Figure	drift-comparison		drift-comparison			draw
 20	Figure	diffusion-comparison		diffusion-comparison			draw
 20	Table	tbl-wiener-processes-block-16-output-09		wiener-processes-block-16	wiener-processes-block-16-output-09		capture
+20	Figure	price-exposure		price-exposure			draw
 20	Figure	correlated-processes		correlated-processes			draw
 20	Table	tbl-wiener-processes-hull-integral-output-01		wiener-processes-hull-integral	wiener-processes-hull-integral-output-01		capture
+20	Table	tbl-wiener-processes-heat-map-output-01		wiener-processes-heat-map	wiener-processes-heat-map-output-01		capture
 20	Figure	heat-diffusion		heat-diffusion			draw
+20	Figure	metal-computer		metal-computer			draw
 20	Table	tbl-wiener-processes-heat-grid-output-01		wiener-processes-heat-grid	wiener-processes-heat-grid-output-01		capture
+20	Table	tbl-wiener-processes-rod-readings-output-01		wiener-processes-rod-readings	wiener-processes-rod-readings-output-01		capture
+20	Figure	four-profiles		four-profiles			draw
+20	Figure	electron-interference		electron-interference			draw
+20	Table	tbl-wiener-processes-split-pricing-output-01		wiener-processes-split-pricing	wiener-processes-split-pricing-output-01		capture
+20	Table	tbl-wiener-processes-common-volatility-output-01		wiener-processes-common-volatility	wiener-processes-common-volatility-output-01		capture
 20	Figure	euler-100-paths		euler-100-paths			draw
 20	Figure	euler-1000-paths		euler-1000-paths			draw
 20	Table	tbl-wiener-processes-hull-paired-output-01		wiener-processes-hull-paired	wiener-processes-hull-paired-output-01		capture

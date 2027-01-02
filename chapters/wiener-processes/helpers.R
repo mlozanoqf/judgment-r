@@ -201,3 +201,116 @@ heat_call <- function(spot, strike, rate, sigma, years, dy, limit = 2) {
   value <- approx(y, u, xout = at)$y
   data.frame(steps, at, value, price = exp(-rate * years) * value)
 }
+
+# A scaled physical model. Only the terminal payoff is used to heat the rod.
+# The two ends stay at their starting temperatures throughout the experiment.
+call_rod <- function(years, sigma = 0.30, rate = 0.05, spot = 50, strike = 50,
+                     dz = 0.025, half_length = 20) {
+  stopifnot(years >= 0, sigma > 0, spot > 0, strike > 0, dz > 0, half_length > dz)
+  cm_per_log_unit <- 10
+  dollars_per_degree <- 5
+  baseline <- 20
+  alpha <- 0.5
+  half <- ceiling(half_length / dz)
+  z <- (-half):half * dz
+  y <- z / cm_per_log_unit
+  initial <- baseline + strike * pmax(expm1(y), 0) / dollars_per_degree
+  D <- sigma^2 / 2
+  seconds <- cm_per_log_unit^2 * D * years / alpha
+  temperature <- initial
+  if (seconds > 0) {
+    steps <- ceiling(4 * alpha * seconds / dz^2)
+    temperature <- heat_profile(initial, dz, alpha, seconds / steps,
+                                rep(tail(initial, 1), steps))
+  }
+  probe <- cm_per_log_unit * (log(spot / strike) + (rate - D) * years)
+  stopifnot(all(abs(probe) < max(z)))
+  reading <- approx(z, temperature, xout = probe)$y
+  value <- dollars_per_degree * (reading - baseline)
+  list(z = z, y = y, initial = initial, temperature = temperature,
+       seconds = seconds, probe = probe, reading = reading,
+       value = value, price = value * exp(-rate * years))
+}
+
+# Each column is a time. Track particle 1 at 100 frames per second and
+# sample all the others with exact Gaussian steps between photographs.
+particle_cloud <- function(diffusivity = 0.5, n = 2000L, seed = 560746L) {
+  seconds <- c(1, 4, 9)
+  stopifnot(diffusivity > 0, n >= 2)
+  hull_with_seed(seed, {
+    axis_sample <- function() {
+      path <- c(0, cumsum(rnorm(900) * sqrt(2 * diffusivity / 100)))
+      others <- matrix(rnorm(3 * (n - 1L)), 3L)
+      others <- others * sqrt(2 * diffusivity * diff(c(0, seconds)))
+      positions <- rbind(path[1 + 100 * seconds], t(apply(others, 2, cumsum)))
+      list(track = path, positions = positions)
+    }
+    x <- axis_sample()
+    y <- axis_sample()
+    list(seconds = seconds, x = x$positions, y = y$positions,
+         track = cbind(x = x$track, y = y$track),
+         width = sqrt(2 * diffusivity * seconds))
+  })
+}
+
+# The additive model keeps the weekly dollar change calibrated at $100.
+# Euler uses the same ten normal draws at the price then outstanding.
+weekly_comparison <- function(start = 50, base = 100, mu = 0.15, sigma = 0.30) {
+  shocks <- hull_with_seed(19256, rnorm(10))
+  fraction <- mu / 52 + sigma * shocks / sqrt(52)
+  data.frame(week = 0:10, fixed = start + base * c(0, cumsum(fraction)),
+             proportional = start * cumprod(c(1, 1 + fraction)))
+}
+
+# Dimensionless position xi and elapsed time h. In the quantum panel
+# h = hbar * t / (2 * mass * initial_position_variance).
+free_packet <- function(xi, h) {
+  q <- 1 + 1i * h
+  (2 * pi)^(-1/4) * exp(-xi^2 / (4 * q)) / sqrt(q)
+}
+
+four_profiles <- function(xi, h, sigma = 0.30) {
+  stopifnot(h >= 0, sigma > 0)
+  width <- sqrt(1 + h)
+  heat <- 20 + 40 * exp(-xi^2 / (2 * width^2)) / width
+  brownian <- dnorm(xi, sd = width)
+  quantum <- Mod(free_packet(xi, h))^2
+  # For the call, one horizontal unit is 0.10 in shifted log price.
+  y <- 0.10 * xi
+  tau <- h / 9
+  sd <- sigma * sqrt(tau)
+  call <- if (h == 0) 50 * pmax(expm1(y), 0) else
+    50 * (exp(y + sd^2 / 2) * pnorm(y / sd + sd) - pnorm(y / sd))
+  data.frame(heat, brownian, quantum, call)
+}
+
+# Densities per turn, with f = distance / circumference. For each
+# direction, superpose the constant mode and one traveling wave.
+ring_density <- function(f, angle) {
+  waves <- function(direction) {
+    phase <- direction * 2 * pi * f - angle
+    Mod((1 + exp(1i * phase)) / sqrt(2))^2
+  }
+  data.frame(positive = waves(1), negative = waves(-1), mixture = rep(1, length(f)))
+}
+
+# Conditional call value at a future observation date, integrated
+# against the Q distribution from today. A zero residual life gives payoff.
+split_call <- function(elapsed, years = 1, spot = 50, strike = 50,
+                       rate = 0.05, sigma = 0.30) {
+  stopifnot(elapsed >= 0, elapsed <= years, years > 0, sigma > 0,
+            spot > 0, strike > 0)
+  date_value <- function(z) {
+    s <- spot * exp((rate - sigma^2 / 2) * elapsed + sigma * sqrt(elapsed) * z)
+    c.bs(s, strike, rate, years - elapsed, sigma) * dnorm(z)
+  }
+  # Split at the strike for the kink at expiration. Twelve standard
+  # deviations cover both tails to the precision needed in this example.
+  boundary <- if (elapsed == 0) 0 else
+    (log(strike / spot) - (rate - sigma^2 / 2) * elapsed) / (sigma * sqrt(elapsed))
+  cut <- min(11, max(-11, boundary))
+  average <- integrate(date_value, -12, cut, rel.tol = 1e-11)$value +
+             integrate(date_value, cut, 12, rel.tol = 1e-11)$value
+  data.frame(elapsed, remaining = years - elapsed, average,
+             present = exp(-rate * elapsed) * average)
+}
